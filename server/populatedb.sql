@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS "users";
 DROP TABLE IF EXISTS "exercises";
 DROP TABLE IF EXISTS "quiz";
 DROP TABLE IF EXISTS "questions";
+DROP TABLE IF EXISTS "answers";
 DROP TABLE IF EXISTS "musclegroups";
 DROP TABLE IF EXISTS "dailytraining";
 
