@@ -2,7 +2,7 @@
 
 /* Data Access Object (DAO) module for accessing airplanes data */
 
-const db = require('./gymTonic.sqlite');
+const db = require('./db');
 
 /**
  * Wrapper around db.all
@@ -37,6 +37,7 @@ const dbGetAsync = (db, sql, params = []) => new Promise((resolve, reject) => {
 // This function retrieves the whole list of musclegroups
 exports.listMuscleGroups = async () => {
   const sql = 'SELECT * FROM musclegroups';
+  console.log("entra?");
   const musclegroups = await dbAllAsync(db, sql, []);
   return musclegroups;
 };
