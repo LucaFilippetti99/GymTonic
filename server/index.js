@@ -146,12 +146,13 @@ app.get('/api/musclegroups',
   }
 );
 
+// TODO CHECK
 /* returns list of exercises for specified muscle group */
 app.get('/api/musclegroups/:idmusclegroup',
   async (req, res) => {
     try {
-      const airplanes = await airplanesDao.listAirplanes();
-      res.json(airplanes);
+      const exercises = await dao.listExercisesMuscleGroup(req.params.idmusclegroup);
+      res.json(exercises);
     } catch {
       res.status(500).json({ errors: ["Database error"] });
     }
@@ -162,20 +163,23 @@ app.get('/api/musclegroups/:idmusclegroup',
 app.get('/api/exercises',
   async (req, res) => {
     try {
-      const airplanes = await airplanesDao.listAirplanes();
-      res.json(airplanes);
+      const exercises = await dao.listExercises();
+      res.json(exercises);
     } catch {
       res.status(500).json({ errors: ["Database error"] });
     }
   }
 );
 
+
+// TO DO check non funziona
 /* returns info on a specified exercise */
 app.get('/api/exercises/:idex',
+[check('idex').isInt({ min: 1 })],
   async (req, res) => {
     try {
-      const airplanes = await airplanesDao.listAirplanes();
-      res.json(airplanes);
+      const exercise = await dao.exerciseInfo(req.params.idex);
+      res.json(exercise);
     } catch {
       res.status(500).json({ errors: ["Database error"] });
     }

@@ -1,13 +1,8 @@
 'use strict';
 /* Data Access Object (DAO) module for accessing users */
 
-const sqlite = require('sqlite3');
+const db = require('./db');
 const crypto = require('crypto');
-
-// open the database
-const db = new sqlite.Database('gymTonic.sqlite', (err) => {
-  if(err) throw err;
-});
 
 exports.getUserById = (id) => { //serve per l'autenticazione 
   return new Promise((resolve, reject) => {

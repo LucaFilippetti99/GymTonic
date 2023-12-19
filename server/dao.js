@@ -37,9 +37,37 @@ const dbGetAsync = (db, sql, params = []) => new Promise((resolve, reject) => {
 // This function retrieves the whole list of musclegroups
 exports.listMuscleGroups = async () => {
   const sql = 'SELECT * FROM musclegroups';
-  console.log("entra?");
   const musclegroups = await dbAllAsync(db, sql, []);
   return musclegroups;
+};
+
+
+
+// This function retrieves the whole list of exercises
+exports.listExercises = async () => {
+  const sql = 'SELECT * FROM exercises';
+  const exercises = await dbAllAsync(db, sql, []);
+  return exercises;
+};
+
+exports.exerciseInfo = async (idex) => {
+  const sql = 'SELECT * FROM exercises WHERE idex=?';
+  const exerciseInfo = await dbGetAsync(db, sql, [idex]);
+
+  if (!exerciseInfo)
+    return { error: "Exercise not found" };
+
+  return exerciseInfo;
+};
+
+exports.listExercisesMuscleGroup = async (idmusclegroup) => {
+  const sql = 'SELECT * FROM exercises WHERE idmusclegroup=?';
+  const listExercises = await dbAllAsync(db, sql, [idmusclegroup]);
+
+  if (!listExercises || listExercises.length === 0)
+    return { error: "No exercises found" };
+
+  return listExercises;
 };
 
 
