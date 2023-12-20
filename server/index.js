@@ -188,7 +188,7 @@ app.get('/api/exercises/:idex',
 
 // TO DO check non funziona
 /* add specific exercise to daily training */
-app.post('/api/dailytraining/add',
+app.post('/api/dailytraining',
   [
     check('idex').isInt({ min: 1 })
   ],
@@ -203,7 +203,7 @@ app.post('/api/dailytraining/add',
 );
 
 /* mark exercise as done/undone */
-app.put('/api/dailytraining/done',
+app.put('/api/dailytraining',
   [
     check('idex').isInt({ min: 1 })
   ],

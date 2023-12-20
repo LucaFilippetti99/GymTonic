@@ -33,18 +33,7 @@ function NavHeader(props) {
             <Container fluid>
                 <Navbar.Brand className='fs-2'>Gym Tonic</Navbar.Brand>
                 <Navbar.Toggle />
-                <Navbar.Collapse className="justify-content-end">
-                    {name ? (
-                        <Navbar.Text className='fs-5'>
-                            {"Signed in as: " + name}
-                        </Navbar.Text>
-                    ) : (
-                        <Button className='mx-2' variant='info' onClick={() => navigate('/login')}>Login</Button>
-                    )}
-                    {name && (
-                        <Button className='mx-2' variant='danger' onClick={props.logout}>Logout</Button>
-                    )}
-                </Navbar.Collapse>
+                
             </Container>
         </Navbar>
         <div style={contentContainerStyle}>

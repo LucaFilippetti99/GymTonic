@@ -4,8 +4,7 @@ import { Container } from 'react-bootstrap';
 import { useEffect, useState } from 'react';
 
 import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom';
-import { LoginForm } from './AuthComponents';
-import { API } from './API';
+import API from './API';
 import './App.css'
 import { HomePage } from './HomePage';
 
@@ -56,10 +55,7 @@ function App() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        // here you have the user info, if already logged in
-        const user = await API.getUserInfo();
-        setLoggedIn(true);
-        setUser(user);
+        console.log(await API.tickExerciseDailyTraining(12))
       } catch (err) {
         // NO need to do anything: user is simply not yet authenticated
         //handleError(err);
@@ -72,19 +68,6 @@ function App() {
   }, []);
 
 
-  const doLogOut = async () => {
-    await API.logOut();
-    setLoggedIn(false);
-    setUser(undefined);
-    /* set state to empty if appropriate */
-  }
-
-
-  const loginSuccessful = (user) => {
-    setUser(user);
-    setLoggedIn(true);
-    setDirty(true);  // load latest version of data, if appropriate
-  }
 
 
 
@@ -96,7 +79,6 @@ function App() {
         <Route path='/'
           element={<HomePage
             user={user}
-            logout={doLogOut}
             loggedIn={loggedIn}
             />}
         />
@@ -104,8 +86,7 @@ function App() {
           }
 
 
-        <Route path='/login'
-          element={loggedIn ? <Navigate replace to='/' /> : <LoginForm loginSuccessful={loginSuccessful} />} />
+
 
         <Route path='*' element={<DefaultRoute />} />
       </Routes>
