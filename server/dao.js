@@ -45,13 +45,14 @@ exports.listMuscleGroups = async () => {
 
 // This function retrieves the whole list of exercises
 exports.listExercises = async () => {
-  const sql = 'SELECT * FROM exercises';
+  const sql = 'SELECT exercises.*, CASE WHEN dailytraining.idex IS NOT NULL THEN 1 ELSE 0 END AS indailytraining FROM exercises LEFT JOIN dailytraining ON exercises.idex = dailytraining.idex';
   const exercises = await dbAllAsync(db, sql, []);
   return exercises;
 };
 
+// This function retrieves info about one specific exercise
 exports.exerciseInfo = async (idex) => {
-  const sql = 'SELECT * FROM exercises WHERE idex=?';
+  const sql = 'SELECT exercises.*, CASE WHEN dailytraining.idex IS NOT NULL THEN 1 ELSE 0 END AS indailytraining FROM exercises LEFT JOIN dailytraining ON exercises.idex = dailytraining.idex WHERE exercises.idex=?';
   const exerciseInfo = await dbGetAsync(db, sql, [idex]);
 
   if (!exerciseInfo)
@@ -60,8 +61,9 @@ exports.exerciseInfo = async (idex) => {
   return exerciseInfo;
 };
 
+// This function lists all exercises for a specific muscle group
 exports.listExercisesMuscleGroup = async (idmusclegroup) => {
-  const sql = 'SELECT * FROM exercises WHERE idmusclegroup=?';
+  const sql = 'SELECT exercises.*, CASE WHEN dailytraining.idex IS NOT NULL THEN 1 ELSE 0 END AS indailytraining FROM exercises LEFT JOIN dailytraining ON exercises.idex = dailytraining.idex  WHERE idmusclegroup=?';
   const listExercises = await dbAllAsync(db, sql, [idmusclegroup]);
 
   if (!listExercises || listExercises.length === 0)
@@ -69,5 +71,53 @@ exports.listExercisesMuscleGroup = async (idmusclegroup) => {
 
   return listExercises;
 };
+
+exports.addExDailyTraining = async (idex) => {
+
+  const sql1 = 'SELECT * FROM dailytraining WHERE idex=?';
+  const result = await dbGetAsync(db, sql1, [idex]);
+
+  if(result)
+    return {success: false};
+
+  const sql2 = 'INSERT INTO dailytraining (idex, done) VALUES(?, ?)';
+  await dbRunAsync(db, sql2, [idex, 0]);
+
+  return {success: true};
+};
+
+exports.markExDailyTraining = async (idex) => {
+
+  const sql1 = 'SELECT * FROM dailytraining WHERE idex=?';
+  const result = await dbGetAsync(db, sql1, [idex]);
+
+  if(!result)
+    return {success: false};
+
+  const sql2 = 'UPDATE dailytraining SET done = NOT done WHERE idex=?';
+  const done = await dbRunAsync(db, sql2, [idex]);
+  
+  return {success: true};
+};
+
+exports.deleteDailyTraining = async () => {
+
+  const sql = "DELETE FROM dailytraining";
+
+  const result = await dbRunAsync(db, sql, []);
+  return result;
+};
+
+
+
+exports.deleteExDailyTraining = async (idex) => {
+
+  const sql = "DELETE FROM dailytraining WHERE idex=?";
+
+  const result = await dbRunAsync(db, sql, [idex]);
+  return result;
+};
+
+
 
 

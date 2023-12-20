@@ -159,7 +159,7 @@ app.get('/api/musclegroups/:idmusclegroup',
   }
 );
 
-/* returns all exercises in db */
+/* returns all exercises in db and checks if in daily training */
 app.get('/api/exercises',
   async (req, res) => {
     try {
@@ -186,6 +186,63 @@ app.get('/api/exercises/:idex',
   }
 );
 
+// TO DO check non funziona
+/* add specific exercise to daily training */
+app.post('/api/dailytraining/add',
+  [
+    check('idex').isInt({ min: 1 })
+  ],
+  async (req, res) => {
+    try {
+      const result = await dao.addExDailyTraining(req.body.idex);
+      res.json(result);
+    } catch (err) {
+      res.status(503).json({ error: `Database error: ${err}` });
+    }
+  }
+);
+
+/* mark exercise as done/undone */
+app.put('/api/dailytraining/done',
+  [
+    check('idex').isInt({ min: 1 })
+  ],
+  async (req, res) => {
+    try {
+      const result = await dao.markExDailyTraining(req.body.idex);
+      res.json(result);
+    } catch (err) {
+      res.status(503).json({ error: `Database error: ${err}` });
+    }
+  }
+);
+
+/* remove all exercises from daily training */
+app.delete('/api/dailytraining',
+  async (req, res) => {
+    try {
+      const result = await dao.deleteDailyTraining();
+      res.json(result);
+    } catch (err) {
+      res.status(503).json({ error: `Database error: ${err}` });
+    }
+  }
+);
+
+/* remove specific exercise from daily training */
+app.delete('/api/dailytraining/:idex',
+[
+  check('idex').isInt({ min: 1 })
+],
+  async (req, res) => {
+    try {
+      const result = await dao.deleteExDailyTraining(req.params.idex);
+      res.json(result);
+    } catch (err) {
+      res.status(503).json({ error: `Database error: ${err}` });
+    }
+  }
+);
 
 // activate the server
 app.listen(port, () => {
