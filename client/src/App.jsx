@@ -1,12 +1,14 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import { Container } from 'react-bootstrap';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom';
 import API from './API';
 import './App.css'
 import { HomePage } from './HomePage';
+
+import ThreeScene from './ThreeScenePage';
 
 function DefaultRoute() {
   return (
@@ -19,6 +21,8 @@ function DefaultRoute() {
 
 function App() {
 
+  //ref al container principale in cui inserire la scena 3D
+  const container = useRef(null);
 
   //info sull'user loggato da mostrare nell'header, all'inizio è undefined perchè nessuno è loggato 
   const [user, setUser] = useState(undefined);
@@ -74,7 +78,6 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-{
         
         <Route path='/'
           element={<HomePage
@@ -82,12 +85,9 @@ function App() {
             loggedIn={loggedIn}
             />}
         />
+
+        <Route path='/three-scene' element={<ThreeScene />} />
         
-          }
-
-
-
-
         <Route path='*' element={<DefaultRoute />} />
       </Routes>
 
