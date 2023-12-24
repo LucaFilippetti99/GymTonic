@@ -5,21 +5,24 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import { Suspense } from "react";
 
 const Model = () => {
-    const gltf = useLoader(GLTFLoader, "./Poimandres.gltf");
+    const gltf = useLoader(GLTFLoader, "./chad.gltf");
     return (
       <>
-        <primitive object={gltf.scene} scale={0.4} />
+        <primitive object={gltf.scene} />
       </>
     );
   };
 
   export default function ThreeFiber() {
     return (
+        <div className="App">
         <Canvas>
           <Suspense fallback={null}>
             <Model />
             <OrbitControls />
           </Suspense>
+          <Environment preset="sunset" background />
         </Canvas>
+        </div>
     );
   }
