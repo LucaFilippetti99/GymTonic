@@ -9,6 +9,7 @@ import './App.css'
 import { HomePage } from './HomePage';
 
 import ThreeScene from './ThreeScenePage';
+import ThreeFiber from './ThreeFiber'
 
 function DefaultRoute() {
   return (
@@ -87,6 +88,7 @@ function App() {
         />
 
         <Route path='/three-scene' element={<ThreeScene />} />
+        <Route path='/three-fiber' element={<ThreeFiber />} />
         
         <Route path='*' element={<DefaultRoute />} />
       </Routes>
