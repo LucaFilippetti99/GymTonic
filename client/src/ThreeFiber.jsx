@@ -26,6 +26,7 @@ const Model = ({camera}) => {
   //const [clickedObject, setClickedObject] = useState(null);
 
   const onModelClick = (e) => {
+    e.stopPropagation();
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(
       (e.clientX / window.innerWidth) * 2 - 1, // Coordinate X normalizzate per il raycaster
@@ -52,7 +53,7 @@ const Model = ({camera}) => {
 
 const CameraWrapper = () => {
   const { camera } = useThree(); 
-  camera.position.set(0, 0, 2);
+  camera.position.set(0, 0.5, 2.2);
 
   return (
     <>
