@@ -9,7 +9,7 @@ const CustomOrbitControls = ({camera}) => {
   return (
     <OrbitControls
       enableZoom={false}
-      enableRotate={false}
+      enableRotate={true}
       enablePan={false}
       args={[camera]}
     />
@@ -26,7 +26,7 @@ const Model = ({camera}) => {
   //const [clickedObject, setClickedObject] = useState(null);
 
   const onModelClick = (e) => {
-    e.stopPropagation();
+    //e.stopPropagation(); 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(
       (e.clientX / window.innerWidth) * 2 - 1, // Coordinate X normalizzate per il raycaster
