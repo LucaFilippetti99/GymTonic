@@ -1,13 +1,10 @@
-import React, { useRef, Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
-import { useLoader, useThree } from "@react-three/fiber";
+import React, { useRef, useState, Suspense } from "react";
+import { Canvas, useLoader, useThree  } from "@react-three/fiber";
 import { Environment, OrbitControls  } from "@react-three/drei";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
+import * as THREE from 'three';
 
-const CustomOrbitControls = () => {
-  const { camera } = useThree();
-
-  camera.position.set(0, 1, 3)
+const CustomOrbitControls = ({camera}) => {
 
   return (
     <OrbitControls
@@ -20,35 +17,58 @@ const CustomOrbitControls = () => {
 };
 
 
-const Model = () => {
-  
+const Model = ({camera}) => {
+
   const modelRef = useRef();
   const gltf = useLoader(GLTFLoader, "./chad.gltf");
+  console.log("CHAD", gltf);
 
-  console.log("PIPPO", gltf);
+  //const [clickedObject, setClickedObject] = useState(null);
 
-  const modelPosition = [0, -0.75, 0];
+  const onModelClick = (e) => {
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2(
+      (e.clientX / window.innerWidth) * 2 - 1, // Coordinate X normalizzate per il raycaster
+      -(e.clientY / window.innerHeight) * 2 + 1 // Coordinate Y normalizzate per il raycaster
+    );
+    raycaster.setFromCamera(pointer, camera);
 
-  if (modelRef.current) {
-    modelRef.current.position.set(modelPosition[0], modelPosition[1], modelPosition[2]);
-    modelRef.current.userData.originalPosition = modelPosition.slice();
-    modelRef.current.userData.fixed = true;
-  }
+    const intersects = raycaster.intersectObject(modelRef.current, true);
+
+    if (intersects.length > 0) {
+      const firstIntersectedObject = intersects[0].object;
+      console.log("HAI CLICCATO", firstIntersectedObject);
+      //setClickedObject(firstIntersectedObject);
+      //TODO: do something with the clicked object
+    }
+  };
 
   return (
     <>
-      <primitive ref={modelRef} object={gltf.scene} onClick={(e) => console.log("HAI CLICCATO", e.object)} />
+      <primitive ref={modelRef} object={gltf.scene} onClick={onModelClick} />
+    </>
+  );
+};
+
+const CameraWrapper = () => {
+  const { camera } = useThree(); 
+  camera.position.set(0, 0, 2);
+
+  return (
+    <>
+      <Model camera={camera} />
+      <CustomOrbitControls camera={camera} />
     </>
   );
 };
 
 export default function ThreeFiber() {
+
   return (
     <div className="App">
       <Canvas>
         <Suspense fallback={null}>
-          <Model />
-          <CustomOrbitControls />
+          <CameraWrapper />
         </Suspense>
         <Environment preset="studio" background />
       </Canvas>
