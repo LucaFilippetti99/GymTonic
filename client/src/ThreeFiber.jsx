@@ -36,13 +36,13 @@ const Model = () => {
 export default function ThreeFiber() {
 
   return (
-    <div className="App">
-      <Canvas camera={{ position: [0, 0, 3] }}>
+    <div className="App" style={{ backgroundColor: 'black' }}>
+      <Canvas camera={{ position: [0, 0, 2] }}>
         <Suspense fallback={null}>
           <Model />
           <CustomOrbitControls  />
         </Suspense>
-        <Environment preset="studio" />
+        <Environment preset="studio"/>
       </Canvas>
     </div>
   );
