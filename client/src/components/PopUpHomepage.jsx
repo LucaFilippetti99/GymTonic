@@ -4,7 +4,7 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography }
 const PopupHP = ({ open, handleClose, title, content }) => {
   return (
     <Dialog open={open} onClose={handleClose}>
-      <DialogTitle>
+      <DialogTitle style={{ textAlign: 'center' }}>
         <Typography fontWeight="bold">
           {title}
         </Typography>
