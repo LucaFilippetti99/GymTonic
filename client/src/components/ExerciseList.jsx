@@ -56,12 +56,12 @@ export default function ExerciseList(props) {
             secondaryAction: (
               <IconButton edge="end" aria-label="delete"                                 
                 onClick={() => {
-                  if (dailyTrainingExercises.some((dailyExercise) => dailyExercise.idex === exercise.idex)) {
-                    removeFromDailyTraining(exercise.idex);
-                  } else {
-                    addToDailyTraining(exercise.idex);
-                  }
+                    dailyTrainingExercises.some((dailyExercise) => dailyExercise.idex === exercise.idex) ?
+                    removeFromDailyTraining(exercise.idex)
+                    :
+                    addToDailyTraining(exercise.idex)
                 }}>
+                    {/* dopo che cancelli esercizio dal daily training, la prossima riga da problemi */ }
                 {dailyTrainingExercises.some((dailyExercise) => dailyExercise.idex === exercise.idex) ? <DeleteIcon /> : <AddIcon />}
               </IconButton>
             ),
