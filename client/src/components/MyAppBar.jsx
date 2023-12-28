@@ -8,7 +8,7 @@ export default function MyAppBar(props) {
     const {title} = props;
 
   return (
-    <MuiAppBar position="absolute" >
+    <MuiAppBar>
           <Toolbar>
             <Typography
               component="h1"
@@ -20,7 +20,7 @@ export default function MyAppBar(props) {
               {title}
             </Typography>
           </Toolbar>
-        </MuiAppBar>
+    </MuiAppBar>
   );
 }
 
