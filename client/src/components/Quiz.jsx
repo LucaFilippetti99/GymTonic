@@ -4,21 +4,12 @@ import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
 import MyAppBar from './MyAppBar';
 
-
-const defaultTheme = createTheme();
-
 export default function Exercises() {
 
   return (
-    <ThemeProvider theme={defaultTheme}>
-      <Box sx={{ display: 'flex' }}>
-        <CssBaseline />
-        <Box
-          component="main"
-        >
-            <MyAppBar title="Quiz"/>
-        </Box>
-      </Box>
-    </ThemeProvider>
+    <Box
+    >
+        <MyAppBar title="Quiz"/>
+    </Box>
   );
 }

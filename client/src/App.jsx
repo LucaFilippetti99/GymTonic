@@ -27,18 +27,17 @@ function App() {
 
   return (
     <BrowserRouter>
+
     <ThemeProvider theme={defaultTheme}>
       <Box sx={{ display: 'flex' }}>
         <CssBaseline />
-    <Routes>
+        <Routes>
       <Route path='/' element={<Homepage />} />
       <Route path='/exercises' element={<Exercises />} />
       <Route path='/dailytraining' element={<DailyTraining />} />
       <Route path='/quiz' element={< Quiz/>} />
       <Route path='*' element={<DefaultRoute />} />
     </Routes>
-      </Box>
-      <Box>
           <FixedBottomNavigation/>
       </Box>
     </ThemeProvider>

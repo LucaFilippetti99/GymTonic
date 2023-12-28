@@ -1,4 +1,4 @@
-import React, { useRef, useState, Suspense } from "react";
+import React, {Suspense } from "react";
 import { Canvas, useLoader, useThree  } from "@react-three/fiber";
 import { Environment, OrbitControls  } from "@react-three/drei";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
@@ -27,16 +27,14 @@ const Model = () => {
   };
 
   return (
-    <>
       <primitive object={gltf.scene} onClick={onModelClick} />
-    </>
   );
 };
 
 export default function ThreeFiber() {
 
   return (
-    <div className="App" style={{ backgroundColor: 'silver' }}>
+    <div className="App" style={{ backgroundColor: 'white' }}>
       <Canvas camera={{ position: [0, 0, 2] }}>
         <Suspense fallback={null}>
           <Model />
@@ -46,4 +44,4 @@ export default function ThreeFiber() {
       </Canvas>
     </div>
   );
-};
+}
