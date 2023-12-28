@@ -11,6 +11,8 @@ import Box from '@mui/material/Box';
 import Exercises from './components/Exercises';
 import Quiz from './components/Quiz';
 import DailyTraining from './components/DailyTraining';
+import { useEffect, useState } from 'react';
+import API from './API';
 
 function DefaultRoute() {
   return (
@@ -25,6 +27,35 @@ const defaultTheme = createTheme();
 
 function App() {
 
+
+  const [muscleGroups, setMuscleGroups] = useState([]);
+  const [exercises, setExercises] = useState([]);
+  const [message, setMessage] = useState('');
+
+    // If an error occurs, the error message will be shown in a toast.
+    const handleErrors = (err) => {
+      let msg = '';
+      if (err.error) msg = err.error;
+      else if (String(err) === "string") msg = String(err);
+      else msg = "Unknown Error";
+      setMessage(msg); // WARN: a more complex application requires a queue of messages. In this example only last error is shown.
+    }
+
+    useEffect(() => {
+      const init = async () => {
+        try {
+            const muscleGroupsToLoad = await API.getMuscleGroups();
+            const exercisesToLoad = await API.getAllExercises();
+            setMuscleGroups(muscleGroupsToLoad);
+            setExercises(exercisesToLoad);
+          }
+        catch (err) {
+          handleErrors(err);
+        }
+      };
+      init();
+    }, []);
+
   return (
     <BrowserRouter>
 
@@ -32,10 +63,10 @@ function App() {
       <Box sx={{ display: 'flex' }}>
         <CssBaseline />
         <Routes>
-      <Route path='/' element={<Homepage />} />
+      <Route path='/' element={<Homepage muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/exercises' element={<Exercises />} />
       <Route path='/dailytraining' element={<DailyTraining />} />
-      <Route path='/quiz' element={< Quiz/>} />
+      <Route path='/quiz' element={<Quiz/>} />
       <Route path='*' element={<DefaultRoute />} />
     </Routes>
           <FixedBottomNavigation/>

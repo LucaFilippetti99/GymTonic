@@ -3,6 +3,7 @@ import { Canvas, useLoader} from "@react-three/fiber";
 import { Environment, OrbitControls  } from "@react-three/drei";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import PopupHP from "./PopUpHomepage";
+import ExerciseList from "./ExerciseList";
 
 const CustomOrbitControls = () => {
 
@@ -26,15 +27,24 @@ const Model = ({ onModelClick }) => {
   );
 };
 
-export default function ThreeFiber() {
+export default function ThreeFiber(props) {
+
+  const {muscleGroups, exercises} = props;
+
   const [popupOpen, setPopupOpen] = useState(false);
-  const [exerciseName, setExerciseName] = useState('');
+  const [selectedMuscleGroup, setSelectedMuscleGroup] = useState('');
+  const [selectedExercises, setSelectedExercises] = useState([]);
 
   const handleModelClick = (e) => {
     e.stopPropagation(); 
     const clickedObject = e.object.name;
-    console.log("you clicked", clickedObject);
-    setExerciseName(clickedObject);
+
+    const muscleGroupSel = muscleGroups.find(musclegroup => musclegroup.musclegroup === clickedObject);
+    
+    const filteredExercises = exercises.filter(e => e.idmusclegroup === muscleGroupSel.idmusclegroup);
+
+    setSelectedMuscleGroup(clickedObject);
+    setSelectedExercises(filteredExercises);
     setPopupOpen(true);
   };
 
@@ -48,8 +58,8 @@ export default function ThreeFiber() {
       <PopupHP
         open={popupOpen}
         handleClose={closePopup}
-        title={exerciseName}
-        content={<p>Content specific to {exerciseName}</p>}
+        title={selectedMuscleGroup}
+        content={<ExerciseList exercises={selectedExercises} />}               
       />
       <Canvas camera={{ position: [0, 0, 2] }}>
         <Suspense fallback={null}>

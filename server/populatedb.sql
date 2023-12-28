@@ -75,9 +75,9 @@ INSERT INTO "users" ("id", "email", "name", "hash", "salt", "level") VALUES
 
 
 INSERT INTO "musclegroups" ("idmusclegroup", "musclegroup", "numdone") VALUES 
-(1, 'Chest', 25),
-(2, 'Quads', 17),
-(3, 'Back', 30);
+(1, 'CHEST', 25),
+(2, 'QUADRICIPITES', 17),
+(3, 'BACK', 30);
 
 INSERT INTO "quiz" ("idquiz", "idmusclegroup", "unlockat", "passed") VALUES 
 (1, 1, 20, 0),
