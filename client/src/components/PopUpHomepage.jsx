@@ -13,9 +13,6 @@ const PopupHP = ({ open, handleClose, title, content }) => {
         {content}
       </DialogContent>
       <DialogActions>
-        <Button onClick={handleClose} color="primary">
-          Close
-        </Button>
       </DialogActions>
     </Dialog>
   );

@@ -40,7 +40,6 @@ export default function ThreeFiber() {
 
   const closePopup = () => {
     setPopupOpen(false);
-    setExerciseName('');
   };
 
 
@@ -49,7 +48,7 @@ export default function ThreeFiber() {
       <PopupHP
         open={popupOpen}
         handleClose={closePopup}
-        title={`Exercise: ${exerciseName}`}
+        title={exerciseName}
         content={<p>Content specific to {exerciseName}</p>}
       />
       <Canvas camera={{ position: [0, 0, 2] }}>
