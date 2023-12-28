@@ -4,13 +4,12 @@ import Stack from '@mui/system/Stack';
 import MyAppBar from './MyAppBar';
 import NestedList from './NestedListMuscleGroups';
 import styled from '@mui/system/styled';
+import Typography from '@mui/material/Typography';
 
 const Item = styled('div')(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-    border: '1px solid',
     borderColor: theme.palette.mode === 'dark' ? '#444d58' : '#ced7e0',
     padding: theme.spacing(1),
-    borderRadius: '4px',
     textAlign: 'center',
   }));
 
@@ -18,9 +17,14 @@ export default function Exercises() {
 
   return (
     <Box sx={{ width: '100%' }}>
-    <Stack spacing={2}>
+    <Stack 
+        spacing={5}>
       <Item><MyAppBar title="Exercises" /></Item>
-      <Item>  <NestedList /></Item>
+      <Item sx={{ overflowY: "scroll", maxHeight: "600px" }}
+        container>  <NestedList /></Item>
+      <Item><Typography variant="h5" gutterBottom>
+      Tap on one muscle group to look for related exercises
+      </Typography></Item>
     </Stack>
   </Box>
 

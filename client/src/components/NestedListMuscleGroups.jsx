@@ -13,9 +13,15 @@ import ExpandMore from '@mui/icons-material/ExpandMore';
 import StarBorder from '@mui/icons-material/StarBorder';
 
 export default function NestedList() {
-  const [open, setOpen] = React.useState(true);
+  const [openArms, setOpenArms] = React.useState(false);
+  const [openChest, setOpenChest] = React.useState(false);
+  const [openBack, setOpenBack] = React.useState(false);
 
-  const handleClick = () => {
+  const [openShoulder, setOpenShoulder] = React.useState(false);
+  const [openLegs, setOpenLegs] = React.useState(false);
+  const [openCalves, setOpenCalves] = React.useState(false);
+
+  const handleClick = (open, setOpen) => {
     setOpen(!open);
   };
 
@@ -25,32 +31,128 @@ export default function NestedList() {
       component="nav"
       aria-labelledby="nested-list-subheader"
     >
-      <ListItemButton>
-        <ListItemIcon>
-          <SendIcon />
-        </ListItemIcon>
-        <ListItemText primary="Sent mail" />
+      <ListItemButton onClick={() => handleClick(openArms, setOpenArms)}>
+      {open ? <ExpandLess /> : <ExpandMore />}
+        <ListItemText primary="Arms" />
       </ListItemButton>
-      <ListItemButton>
-        <ListItemIcon>
-          <DraftsIcon />
-        </ListItemIcon>
-        <ListItemText primary="Drafts" />
-      </ListItemButton>
-      <ListItemButton onClick={handleClick}>
-        <ListItemIcon>
-          <InboxIcon />
-        </ListItemIcon>
-        <ListItemText primary="Inbox" />
-        {open ? <ExpandLess /> : <ExpandMore />}
-      </ListItemButton>
-      <Collapse in={open} timeout="auto" unmountOnExit>
+      <Collapse in={openArms} timeout="auto" unmountOnExit>
         <List component="div" disablePadding>
-          <ListItemButton sx={{ pl: 4 }}>
-            <ListItemIcon>
-              <StarBorder />
-            </ListItemIcon>
-            <ListItemText primary="Starred" />
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="1" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="2" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="3" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="4" />
+          </ListItemButton>
+        </List>
+      </Collapse>
+
+      <ListItemButton onClick={() => handleClick(openChest, setOpenChest)}>
+      {open ? <ExpandLess /> : <ExpandMore />}
+        <ListItemText primary="Chest" />
+      </ListItemButton>
+      <Collapse in={openChest} timeout="auto" unmountOnExit>
+        <List component="div" disablePadding>
+        <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="1" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="2" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="3" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="4" />
+          </ListItemButton>
+        </List>
+      </Collapse>
+
+      <ListItemButton onClick={() => handleClick(openBack, setOpenBack)}>
+      {open ? <ExpandLess /> : <ExpandMore />}
+        <ListItemText primary="Back" />
+      </ListItemButton>
+      <Collapse in={openBack} timeout="auto" unmountOnExit>
+        <List component="div" disablePadding>
+        <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="1" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="2" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="3" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="4" />
+          </ListItemButton>
+        </List>
+      </Collapse>
+
+      <ListItemButton onClick={() => handleClick(openShoulder, setOpenShoulder)}>
+      {open ? <ExpandLess /> : <ExpandMore />}
+        <ListItemText primary="Shoulder" />
+      </ListItemButton>
+      <Collapse in={openShoulder} timeout="auto" unmountOnExit>
+        <List component="div" disablePadding>
+        <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="1" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="2" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="3" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="4" />
+          </ListItemButton>
+        </List>
+      </Collapse>
+
+      <ListItemButton onClick={() => handleClick(openLegs, setOpenLegs)}>
+      {open ? <ExpandLess /> : <ExpandMore />}
+        <ListItemText primary="Legs" />
+      </ListItemButton>
+      <Collapse in={openLegs} timeout="auto" unmountOnExit>
+        <List component="div" disablePadding>
+        <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="1" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="2" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="3" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="4" />
+          </ListItemButton>
+        </List>
+      </Collapse>
+
+      <ListItemButton onClick={() => handleClick(openCalves, setOpenCalves)}>
+      {open ? <ExpandLess /> : <ExpandMore />}
+        <ListItemText primary="Calves" />
+      </ListItemButton>
+      <Collapse in={openCalves} timeout="auto" unmountOnExit>
+        <List component="div" disablePadding>
+        <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="1" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="2" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="3" />
+          </ListItemButton>
+          <ListItemButton sx={{ pl: 8 }}>
+            <ListItemText primary="4" />
           </ListItemButton>
         </List>
       </Collapse>
