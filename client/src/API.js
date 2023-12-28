@@ -14,7 +14,7 @@ function getJson(httpResponsePromise) {
                     // the server always returns a JSON, even empty {}. Never null or non json, otherwise the method will fail
                     response.json()
                         .then(json => resolve(json))
-                        .catch(err => reject({ error: "Cannot parse server response" }))
+                        .catch(err => reject({ error: "Cannot parse server response_OK" }))
 
                 } else {
                     // analyzing the cause of error

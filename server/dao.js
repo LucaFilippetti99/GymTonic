@@ -111,7 +111,7 @@ exports.deleteDailyTraining = async () => {
   const sql = "DELETE FROM dailytraining";
 
   const result = await dbRunAsync(db, sql, []);
-  return result;
+  return {};
 };
 
 
@@ -121,7 +121,7 @@ exports.deleteExDailyTraining = async (idex) => {
   const sql = "DELETE FROM dailytraining WHERE idex=?";
 
   const result = await dbRunAsync(db, sql, [idex]);
-  return result;
+  return {};
 };
 
 

@@ -11,7 +11,7 @@ import { Delete } from '@mui/icons-material';
 import { useEffect } from 'react';
 import API from '../API';
 
-export default function CheckboxList() {
+export default function DailyTrainingList() {
   const [checked, setChecked] = React.useState([0]);
   const [dailyTraining, setDailyTraining] = React.useState([]);
 
