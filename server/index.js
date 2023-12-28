@@ -186,6 +186,17 @@ app.get('/api/exercises/:idex',
   }
 );
 
+app.get('/api/dailytraining',
+  async (req, res) => {
+    try {
+      const dailytraining = await dao.listDailyTraining();
+      res.json(dailytraining);
+    } catch {
+      res.status(500).json({ errors: ["Database error"] });
+    }
+  }
+);
+
 // TO DO check non funziona
 /* add specific exercise to daily training */
 app.post('/api/dailytraining',

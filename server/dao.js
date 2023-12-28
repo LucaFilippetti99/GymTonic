@@ -72,6 +72,12 @@ exports.listExercisesMuscleGroup = async (idmusclegroup) => {
   return listExercises;
 };
 
+exports.listDailyTraining = async () => {
+  const sql = 'SELECT * FROM dailytraining, exercises WHERE dailytraining.idex=exercises.idex';
+  const exercises = await dbAllAsync(db, sql, []);
+  return exercises;
+};
+
 exports.addExDailyTraining = async (idex) => {
 
   const sql1 = 'SELECT * FROM dailytraining WHERE idex=?';
