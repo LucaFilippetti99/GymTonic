@@ -29,8 +29,8 @@ export default function ExerciseList(props) {
     const removeFromDailyTraining = async (idexercise) => {
       try {
         const result = await API.removeExerciseDailyTraining(idexercise);
-        const exercise = dailyTrainingExercises.find(e => e.idex !== idexercise);
-        setDailyTrainingExercises(exercise);
+        const exercises = dailyTrainingExercises.filter(e => e.idex !== idexercise);
+        setDailyTrainingExercises(exercises);
       } catch (err) {
         console.error('Error removing exercise from daily training', err);
       }
