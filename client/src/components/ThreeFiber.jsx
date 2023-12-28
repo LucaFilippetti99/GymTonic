@@ -36,7 +36,7 @@ const Model = () => {
 export default function ThreeFiber() {
 
   return (
-    <div className="App" style={{ backgroundColor: 'black' }}>
+    <div className="App" style={{ backgroundColor: 'silver' }}>
       <Canvas camera={{ position: [0, 0, 2] }}>
         <Suspense fallback={null}>
           <Model />
