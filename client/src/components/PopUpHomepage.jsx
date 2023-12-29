@@ -11,9 +11,10 @@ const PopupHP = ({ open, handleClose, title, content }) => {
       </DialogTitle>
       <DialogContent>
         {content}
+        <Typography fontWeight="bold" style={{ textAlign: 'center' }}>
+          Tap on one exercise for further details
+        </Typography>
       </DialogContent>
-      <DialogActions>
-      </DialogActions>
     </Dialog>
   );
 };

@@ -22,7 +22,7 @@ export default function Exercises() {
       <Item><MyAppBar title="Exercises" /></Item>
       <Item sx={{ overflowY: "scroll", maxHeight: "600px" }}
         container>  <NestedList /></Item>
-      <Item><Typography variant="h5" gutterBottom>
+      <Item><Typography fontWeight="bold" style={{ textAlign: 'center' }} variant="h5">
       Tap on one muscle group to look for related exercises
       </Typography></Item>
     </Stack>
