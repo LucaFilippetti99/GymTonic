@@ -4,6 +4,7 @@ import { Environment, OrbitControls  } from "@react-three/drei";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import PopupHP from "./PopUpHomepage";
 import ExerciseList from "./ExerciseList";
+import { Avatar, Typography} from "@mui/material";
 
 const CustomOrbitControls = () => {
 
@@ -17,7 +18,6 @@ const CustomOrbitControls = () => {
     />
   );
 };
-
 
 const Model = ({ onModelClick }) => {
   const gltf = useLoader(GLTFLoader, "./chad.gltf");
@@ -53,8 +53,25 @@ export default function ThreeFiber(props) {
   };
 
 
+
   return (
     <div className="App" style={{ backgroundColor: 'white' }}>
+      <Avatar
+        src="./logoGymTonic.svg" 
+        alt="Logo"
+        style={{
+          position: 'absolute',
+          top: '7px', 
+          left: '15px', 
+          width: '45px', 
+          height: 'auto', 
+          zIndex: 9999, 
+        }}/>
+      <div style={{ position: 'absolute', bottom: '80px', width: '100%', textAlign: 'center' }}>
+        <Typography fontWeight="bold">
+          Tap on one muscle group to get started
+        </Typography>
+      </div>
       <PopupHP
         open={popupOpen}
         handleClose={closePopup}
