@@ -5,6 +5,20 @@ import ListItemText from '@mui/material/ListItemText';
 import Collapse from '@mui/material/Collapse';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
+import { styled } from '@mui/system';
+
+
+const CustomList = styled(List)({
+  width: '100%',
+  maxWidth: 360,
+  bgcolor: 'background.paper',
+  maxHeight: '80vh',
+  overflowY: 'auto',
+  scrollbarWidth: 'thin', // Nasconde la scrollbar per i browser non basati su WebKit
+  '&::-webkit-scrollbar': {
+    display: 'none', // Nasconde la scrollbar per i browser basati su WebKit (es. Chrome, Safari)
+  },
+});
 
 export default function NestedList(props) {
 
@@ -53,8 +67,7 @@ export default function NestedList(props) {
 
 
   return (
-    <List
-      sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper', maxHeight: '80vh', overflowY: 'auto' }}
+    <CustomList
       component="nav"
       aria-labelledby="nested-list-subheader"
     >
@@ -108,7 +121,7 @@ export default function NestedList(props) {
 
 
 
-    </List>
+    </CustomList>
 
   );
 }
