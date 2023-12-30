@@ -13,7 +13,10 @@ const Item = styled('div')(({ theme }) => ({
     textAlign: 'center',
   }));
 
-export default function Exercises() {
+export default function Exercises(props) {
+
+  const {muscleGroups, exercises} = props;
+
 
   return (
     <Box sx={{ width: '100%' }}>
@@ -21,7 +24,7 @@ export default function Exercises() {
         spacing={5}>
       <Item><MyAppBar title="Exercises" /></Item>
       <Item sx={{ overflowY: "scroll", maxHeight: "600px" }}
-        container>  <NestedList /></Item>
+        container>  <NestedList muscleGroups={muscleGroups} exercises={exercises}/></Item>
       <Item><Typography fontWeight="bold" style={{ textAlign: 'center' }} variant="h5">
       Tap on one muscle group to look for related exercises
       </Typography></Item>

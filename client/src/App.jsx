@@ -64,7 +64,7 @@ function App() {
         <CssBaseline />
         <Routes>
       <Route path='/' element={<Homepage muscleGroups={muscleGroups} exercises={exercises}/>} />
-      <Route path='/exercises' element={<Exercises />} />
+      <Route path='/exercises' element={<Exercises muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/dailytraining' element={<DailyTraining />} />
       <Route path='/quiz' element={<Quiz/>} />
       <Route path='*' element={<DefaultRoute />} />

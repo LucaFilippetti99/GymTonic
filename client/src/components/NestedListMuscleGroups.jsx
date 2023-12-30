@@ -5,115 +5,112 @@ import ListItemText from '@mui/material/ListItemText';
 import Collapse from '@mui/material/Collapse';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
-  
-export default function NestedList() {
-  const [openArms, setOpenArms] = React.useState(false);
-  const [openChest, setOpenChest] = React.useState(false);
-  const [openBack, setOpenBack] = React.useState(false);
 
-  const [openShoulder, setOpenShoulder] = React.useState(false);
-  const [openLegs, setOpenLegs] = React.useState(false);
+export default function NestedList(props) {
 
-  const handleClick = (open, setOpen) => {
-    setOpen(!open);
+
+  const [openStates, setOpenStates] = React.useState({});
+  const [openInternalStates, setOpenInternalStates] = React.useState({});
+
+
+  const { muscleGroups, exercises } = props;
+
+  const uniqueBodyParts = [...new Set(muscleGroups.map(muscleGroup => muscleGroup.bodypart))];
+  console.log(uniqueBodyParts);
+
+  React.useEffect(() => {
+    const initialState = {};
+    const initialInternalState = {};
+
+    uniqueBodyParts.forEach(bodyPart => {
+      initialState[bodyPart.replace(/\s/g, '')] = false;
+    });
+    setOpenStates(initialState);
+
+    muscleGroups.forEach((mC) => {
+      initialInternalState[mC.bodypart + mC.musclegroup.replace(/\s/g, '')] = false;
+    });
+    setOpenInternalStates(initialInternalState);
+
+  }, []);
+
+
+  const handleClick = (menu) => {
+    setOpenStates(prevStates => ({
+      ...prevStates,
+      [menu]: !prevStates[menu],
+    }));
   };
+
+  const handleInternalClick = (menu) => {
+    setOpenInternalStates((prevInternalStates) => ({
+      ...prevInternalStates,
+      [menu]: !prevInternalStates[menu],
+    }));
+  };
+
+
+
 
   return (
     <List
-      sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}
+      sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper', maxHeight: '80vh', overflowY: 'auto' }}
       component="nav"
       aria-labelledby="nested-list-subheader"
     >
-      <ListItemButton onClick={() => handleClick(openArms, setOpenArms)}
-      >
-      {openArms ? <ExpandLess /> : <ExpandMore />}
-        <ListItemText primary="Arms" />
-      </ListItemButton>
-      <Collapse in={openArms} timeout="auto" unmountOnExit>
-        <List component="div" disablePadding>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Biceps" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Triceps" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Forearms" />
-          </ListItemButton>
-        </List>
-      </Collapse>
 
-      <ListItemButton onClick={() => handleClick(openChest, setOpenChest)}>
-      {openChest ? <ExpandLess /> : <ExpandMore />}
-        <ListItemText primary="Chest" />
-      </ListItemButton>
-      <Collapse in={openChest} timeout="auto" unmountOnExit>
-        <List component="div" disablePadding>
-        <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Upper chest" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Lower chest" />
-          </ListItemButton>
-        </List>
-      </Collapse>
+      {uniqueBodyParts.map((bodyPart) => {
 
-      <ListItemButton onClick={() => handleClick(openBack, setOpenBack)}>
-      {openBack ? <ExpandLess /> : <ExpandMore />}
-        <ListItemText primary="Back" />
-      </ListItemButton>
-      <Collapse in={openBack} timeout="auto" unmountOnExit>
-        <List component="div" disablePadding>
-        <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Latissimus Dorsi" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Trapezius" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Rhomboids" />
-          </ListItemButton>
-        </List>
-      </Collapse>
+        const nomeStato = bodyPart.replace(/\s/g, '');
+        return (
+          <>
+            <ListItemButton onClick={() => handleClick(nomeStato)}>
+              {openStates[nomeStato] ? <ExpandLess /> : <ExpandMore />}
+              <ListItemText primary={bodyPart} />
+            </ListItemButton>
 
-      <ListItemButton onClick={() => handleClick(openShoulder, setOpenShoulder)}>
-      {openShoulder ? <ExpandLess /> : <ExpandMore />}
-        <ListItemText primary="Shoulder" />
-      </ListItemButton>
-      <Collapse in={openShoulder} timeout="auto" unmountOnExit>
-        <List component="div" disablePadding>
-        <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Anterior Deltoid" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Lateral Deltoid" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Posterior Deltoid" />
-          </ListItemButton>
-        </List>
-      </Collapse>
+            <Collapse in={openStates[nomeStato]} timeout="auto" unmountOnExit>
+              <List component="div" disablePadding>
+                {muscleGroups.filter(mC => mC.bodypart === bodyPart).map(mC => {
+                  const nomeStatoInterno = mC.bodypart.replace(/\s/g, '') + mC.musclegroup.replace(/\s/g, '');
+                  return (
+                    <>
+                      <ListItemButton onClick={() => handleInternalClick(nomeStatoInterno)} sx={{ pl: 10 }}>
+                        {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
+                        <ListItemText primary={mC.musclegroup} />
+                      </ListItemButton>
+                      <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
+                        <List component="div" disablePadding>
+                          {exercises.filter(ex => ex.idmusclegroup === mC.idmusclegroup).map(ex => {
+                            return (
+                              <ListItemButton key={ex.id} sx={{ pl: 14 }}>
+                                <ListItemText primary={ex.exname} />
+                              </ListItemButton>
+                            );
+                          })}
 
-      <ListItemButton onClick={() => handleClick(openLegs, setOpenLegs)}>
-      {openLegs ? <ExpandLess /> : <ExpandMore />}
-        <ListItemText primary="Legs" />
-      </ListItemButton>
-      <Collapse in={openLegs} timeout="auto" unmountOnExit>
-        <List component="div" disablePadding>
-        <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Quadriceps" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Hamstrings" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Glutes" />
-          </ListItemButton>
-          <ListItemButton sx={{ pl: 8 }}>
-            <ListItemText primary="Calves" />
-          </ListItemButton>
-        </List>
-      </Collapse>
+                        </List>
+                      </Collapse>
+                    </>
+                  )
+
+                })}
+
+              </List>
+
+            </Collapse>
+          </>
+        );
+
+      })
+
+      }
+
+
+
     </List>
+
   );
 }
+
+  
