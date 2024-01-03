@@ -50,6 +50,12 @@ exports.listExercises = async () => {
   return exercises;
 };
 
+exports.listQuizzes = async () => {
+  const sql = 'SELECT * FROM quiz';
+  const quizzes = await dbAllAsync(db, sql, []);
+  return quizzes;
+};
+
 // This function retrieves info about one specific exercise
 exports.exerciseInfo = async (idex) => {
   const sql = 'SELECT exercises.*, CASE WHEN dailytraining.idex IS NOT NULL THEN 1 ELSE 0 END AS indailytraining FROM exercises LEFT JOIN dailytraining ON exercises.idex = dailytraining.idex WHERE exercises.idex=?';

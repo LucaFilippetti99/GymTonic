@@ -171,6 +171,16 @@ app.get('/api/exercises',
   }
 );
 
+app.get('/api/quizzes', async (req, res) => {
+  try {
+    const quizzes = await dao.listQuizzes();
+    res.json(quizzes);
+  } catch {
+    res.status(500).json({ errors: ["Database error"] });
+  }
+}
+);
+
 
 // TO DO check non funziona
 /* returns info on a specified exercise */

@@ -55,6 +55,12 @@ const getExerciseInfo = async (idex) => {
     );
 }
 
+const getAllQuizzes = async () => {
+    return getJson(
+        fetch(SERVER_URL + 'quizzes')
+    )
+}
+
 const getDailyTraining = async () => {
     return getJson(
         fetch(SERVER_URL + 'dailytraining')
@@ -104,7 +110,7 @@ const tickExerciseDailyTraining = async (idex) => {
 
 
 const API = { getAllExercises, getMuscleGroups, getExercisesMuscleGroup, 
-    getExerciseInfo, removeAllExercisesDailyTraining, 
+    getExerciseInfo, getAllQuizzes, removeAllExercisesDailyTraining, 
     removeExerciseDailyTraining, addExerciseDailyTraining,
     tickExerciseDailyTraining, getDailyTraining };
 export default API;

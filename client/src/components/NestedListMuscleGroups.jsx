@@ -6,6 +6,10 @@ import Collapse from '@mui/material/Collapse';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import { styled } from '@mui/system';
+import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
+import TextField from '@mui/material/TextField';
+import SearchIcon from '@mui/icons-material/Search';
 
 
 const CustomList = styled(List)({
@@ -20,17 +24,26 @@ const CustomList = styled(List)({
   },
 });
 
+const SearchField = styled(TextField)({
+  position: 'absolute',
+  top: 0,
+  right: 0,
+  zIndex: 1,
+  marginRight: '10px', // Aggiungi margine se necessario
+});
+
 export default function NestedList(props) {
 
 
   const [openStates, setOpenStates] = React.useState({});
   const [openInternalStates, setOpenInternalStates] = React.useState({});
 
-
   const { muscleGroups, exercises } = props;
 
   const uniqueBodyParts = [...new Set(muscleGroups.map(muscleGroup => muscleGroup.bodypart))];
-  console.log(uniqueBodyParts);
+
+  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
+
 
   React.useEffect(() => {
     const initialState = {};
@@ -63,7 +76,9 @@ export default function NestedList(props) {
     }));
   };
 
-
+  const toggleSearch = () => {
+    setIsSearchOpen((prev) => !prev);
+  };
 
 
   return (
@@ -112,6 +127,25 @@ export default function NestedList(props) {
               </List>
 
             </Collapse>
+
+            {isSearchOpen && (
+        <SearchField
+          variant="standard"
+          placeholder="Search..."
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton onClick={toggleSearch}>
+                  <SearchIcon />
+                </IconButton>
+              </InputAdornment>
+            ),
+          }}
+        />
+      )}
+      <IconButton onClick={toggleSearch} size="large" style={{ position: 'absolute', top: 0, right: 0, zIndex: 0 }}>
+        <SearchIcon />
+      </IconButton>
           </>
         );
 
