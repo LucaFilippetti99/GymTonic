@@ -11,6 +11,10 @@ import ReactPlayer from 'react-player'
 import { IconButton } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
 import { Badge } from '@mui/material';
+import { Add } from '@mui/icons-material';
+import { DeleteOutline } from '@mui/icons-material';
+import API from '../API';
+
 
 const Item = styled('div')(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -25,7 +29,7 @@ function capitalizeFirstLetter(string) {
 
 export default function Exercise(props) {
 
-    const { muscleGroups, exercises } = props;
+    const { muscleGroups, exercises, dailyTraining } = props;
 
 
     const navigate = useNavigate();
@@ -34,12 +38,54 @@ export default function Exercise(props) {
     const exercise = exercises.find((ex) => ex.idex === parseInt(id, 10));
     const tips = exercise.tips.split('|');
     const toAvoid = exercise.toavoid.split('|');
-    const muscleGroup = muscleGroups.find( (mG) => mG.idmusclegroup === exercise.idmusclegroup);
+    const muscleGroup = muscleGroups.find((mG) => mG.idmusclegroup === exercise.idmusclegroup);
     const bodypart = capitalizeFirstLetter(muscleGroup.bodypart);
-    const badgeText = muscleGroup.musclegroup + " - "+bodypart;
+    const badgeText = muscleGroup.musclegroup + " - " + bodypart;
+
+    const [showAddIcon, setShowAddIcon] = useState(true);
+    const [showDeleteIcon, setShowDeleteIcon] = useState(false);
+    const [message, setMessage] = useState('');
+    console.log(dailyTraining)
+    const isInDailyTraining = dailyTraining.find( (ex) => ex.idex === parseInt(id,10));
+
+    const handleErrors = (err) => {
+        let msg = '';
+        if (err.error) msg = err.error;
+        else if (String(err) === "string") msg = String(err);
+        else msg = "Unknown Error";
+        setMessage(msg); // WARN: a more complex application requires a queue of messages. In this example only last error is shown.
+    }
+
+
+    const handleClickAdd = async () => {
+        try {
+            await API.addExerciseDailyTraining(id);
+            setShowAddIcon(false);
+            setShowDeleteIcon(true);
+        } catch (err) {
+            handleErrors(err);
+        }
+    };
+
+    const handleClickDelete = async () => {
+        try {
+            await API.removeExerciseDailyTraining(id);
+            setShowAddIcon(true);
+            setShowDeleteIcon(false);
+
+        } catch (err) {
+            handleErrors(err);
+        }
+
+
+    };
+    console.log(showAddIcon);
+    console.log(showDeleteIcon);
+    console.log(isInDailyTraining);
+
     return (
         <>
-            <Box sx={{ display: 'flex', justifyContent: 'flex-start' ,  height: '100px', marginTop: '30px'}}>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-start', height: '100px', marginTop: '30px' }}>
                 <IconButton onClick={() => navigate('/exercises')}>
                     <ArrowBack />
                 </IconButton>
@@ -56,14 +102,27 @@ export default function Exercise(props) {
                     <Item>
                         <Typography variant="h6" align="center">
                             {exercise.exname}
-                            <Badge color="secondary" 
+
+                        </Typography>
+                        <Badge color="secondary"
                             sx={{
                                 fontSize: '1rem', // Modifica il valore per regolare la dimensione del testo
                                 marginLeft: '50px', // Aggiusta il margine a tuo piacimento
                                 padding: '6px 8px', // Regola il padding interno del badge
+                                marginTop: '20px'
                             }}
                             badgeContent={muscleGroup.musclegroup} />
-                        </Typography>
+                        {(showAddIcon && !isInDailyTraining) ? (
+                            <IconButton sx={{ marginLeft: '450px'}} onClick={handleClickAdd}>
+                                <Add />
+                            </IconButton>
+                        ):null}
+
+                        {(showDeleteIcon || isInDailyTraining) ? (
+                            <IconButton sx={{ marginLeft: '450px'}} onClick={handleClickDelete}>
+                                <DeleteOutline />
+                            </IconButton>
+                        ):null}
                     </Item>
                     <Item>
 

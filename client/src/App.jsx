@@ -33,6 +33,7 @@ function App() {
   const [exercises, setExercises] = useState([]);
   const [message, setMessage] = useState('');
   const [quizzes, setQuizzes] = useState([]);
+  const [dailyTraining, setDailyTraining] = useState([]);
 
 
     // If an error occurs, the error message will be shown in a toast.
@@ -50,9 +51,11 @@ function App() {
             const muscleGroupsToLoad = await API.getMuscleGroups();
             const exercisesToLoad = await API.getAllExercises();
             const quizzesToLoad = await API.getAllQuizzes();
+            const dailyTrainingToLoad = await API.getDailyTraining();
             setQuizzes(quizzesToLoad);
             setMuscleGroups(muscleGroupsToLoad);
             setExercises(exercisesToLoad);
+            setDailyTraining(dailyTrainingToLoad);
           }
         catch (err) {
           handleErrors(err);
@@ -70,7 +73,7 @@ function App() {
         <Routes>
       <Route path='/' element={<Homepage muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/exercises' element={<Exercises muscleGroups={muscleGroups} exercises={exercises}/>} />
-      <Route path='/exercise/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises}/>} />
+      <Route path='/exercise/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} dailyTraining={dailyTraining}/>} />
       <Route path='/dailytraining' element={<DailyTraining />} />
       <Route path='/quiz' element={<Quiz muscleGroups={muscleGroups} quizzes={quizzes}/>} />
       <Route path='*' element={<DefaultRoute />} />
