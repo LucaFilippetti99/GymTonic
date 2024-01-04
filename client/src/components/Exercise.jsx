@@ -42,17 +42,28 @@ export default function Exercise(props) {
     const bodypart = capitalizeFirstLetter(muscleGroup.bodypart);
     const badgeText = muscleGroup.musclegroup + " - " + bodypart;
 
-    const [showAddIcon, setShowAddIcon] = useState(true);
+    const [showAddIcon, setShowAddIcon] = useState(false);
     const [showDeleteIcon, setShowDeleteIcon] = useState(false);
+    const [isInDailyTraining, setIsInDailyTraining] = useState(false);
     const [message, setMessage] = useState('');
+    const [refresh, setRefresh] = useState(false);
 
+    console.log(dailyTraining)
 
-    const isInDailyTraining = dailyTraining.find( (ex) => ex.idex === parseInt(id,10));
     
-    if(isInDailyTraining){
+    useEffect(() => {
+        if(dailyTraining.find( (ex) => ex.idex === parseInt(id,10))){
+        setIsInDailyTraining(true);
         setShowAddIcon(false);
         setShowDeleteIcon(true);
+    }else{
+        setIsInDailyTraining(false);
+        setShowAddIcon(true);
+        setShowDeleteIcon(false);
     }
+
+    },[])
+    
 
     
 
@@ -70,6 +81,8 @@ export default function Exercise(props) {
             await API.addExerciseDailyTraining(id);
             setShowAddIcon(false);
             setShowDeleteIcon(true);
+            setIsInDailyTraining(true);
+            
         } catch (err) {
             handleErrors(err);
         }
@@ -80,16 +93,15 @@ export default function Exercise(props) {
             await API.removeExerciseDailyTraining(id);
             setShowAddIcon(true);
             setShowDeleteIcon(false);
-
+            setIsInDailyTraining(false);
+            
         } catch (err) {
             handleErrors(err);
         }
 
 
     };
-    console.log(showAddIcon);
-    console.log(showDeleteIcon);
-    console.log(isInDailyTraining);
+
 
     return (
         <>
