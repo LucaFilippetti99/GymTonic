@@ -1,54 +1,60 @@
+import { CheckCircleOutlineOutlined, HighlightOffOutlined } from '@mui/icons-material';
+import { Box, Chip, ListItem, ListItemSecondaryAction, ListItemText, Stack, Typography } from '@mui/material';
 import * as React from 'react';
-import { styled, createTheme, ThemeProvider } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
-import Stack from '@mui/system/Stack';
-import Box from '@mui/material/Box';
 import MyAppBar from './MyAppBar';
-
-
-const Item = styled('div')(({ theme }) => ({
-  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-  borderColor: theme.palette.mode === 'dark' ? '#444d58' : '#ced7e0',
-  padding: theme.spacing(1),
-  textAlign: 'center',
-}));
 
 export default function Quiz(props) {
 
   const { muscleGroups, quizzes } = props;
 
-  console.log("muscleGroup"+muscleGroups);
-  console.log("quizzes"+quizzes);
-  
-
   return (
     <Box sx={{ width: '100%' }}>
-      <Stack 
-        spacing={5}>
-        <Item><MyAppBar title="Quiz"/></Item>
-        <Item>
+      <Stack spacing={5}>
+        <MyAppBar title="Quiz" />
+        <Box sx={{ bgcolor: 'background.paper', paddingTop: '50px'}}>
+          {quizzes.map((quiz) => {
 
-        <ul>
-        {quizzes.map(quiz => {
-          console.log(quiz);
-          console.log(quiz.idmusclegroup);
-          console.log(muscleGroups[0].idmusclegroup)
-          // Trova il musclegroup corrispondente all'idmusclegroup del quiz
-          const muscleGroup = muscleGroups.find(group => group.idmusclegroup == quiz.idmusclegroup);
-          // Se non trovi il musclegroup corrispondente, salta questo quiz
-          //if (!muscleGroup) return null;
+            const muscleGroup = muscleGroups.find(group => group.idmusclegroup == quiz.idmusclegroup);
+            const label = `${muscleGroup.musclegroup}: ${muscleGroup.numdone} exercises done`;
 
-          // Costruisci il titolo del quiz
-          const quizTitle = `Quiz about ${muscleGroup.musclegroup}`;
-          console.log(quizTitle);
-          return (
-            <li key={quiz.id}>
-              {quizTitle}
-            </li>
-          );
-        })}
-      </ul>
-      </Item>
+            return (
+              <ListItem key={quiz.idquiz} disablePadding sx={{ marginLeft: '10px' }}>
+                <ListItemText
+                  primary={
+                    <Typography variant="body1">
+                      {label}
+                    </Typography>
+                  }
+                  secondary={
+                    <Typography variant="body2">
+                      {muscleGroup.musclegroup}
+                    </Typography>
+                  }
+                />
+                <ListItemSecondaryAction>
+                  {
+                    quiz.passed ? (
+                      <Chip
+                        label="Passed"
+                        icon={<CheckCircleOutlineOutlined />}
+                        variant="outlined"
+                        color="success"
+                      />
+                    ) : (
+                      <Chip
+                        label="Not Passed"
+                        icon={<HighlightOffOutlined />}
+                        variant="outlined"
+                        color="error"
+                      />
+                    )
+                  }
+                  {/* Inserisci qui il numero o il tasto cliccabile nella parte inferiore a destra */}
+                </ListItemSecondaryAction>
+              </ListItem>
+            );
+          })}
+        </Box>
       </Stack>
     </Box>
   );
