@@ -21,7 +21,7 @@ export default function Quiz(props) {
             return (
               <ListItem key={quiz.idquiz}
               secondaryAction={
-                muscleGroup.numdone > quiz.unlockat ?
+                muscleGroup.numdone >= quiz.unlockat ?
                 <Stack>
             {
                 quiz.passed ? (
