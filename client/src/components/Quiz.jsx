@@ -1,5 +1,6 @@
 import { CheckCircleOutlineOutlined, HighlightOffOutlined } from '@mui/icons-material';
 import { Box, Chip, ListItem, ListItemSecondaryAction, ListItemText, Stack, Typography } from '@mui/material';
+import Button from '@mui/material/Button';
 import * as React from 'react';
 import MyAppBar from './MyAppBar';
 
@@ -18,7 +19,36 @@ export default function Quiz(props) {
             const label = `${muscleGroup.musclegroup}: ${muscleGroup.numdone} exercises done`;
 
             return (
-              <ListItem key={quiz.idquiz} disablePadding sx={{ marginLeft: '10px' }}>
+              <ListItem key={quiz.idquiz}
+              secondaryAction={
+                muscleGroup.numdone > quiz.unlockat ?
+                <Stack>
+            {
+                quiz.passed ? (
+                  <Chip
+                    label="Passed"
+                    icon={<CheckCircleOutlineOutlined />}
+                    variant="outlined"
+                    color="success"
+                  />
+                ) : (
+                  <Chip
+                    label="Not Passed"
+                    icon={<HighlightOffOutlined />}
+                    variant="outlined"
+                    color="error"
+                  />
+                )
+              }
+              {/* Inserisci qui il numero o il tasto cliccabile nella parte inferiore a destra */}
+              <Button>Try now</Button>
+              </Stack> :
+
+              <Typography>
+                Unlock at...
+              </Typography>
+              }
+              >
                 <ListItemText
                   primary={
                     <Typography variant="body1">
@@ -31,26 +61,6 @@ export default function Quiz(props) {
                     </Typography>
                   }
                 />
-                <ListItemSecondaryAction>
-                  {
-                    quiz.passed ? (
-                      <Chip
-                        label="Passed"
-                        icon={<CheckCircleOutlineOutlined />}
-                        variant="outlined"
-                        color="success"
-                      />
-                    ) : (
-                      <Chip
-                        label="Not Passed"
-                        icon={<HighlightOffOutlined />}
-                        variant="outlined"
-                        color="error"
-                      />
-                    )
-                  }
-                  {/* Inserisci qui il numero o il tasto cliccabile nella parte inferiore a destra */}
-                </ListItemSecondaryAction>
               </ListItem>
             );
           })}
