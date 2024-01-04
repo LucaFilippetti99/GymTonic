@@ -9,6 +9,7 @@ import './App.css'
 import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
 import Exercises from './components/Exercises';
+import Exercise from './components/Exercise';
 import Quiz from './components/Quiz';
 import DailyTraining from './components/DailyTraining';
 import { useEffect, useState } from 'react';
@@ -69,6 +70,7 @@ function App() {
         <Routes>
       <Route path='/' element={<Homepage muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/exercises' element={<Exercises muscleGroups={muscleGroups} exercises={exercises}/>} />
+      <Route path='/exercise/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/dailytraining' element={<DailyTraining />} />
       <Route path='/quiz' element={<Quiz muscleGroups={muscleGroups} quizzes={quizzes}/>} />
       <Route path='*' element={<DefaultRoute />} />

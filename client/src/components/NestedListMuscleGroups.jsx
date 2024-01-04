@@ -1,4 +1,6 @@
-import * as React from 'react';
+import { Container, Spinner, Button } from 'react-bootstrap';
+import { Link, Navigate, useNavigate} from 'react-router-dom';
+import { useEffect, useState } from "react";
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
@@ -10,6 +12,8 @@ import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import SearchIcon from '@mui/icons-material/Search';
+import ClearIcon from '@mui/icons-material/Clear';
+
 
 
 const CustomList = styled(List)({
@@ -22,30 +26,50 @@ const CustomList = styled(List)({
   '&::-webkit-scrollbar': {
     display: 'none', // Nasconde la scrollbar per i browser basati su WebKit (es. Chrome, Safari)
   },
+  paddingRight: '20px',
 });
 
 const SearchField = styled(TextField)({
-  position: 'absolute',
-  top: 0,
-  right: 0,
+  position: 'relative',
   zIndex: 1,
-  marginRight: '10px', // Aggiungi margine se necessario
+  marginRight: 10, // Aggiungi margine quando la barra di ricerca è chiusa
+  transition: 'margin-right 0.3s ease', // Aggiungi transizione per l'animazione
+
+  top: 0,
 });
+
+const SearchSection = styled('div')({
+  //position: 'fixed',
+  width: '100%',
+  maxWidth: 360,
+  //top: 0,
+  //right: 0,
+  zIndex: 1000,
+  display: 'flex',
+  justifyContent: 'right',
+  padding: '10px',
+});
+
 
 export default function NestedList(props) {
 
 
-  const [openStates, setOpenStates] = React.useState({});
-  const [openInternalStates, setOpenInternalStates] = React.useState({});
+  const [openStates, setOpenStates] = useState({});
+  const [openInternalStates, setOpenInternalStates] = useState({});
 
   const { muscleGroups, exercises } = props;
 
+
   const uniqueBodyParts = [...new Set(muscleGroups.map(muscleGroup => muscleGroup.bodypart))];
 
-  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isSearchIconVisible, setIsSearchIconVisible] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const navigate = useNavigate();
 
 
-  React.useEffect(() => {
+  useEffect(() => {
     const initialState = {};
     const initialInternalState = {};
 
@@ -78,86 +102,110 @@ export default function NestedList(props) {
 
   const toggleSearch = () => {
     setIsSearchOpen((prev) => !prev);
+    setIsSearchIconVisible((prev) => !prev);
+  };
+
+  const closeSearch = () => {
+    setIsSearchOpen(false);
+    setIsSearchIconVisible(true);
+  };
+
+  const handleSearch = (event) => {
+    setSearchQuery(event.target.value);
   };
 
 
   return (
-    <CustomList
-      component="nav"
-      aria-labelledby="nested-list-subheader"
-    >
+    <>
 
-      {uniqueBodyParts.map((bodyPart) => {
+      <SearchSection>
+        {isSearchIconVisible && (
+          <IconButton onClick={toggleSearch} size="small" >
+            <SearchIcon />
+          </IconButton>
+        )}
 
-        const nomeStato = bodyPart.replace(/\s/g, '');
-        return (
-          <>
-            <ListItemButton onClick={() => handleClick(nomeStato)}>
-              {openStates[nomeStato] ? <ExpandLess /> : <ExpandMore />}
-              <ListItemText primary={bodyPart} />
-            </ListItemButton>
+        {isSearchOpen && (
 
-            <Collapse in={openStates[nomeStato]} timeout="auto" unmountOnExit>
-              <List component="div" disablePadding>
-                {muscleGroups.filter(mC => mC.bodypart === bodyPart).map(mC => {
-                  const nomeStatoInterno = mC.bodypart.replace(/\s/g, '') + mC.musclegroup.replace(/\s/g, '');
-                  return (
-                    <>
-                      <ListItemButton onClick={() => handleInternalClick(nomeStatoInterno)} sx={{ pl: 10 }}>
-                        {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
-                        <ListItemText primary={mC.musclegroup} />
-                      </ListItemButton>
-                      <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
-                        <List component="div" disablePadding>
-                          {exercises.filter(ex => ex.idmusclegroup === mC.idmusclegroup).map(ex => {
-                            return (
-                              <ListItemButton key={ex.id} sx={{ pl: 14 }}>
-                                <ListItemText primary={ex.exname} />
-                              </ListItemButton>
-                            );
-                          })}
+          <SearchField
+            variant="standard"
+            placeholder="Search..."
+            value={searchQuery}
+            onChange={handleSearch}
+            className={isSearchOpen ? 'search-open' : ''}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={closeSearch}>
+                    <SearchIcon />
+                  </IconButton>
+                  {searchQuery && (
+                    <IconButton onClick={() => setSearchQuery('')}>
+                      <ClearIcon />
+                    </IconButton>
+                  )}
+                </InputAdornment>
+              ),
+            }}
+          />
 
-                        </List>
-                      </Collapse>
-                    </>
-                  )
+        )}
 
-                })}
+      </SearchSection>
+      <CustomList component="nav" aria-labelledby="nested-list-subheader">
 
-              </List>
+        {uniqueBodyParts.map((bodyPart) => {
+          const nomeStato = bodyPart.replace(/\s/g, '');
+          return (
+            <>
+              <ListItemButton onClick={() => handleClick(nomeStato)}>
+                {openStates[nomeStato] ? <ExpandLess /> : <ExpandMore />}
+                <ListItemText primary={bodyPart} />
+              </ListItemButton>
 
-            </Collapse>
+              <Collapse in={openStates[nomeStato]} timeout="auto" unmountOnExit>
+                <List component="div" disablePadding>
+                  {muscleGroups
+                    .filter(mC => mC.bodypart === bodyPart)
+                    .map(mC => {
+                      const nomeStatoInterno = mC.bodypart.replace(/\s/g, '') + mC.musclegroup.replace(/\s/g, '');
+                      return (
+                        <>
+                          <ListItemButton
+                            onClick={() => handleInternalClick(nomeStatoInterno)}
+                            sx={{ pl: 10 }}
+                          >
+                            {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
+                            <ListItemText primary={mC.musclegroup} />
+                          </ListItemButton>
+                          <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
+                            <List component="div" disablePadding key={nomeStatoInterno}>
+                              {exercises
+                                .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
+                                .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
+                                .map(ex => (
+                                  <ListItemButton key={ex.idex} sx={{ pl: 14 }} onClick={() => navigate(`/exercise/${ex.idex}`)}>
+                                    <ListItemText primary={ex.exname} />
+                                    
+                                  </ListItemButton>
+                                ))}
+                            </List>
+                          </Collapse>
+                        </>
+                      );
+                    })}
+                </List>
+              </Collapse>
+            </>
+          );
+        })}
 
-            {isSearchOpen && (
-        <SearchField
-          variant="standard"
-          placeholder="Search..."
-          InputProps={{
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton onClick={toggleSearch}>
-                  <SearchIcon />
-                </IconButton>
-              </InputAdornment>
-            ),
-          }}
-        />
-      )}
-      <IconButton onClick={toggleSearch} size="large" style={{ position: 'absolute', top: 0, right: 0, zIndex: 0 }}>
-        <SearchIcon />
-      </IconButton>
-          </>
-        );
 
-      })
-
-      }
-
-
-
-    </CustomList>
+      </CustomList>
+    </>
 
   );
 }
 
-  
+
+

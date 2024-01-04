@@ -17,7 +17,7 @@ export default function Exercises(props) {
 
   const {muscleGroups, exercises} = props;
 
-
+ 
   return (
     <Box sx={{ width: '100%' }}>
     <Stack 
