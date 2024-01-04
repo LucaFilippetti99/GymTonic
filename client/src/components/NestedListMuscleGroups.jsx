@@ -1,4 +1,6 @@
-import * as React from 'react';
+import { Container, Spinner, Button } from 'react-bootstrap';
+import { Link, Navigate, useNavigate} from 'react-router-dom';
+import { useEffect, useState } from "react";
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
@@ -52,19 +54,22 @@ const SearchSection = styled('div')({
 export default function NestedList(props) {
 
 
-  const [openStates, setOpenStates] = React.useState({});
-  const [openInternalStates, setOpenInternalStates] = React.useState({});
+  const [openStates, setOpenStates] = useState({});
+  const [openInternalStates, setOpenInternalStates] = useState({});
 
   const { muscleGroups, exercises } = props;
 
+
   const uniqueBodyParts = [...new Set(muscleGroups.map(muscleGroup => muscleGroup.bodypart))];
 
-  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
-  const [isSearchIconVisible, setIsSearchIconVisible] = React.useState(true);
-  const [searchQuery, setSearchQuery] = React.useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isSearchIconVisible, setIsSearchIconVisible] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const navigate = useNavigate();
 
 
-  React.useEffect(() => {
+  useEffect(() => {
     const initialState = {};
     const initialInternalState = {};
 
@@ -179,8 +184,9 @@ export default function NestedList(props) {
                                 .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
                                 .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
                                 .map(ex => (
-                                  <ListItemButton key={ex.id} sx={{ pl: 14 }}>
+                                  <ListItemButton key={ex.idex} sx={{ pl: 14 }} onClick={() => navigate(`/exercise/${ex.idex}`)}>
                                     <ListItemText primary={ex.exname} />
+                                    
                                   </ListItemButton>
                                 ))}
                             </List>
