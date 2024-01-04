@@ -45,8 +45,16 @@ export default function Exercise(props) {
     const [showAddIcon, setShowAddIcon] = useState(true);
     const [showDeleteIcon, setShowDeleteIcon] = useState(false);
     const [message, setMessage] = useState('');
-    console.log(dailyTraining)
+
+
     const isInDailyTraining = dailyTraining.find( (ex) => ex.idex === parseInt(id,10));
+    
+    if(isInDailyTraining){
+        setShowAddIcon(false);
+        setShowDeleteIcon(true);
+    }
+
+    
 
     const handleErrors = (err) => {
         let msg = '';
