@@ -10,7 +10,7 @@ import MyAppBar from './MyAppBar';
 import ReactPlayer from 'react-player'
 import { IconButton } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
-
+import { Badge } from '@mui/material';
 
 const Item = styled('div')(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -19,10 +19,14 @@ const Item = styled('div')(({ theme }) => ({
     textAlign: 'center',
     display: 'flex'
 }));
+function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+}
 
 export default function Exercise(props) {
 
     const { muscleGroups, exercises } = props;
+
 
     const navigate = useNavigate();
     const { id } = useParams();
@@ -30,6 +34,9 @@ export default function Exercise(props) {
     const exercise = exercises.find((ex) => ex.idex === parseInt(id, 10));
     const tips = exercise.tips.split('|');
     const toAvoid = exercise.toavoid.split('|');
+    const muscleGroup = muscleGroups.find( (mG) => mG.idmusclegroup === exercise.idmusclegroup);
+    const bodypart = capitalizeFirstLetter(muscleGroup.bodypart);
+    const badgeText = muscleGroup.musclegroup + " - "+bodypart;
     return (
         <>
             <Box sx={{ display: 'flex', justifyContent: 'flex-start' ,  height: '100px', marginTop: '30px'}}>
@@ -49,6 +56,13 @@ export default function Exercise(props) {
                     <Item>
                         <Typography variant="h6" align="center">
                             {exercise.exname}
+                            <Badge color="secondary" 
+                            sx={{
+                                fontSize: '1rem', // Modifica il valore per regolare la dimensione del testo
+                                marginLeft: '50px', // Aggiusta il margine a tuo piacimento
+                                padding: '6px 8px', // Regola il padding interno del badge
+                            }}
+                            badgeContent={muscleGroup.musclegroup} />
                         </Typography>
                     </Item>
                     <Item>
