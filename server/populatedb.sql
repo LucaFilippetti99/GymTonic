@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS "musclegroups" (
 
 CREATE TABLE IF NOT EXISTS "quiz" (
 	"idquiz" INTEGER,
-	"idmusclegroup" TEXT NOT NULL,
+	"idmusclegroup" INTEGER NOT NULL,
 	"unlockat" INTEGER NOT NULL,
 	"passed" BIT NOT NULL,
 	PRIMARY KEY ("idquiz" AUTOINCREMENT),
