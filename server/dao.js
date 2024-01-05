@@ -34,6 +34,7 @@ const dbGetAsync = (db, sql, params = []) => new Promise((resolve, reject) => {
   });
 });
 
+
 // This function retrieves the whole list of musclegroups
 exports.listMuscleGroups = async () => {
   const sql = 'SELECT * FROM musclegroups';
@@ -42,18 +43,11 @@ exports.listMuscleGroups = async () => {
 };
 
 
-
 // This function retrieves the whole list of exercises
 exports.listExercises = async () => {
   const sql = 'SELECT exercises.*, CASE WHEN dailytraining.idex IS NOT NULL THEN 1 ELSE 0 END AS indailytraining FROM exercises LEFT JOIN dailytraining ON exercises.idex = dailytraining.idex';
   const exercises = await dbAllAsync(db, sql, []);
   return exercises;
-};
-
-exports.listQuizzes = async () => {
-  const sql = 'SELECT * FROM quiz';
-  const quizzes = await dbAllAsync(db, sql, []);
-  return quizzes;
 };
 
 // This function retrieves info about one specific exercise
@@ -76,6 +70,34 @@ exports.listExercisesMuscleGroup = async (idmusclegroup) => {
     return { error: "No exercises found" };
 
   return listExercises;
+};
+
+// This function lists all quizzes
+exports.listQuizzes = async () => {
+  const sql = 'SELECT * FROM quiz';
+  const quizzes = await dbAllAsync(db, sql, []);
+  return quizzes;
+};
+
+// This function retrieves the user level
+exports.getUserLevel = async () => {
+  const sql = 'SELECT level FROM users';
+  const userLevel = await dbGetAsync(db, sql, []);
+  return userLevel;
+};
+
+// This function retrieves all questions
+exports.listQuestions = async () => {
+  const sql = 'SELECT * FROM questions';
+  const questions = await dbAllAsync(db, sql, []);
+  return questions;
+};
+
+// This function retrieves all answers
+exports.listAnswers = async () => {
+  const sql = 'SELECT * FROM answers';
+  const answers = await dbAllAsync(db, sql, []);
+  return answers;
 };
 
 exports.listDailyTraining = async () => {

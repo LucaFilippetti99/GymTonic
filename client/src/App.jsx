@@ -1,19 +1,19 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap-icons/font/bootstrap-icons.css';
-import { Container } from 'react-bootstrap';
-import Homepage from './components/Homepage';
-import FixedBottomNavigation from './components/FixedBottomNavigation';
-import { styled, createTheme, ThemeProvider } from '@mui/material/styles';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import './App.css'
-import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
-import Exercises from './components/Exercises';
-import Exercise from './components/Exercise';
-import Quiz from './components/Quiz';
-import DailyTraining from './components/DailyTraining';
+import CssBaseline from '@mui/material/CssBaseline';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import { useEffect, useState } from 'react';
+import { Container } from 'react-bootstrap';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import API from './API';
+import './App.css';
+import DailyTraining from './components/DailyTraining';
+import Exercise from './components/Exercise';
+import Exercises from './components/Exercises';
+import FixedBottomNavigation from './components/FixedBottomNavigation';
+import Homepage from './components/Homepage';
+import Quiz from './components/Quiz';
 
 function DefaultRoute() {
   return (
@@ -34,6 +34,9 @@ function App() {
   const [message, setMessage] = useState('');
   const [quizzes, setQuizzes] = useState([]);
   const [dailyTraining, setDailyTraining] = useState([]);
+  const [userLevel, setUserLevel] = useState([]);
+  const [questions, setQuestions] = useState([]);
+  const [answers, setAnswers] = useState([]);
 
 
     // If an error occurs, the error message will be shown in a toast.
@@ -52,10 +55,16 @@ function App() {
             const exercisesToLoad = await API.getAllExercises();
             const quizzesToLoad = await API.getAllQuizzes();
             const dailyTrainingToLoad = await API.getDailyTraining();
-            setQuizzes(quizzesToLoad);
+            const userLevelToLoad = await API.getUserLevel();
+            const questionsToLoad = await API.getQuestions();
+            const answersToLoad = await API.getAnswers();
             setMuscleGroups(muscleGroupsToLoad);
             setExercises(exercisesToLoad);
             setDailyTraining(dailyTrainingToLoad);
+            setQuizzes(quizzesToLoad);
+            setUserLevel(userLevelToLoad);
+            setQuestions(questionsToLoad);
+            setAnswers(answersToLoad);
           }
         catch (err) {
           handleErrors(err);
@@ -75,7 +84,7 @@ function App() {
       <Route path='/exercises' element={<Exercises muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/exercise/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} dailyTraining={dailyTraining}/>} />
       <Route path='/dailytraining' element={<DailyTraining />} />
-      <Route path='/quiz' element={<Quiz muscleGroups={muscleGroups} quizzes={quizzes}/>} />
+      <Route path='/quiz' element={<Quiz muscleGroups={muscleGroups} quizzes={quizzes} userLevel={userLevel} questions={questions} answers={answers}/>} />
       <Route path='*' element={<DefaultRoute />} />
     </Routes>
           <FixedBottomNavigation/>

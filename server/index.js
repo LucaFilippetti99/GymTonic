@@ -171,6 +171,7 @@ app.get('/api/exercises',
   }
 );
 
+/* returns all quizzes in db */
 app.get('/api/quizzes', async (req, res) => {
   try {
     const quizzes = await dao.listQuizzes();
@@ -179,6 +180,42 @@ app.get('/api/quizzes', async (req, res) => {
     res.status(500).json({ errors: ["Database error"] });
   }
 }
+);
+
+/* returns userLevel */
+app.get('/api/userlevel',
+  async (req, res) => {
+    try {
+      const userLevel = await dao.getUserLevel();
+      res.json(userLevel);
+    } catch {
+      res.status(500).json({ errors: ["Database error"] });
+    }
+  }
+);
+
+/* returns all questions in db */
+app.get('/api/questions',
+  async (req, res) => {
+    try {
+      const questions = await dao.listQuestions();
+      res.json(questions);
+    } catch {
+      res.status(500).json({ errors: ["Database error"] });
+    }
+  }
+);
+
+/* returns all answers in db */
+app.get('/api/answers',
+  async (req, res) => {
+    try {
+      const answers = await dao.listAnswers();
+      res.json(answers);
+    } catch {
+      res.status(500).json({ errors: ["Database error"] });
+    }
+  }
 );
 
 

@@ -55,16 +55,34 @@ const getExerciseInfo = async (idex) => {
     );
 }
 
+const getDailyTraining = async () => {
+    return getJson(
+        fetch(SERVER_URL + 'dailytraining')
+    );
+}
+
 const getAllQuizzes = async () => {
     return getJson(
         fetch(SERVER_URL + 'quizzes')
     )
 }
 
-const getDailyTraining = async () => {
+const getUserLevel = async () => {
     return getJson(
-        fetch(SERVER_URL + 'dailytraining')
-    );
+        fetch(SERVER_URL + 'userlevel')
+    )
+}
+
+const getQuestions = async () => {
+    return getJson(
+        fetch(SERVER_URL + 'questions')
+    )
+}
+
+const getAnswers = async () => {
+    return getJson(
+        fetch(SERVER_URL + 'answers')
+    )
 }
 
 const removeAllExercisesDailyTraining = async () => {
@@ -110,7 +128,7 @@ const tickExerciseDailyTraining = async (idex) => {
 
 
 const API = { getAllExercises, getMuscleGroups, getExercisesMuscleGroup, 
-    getExerciseInfo, getAllQuizzes, removeAllExercisesDailyTraining, 
+    getExerciseInfo, getAllQuizzes, getUserLevel, getQuestions, getAnswers, removeAllExercisesDailyTraining, 
     removeExerciseDailyTraining, addExerciseDailyTraining,
     tickExerciseDailyTraining, getDailyTraining };
 export default API;
