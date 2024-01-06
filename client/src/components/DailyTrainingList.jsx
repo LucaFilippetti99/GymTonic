@@ -9,11 +9,15 @@ import IconButton from '@mui/material/IconButton';
 import ChangeCircleOutlinedIcon from '@mui/icons-material/ChangeCircleOutlined';
 import { Delete } from '@mui/icons-material';
 import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import API from '../API';
 
 export default function DailyTrainingList() {
   const [checked, setChecked] = React.useState([0]);
   const [dailyTraining, setDailyTraining] = React.useState([]);
+
+  const navigate = useNavigate();
+
 
   useEffect(() => {
     const init = async () => {
@@ -29,8 +33,8 @@ export default function DailyTrainingList() {
   }, []);
 
 
-  const handleExerciseClick = () => {
-
+  const handleExerciseClick = (idex) => {
+    navigate(`/exercises/${idex}`)
   };
 
   const handleToggle = (value) => () => {
@@ -65,7 +69,7 @@ export default function DailyTrainingList() {
                 </>
               }
           >
-            <ListItemButton role={undefined} onClick={handleExerciseClick} dense>
+            <ListItemButton role={undefined} onClick={() => handleExerciseClick(exercise.idex)} dense>
               <ListItemIcon>
                 <Checkbox
                   edge="start"

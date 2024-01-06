@@ -81,7 +81,7 @@ function App() {
         <Routes>
       <Route path='/' element={<Homepage muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/exercises' element={<Exercises muscleGroups={muscleGroups} exercises={exercises}/>} />
-      <Route path='/exercise/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} dailyTraining={dailyTraining}/>} />
+      <Route path='/exercises/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} dailyTraining={dailyTraining}/>} />
       <Route path='/dailytraining' element={<DailyTraining />} />
       <Route path='/quiz' element={<Quiz muscleGroups={muscleGroups} quizzes={quizzes} userLevel={userLevel} questions={questions} answers={answers}/>} />
       <Route path='*' element={<DefaultRoute />} />

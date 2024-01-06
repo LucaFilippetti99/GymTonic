@@ -1,8 +1,6 @@
-import { Container, Spinner, Button } from 'react-bootstrap';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from "react";
 import { styled, createTheme, ThemeProvider } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
 import Stack from '@mui/system/Stack';
 import Box from '@mui/material/Box';
 import { Typography, Paper, List, ListItem } from '@mui/material';
@@ -62,7 +60,7 @@ export default function Exercise(props) {
         setShowDeleteIcon(false);
     }
 
-    },[])
+    },[]);
     
 
     
@@ -106,7 +104,9 @@ export default function Exercise(props) {
     return (
         <>
             <Box sx={{ display: 'flex', justifyContent: 'flex-start', height: '100px', marginTop: '30px' }}>
-                <IconButton onClick={() => navigate('/exercises')}>
+                <IconButton onClick={() => {
+                    navigate(-1);
+                }}>
                     <ArrowBack />
                 </IconButton>
             </Box>

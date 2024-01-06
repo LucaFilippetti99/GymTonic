@@ -82,7 +82,6 @@ export default function NestedList(props) {
       initialInternalState[mC.bodypart + mC.musclegroup.replace(/\s/g, '')] = false;
     });
     setOpenInternalStates(initialInternalState);
-
   }, []);
 
 
@@ -184,7 +183,7 @@ export default function NestedList(props) {
                                 .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
                                 .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
                                 .map(ex => (
-                                  <ListItemButton key={ex.idex} sx={{ pl: 14 }} onClick={() => navigate(`/exercise/${ex.idex}`)}>
+                                  <ListItemButton key={ex.idex} sx={{ pl: 14 }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
                                     <ListItemText primary={ex.exname} />
                                     
                                   </ListItemButton>
