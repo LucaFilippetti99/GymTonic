@@ -90,7 +90,14 @@ INSERT INTO "musclegroups" ("idmusclegroup", "musclegroup", "numdone", "bodypart
 INSERT INTO "quiz" ("idquiz", "idmusclegroup", "unlockat", "passed") VALUES 
 (1, 1, 20, 0),
 (2, 2, 25, 0),
-(3, 3, 20, 1);
+(3, 3, 20, 1),
+(4, 4, 20, 1),
+(5, 5, 20, 1),
+(6, 6, 20, 1),
+(7, 7, 20, 1),
+(8, 8, 20, 1),
+(9, 9, 20, 1),
+(10, 10, 20, 1);
 
 INSERT INTO "exercises" ("idex", "link_url", "idmusclegroup", "exname", "tips", "toavoid") VALUES 
 (1, "https://youtu.be/1ezRy5FcvwY?si=6S6Ux1in3dpOxe2X", 1, "Dumbbell Flyes", "Palms facing each other | Inhale as you lower the dumbbells, exhale as you lift them | Keep your shoulder blades against the bench throughout the entire exercise", "Don't fully extend your arms when lowering the dumbbells | Avoid overloading with excessive weight | Don't perform the repetitions too quickly"),

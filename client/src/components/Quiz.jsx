@@ -17,14 +17,16 @@ export default function Quiz(props) {
 
   const { muscleGroups, quizzes, userLevel, questions, answers} = props;
 
-  const progress = (userLevel / 5) * 100;
+  const progress = (userLevel.level / 5) * 100;
 
   return (
+    <Item sx={{ overflowY: "scroll", maxHeight: '800px', width: '100%'}}
+        container>
     <Box sx={{ width: '100%' }}>
       <Stack spacing={5}>
         <Item><MyAppBar title="Quiz" /></Item>
         <Item>
-          <Typography variant="h6">Livello: {progress}</Typography>
+          <Typography variant="h6">Livello: {userLevel.level}</Typography>
           <LinearProgress variant="determinate" value={progress} />
         </Item>
         <Item>
@@ -88,5 +90,6 @@ export default function Quiz(props) {
         </Item>
       </Stack>
     </Box>
+    </Item>
   );
 }
