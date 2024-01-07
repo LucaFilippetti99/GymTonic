@@ -77,19 +77,19 @@ INSERT INTO "users" ("id", "email", "name", "hash", "salt", "level") VALUES
 
 INSERT INTO "musclegroups" ("idmusclegroup", "musclegroup", "numdone", "bodypart") VALUES 
 (1, 'Chest', 25, 'TRUNK'),
-(2, 'Abdomen', 25, 'TRUNK'),
-(3, 'Back', 30, 'TRUNK'),
-(4, 'Shoulders', 30, 'UPPER LIMBS'),
-(5, 'Biceps', 30, 'UPPER LIMBS'),
-(6, 'Triceps', 30, 'UPPER LIMBS'),
-(7, 'Forearms', 30, 'UPPER LIMBS'),
-(8, 'Glutes', 30, 'LOWER LIMBS'),
-(9, 'Quadriceps', 30, 'LOWER LIMBS'),
-(10, 'Calves', 30, 'LOWER LIMBS');
+(2, 'Abdomen', 20, 'TRUNK'),
+(3, 'Back', 18, 'TRUNK'),
+(4, 'Shoulders', 20, 'UPPER LIMBS'),
+(5, 'Biceps', 20, 'UPPER LIMBS'),
+(6, 'Triceps', 20, 'UPPER LIMBS'),
+(7, 'Forearms', 20, 'UPPER LIMBS'),
+(8, 'Glutes', 20, 'LOWER LIMBS'),
+(9, 'Quadriceps', 17, 'LOWER LIMBS'),
+(10, 'Calves', 20, 'LOWER LIMBS');
 
 INSERT INTO "quiz" ("idquiz", "idmusclegroup", "unlockat", "passed") VALUES 
 (1, 1, 20, 0),
-(2, 2, 25, 0),
+(2, 2, 20, 0),
 (3, 3, 20, 1),
 (4, 4, 20, 1),
 (5, 5, 20, 1),
