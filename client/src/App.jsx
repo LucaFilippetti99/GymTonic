@@ -57,6 +57,7 @@ function App() {
             const userLevelToLoad = await API.getUserLevel();
             const questionsToLoad = await API.getQuestions();
             const answersToLoad = await API.getAnswers();
+            console.log(exercisesToLoad);
             setMuscleGroups(muscleGroupsToLoad);
             setExercises(exercisesToLoad);
             setDailyTraining(dailyTrainingToLoad);
