@@ -11,7 +11,7 @@ export default function MyAppBar(props) {
   return (
     <Box sx={{ width: '100%' }}>
     <MuiAppBar>
-          <Toolbar>
+          <Toolbar sx={{minHeight : 100, height: 100}}>
             <Typography
               component="h1"
               variant="h6"

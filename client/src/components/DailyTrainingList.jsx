@@ -15,7 +15,7 @@ import API from '../API';
 import { Button } from '@mui/material';
 
 const BlinkingListItem = styled(ListItem)(({ theme }) => ({
-  animation: `blinking 0.5s linear infinite`,
+  animation: `blinking 0.7s linear infinite`,
   '@keyframes blinking': {
     '0%': { opacity: 1 },
     '50%': { opacity: 0 },

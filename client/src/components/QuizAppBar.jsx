@@ -41,7 +41,7 @@ export default function QuizAppBar(props) {
   return (
     <Box sx={{ width: '100%' }}>
       <MuiAppBar>
-        <Toolbar>
+        <Toolbar sx={{minHeight : 100, height: 100}}>
           <Box sx={{ flexGrow: 1 }}>
             <Grid container spacing={3}>
               <GridItem xs={2} />

@@ -19,11 +19,11 @@ export default function Exercises(props) {
 
  
   return (
-    <Box sx={{ width: '100%', overflowY: "scroll", maxHeight: "600px" }}>
+    <Box sx={{width: '100%'}} >
     <Stack 
-        spacing={5}>
+        spacing={10}>
       <Item><MyAppBar title="Exercises" /></Item>
-      <Item 
+      <Item sx={{overflowY: "scroll", maxHeight: "500px" }}
         container>  <NestedList muscleGroups={muscleGroups} exercises={exercises}/></Item>
       <Item><Typography fontWeight="bold" style={{ textAlign: 'center' }} variant="h5">
       Tap on one muscle group to look for related exercises

@@ -129,7 +129,7 @@ export default function Exercise(props) {
 
             }}>
                 <Stack
-                    spacing={5}>
+                    spacing={10}>
                     <Item><MyAppBar title="Exercise" /></Item>
                     <Item>
                         <IconButton onClick={() => {

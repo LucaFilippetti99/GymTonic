@@ -46,7 +46,7 @@ export default function Quiz(props) {
   return (
     <Item sx={{ overflowY: "scroll", maxHeight: '95vh', width: '100%'}}>
       <Box sx={{ width: '100%' }}>
-        <Stack spacing={5}>
+        <Stack spacing={10}>
           <Item>
             <QuizAppBar title="Quiz" userLevel={userLevel}/>
           </Item>

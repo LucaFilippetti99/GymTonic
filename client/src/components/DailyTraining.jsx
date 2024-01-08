@@ -18,7 +18,7 @@ export default function DailyTraining() {
   return (
     <Box sx={{ width: '100%' }}>
     <Stack 
-        spacing={5}>
+        spacing={10}>
       <Item><MyAppBar title="Daily training" /></Item>
       <Item sx={{ overflowY: "scroll", maxHeight: "600px" }}
         container>  <DailyTrainingList /></Item>
