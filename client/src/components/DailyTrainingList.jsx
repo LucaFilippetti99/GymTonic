@@ -27,8 +27,8 @@ const BlinkingListItem = styled(ListItem)(({ theme }) => ({
 export default function DailyTrainingList(props) {
 
   const {dirty, setDirty} = props;
+
   const [toRemove, setToRemove] = React.useState(0);
-  const [checked, setChecked] = React.useState([0]);
   const [dailyTraining, setDailyTraining] = React.useState([]);
 
   const navigate = useNavigate();
@@ -48,6 +48,8 @@ export default function DailyTrainingList(props) {
       const init = async () => {
         try {
           const dailyTrainingToLoad = await API.getDailyTraining();
+
+
           setDailyTraining(dailyTrainingToLoad);
         }
         catch (err) {
@@ -64,17 +66,9 @@ export default function DailyTrainingList(props) {
     navigate(`/exercises/${idex}`)
   };
 
-  const handleToggle = (value) => () => {
-    const currentIndex = checked.indexOf(value);
-    const newChecked = [...checked];
-
-    if (currentIndex === -1) {
-      newChecked.push(value);
-    } else {
-      newChecked.splice(currentIndex, 1);
-    }
-
-    setChecked(newChecked);
+  const handleToggle =  (value) => async () => {
+    await API.tickExerciseDailyTraining(value);
+    setDirty(true);
   };
 
   return (
@@ -118,7 +112,7 @@ export default function DailyTrainingList(props) {
               <ListItemIcon>
                 <Checkbox
                   edge="start"
-                  checked={checked.indexOf(exercise.idex) !== -1}
+                  checked={exercise.done === 1 ? true : false}
                   tabIndex={-1}
                   onChange={handleToggle(exercise.idex)}
                   disableRipple

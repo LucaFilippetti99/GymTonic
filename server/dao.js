@@ -122,16 +122,27 @@ exports.addExDailyTraining = async (idex) => {
 
 exports.markExDailyTraining = async (idex) => {
 
-  const sql1 = 'SELECT * FROM dailytraining WHERE idex=?';
+  const sql1 = 'SELECT *, idmusclegroup FROM dailytraining d, exercises e WHERE d.idex=? AND d.idex=e.idex';
   const result = await dbGetAsync(db, sql1, [idex]);
 
   if(!result)
     return {success: false};
 
   const sql2 = 'UPDATE dailytraining SET done = NOT done WHERE idex=?';
-  const done = await dbRunAsync(db, sql2, [idex]);
+  await dbRunAsync(db, sql2, [idex]);
+
+  /* se il tick era settato a zero devo incrementare il valore numdone per quel determinato musclegroup */
+
+  if (result.done === 0) {
+    const sql3 = 'UPDATE musclegroups SET numdone = numdone + 1 WHERE idmusclegroup=?';
+    await dbRunAsync(db, sql3, [result.idmusclegroup]);
+  }
   
   return {success: true};
+};
+
+exports.incrementNumDone = async (idex) => {
+
 };
 
 exports.deleteDailyTraining = async () => {
