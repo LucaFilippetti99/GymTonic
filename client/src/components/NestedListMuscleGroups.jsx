@@ -13,6 +13,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
+import { Badge } from '@mui/material';
 
 
 
@@ -113,6 +114,10 @@ export default function NestedList(props) {
     setSearchQuery(event.target.value);
   };
 
+  const filteredExercises = exercises.filter(ex =>
+    ex.exname.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
 
   return (
     <>
@@ -124,33 +129,45 @@ export default function NestedList(props) {
           </IconButton>
         )}
 
-        {isSearchOpen && (
-
+{isSearchOpen && (
           <SearchField
             variant="standard"
             placeholder="Search..."
             value={searchQuery}
             onChange={handleSearch}
-            className={isSearchOpen ? 'search-open' : ''}
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
                   <IconButton onClick={closeSearch}>
-                    <SearchIcon />
+                    <ClearIcon />
                   </IconButton>
-                  {searchQuery && (
-                    <IconButton onClick={() => setSearchQuery('')}>
-                      <ClearIcon />
-                    </IconButton>
-                  )}
                 </InputAdornment>
               ),
             }}
           />
-
         )}
 
       </SearchSection>
+
+    
+      {isSearchOpen && filteredExercises.length > 0 && (
+        <CustomList component="nav" aria-labelledby="nested-list-subheader">
+          {filteredExercises.map((ex) => {
+            const muscleGroup = muscleGroups.find((group) => group.idmusclegroup === ex.idmusclegroup);
+            return (
+              <ListItemButton key={ex.idex} onClick={() => navigate(`/exercises/${ex.idex}`)}>
+                <ListItemText primary={ex.exname} />
+                {muscleGroup && (
+                  <Badge color="primary" badgeContent={muscleGroup.musclegroup} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} />
+                )}
+              </ListItemButton>
+            );
+          })}
+        </CustomList>
+      )}
+
+{!isSearchOpen && (
+
       <CustomList component="nav" aria-labelledby="nested-list-subheader">
 
         {uniqueBodyParts.map((bodyPart) => {
@@ -201,6 +218,7 @@ export default function NestedList(props) {
 
 
       </CustomList>
+)}
     </>
 
   );
