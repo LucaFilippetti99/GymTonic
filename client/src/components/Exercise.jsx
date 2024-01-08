@@ -28,16 +28,13 @@ function capitalizeFirstLetter(string) {
 
 export default function Exercise(props) {
 
-    const { muscleGroups, exercises, dailyTraining } = props;
+    const { muscleGroups, exercises } = props;
 
 
     const navigate = useNavigate();
     const { id } = useParams();
-    console.log(exercises);
     const exercise = exercises.find((ex) => ex.idex === parseInt(id, 10));
-    console.log(exercise);
     const tips = exercise.tips.split('|');
-    console.log(tips);
     const toAvoid = exercise.toavoid.split('|');
     const muscleGroup = muscleGroups.find((mG) => mG.idmusclegroup === exercise.idmusclegroup);
     const bodypart = capitalizeFirstLetter(muscleGroup.bodypart);
@@ -48,11 +45,28 @@ export default function Exercise(props) {
     const [isInDailyTraining, setIsInDailyTraining] = useState(false);
     const [message, setMessage] = useState('');
     const [refresh, setRefresh] = useState(false);
+    const [dailyTraining, setDailyTraining] = useState([]);
 
-    console.log(dailyTraining)
+
+
 
 
     useEffect(() => {
+        const fetchDailyTraining = async () => {
+            try {
+                const dailyTrainingToLoad = await API.getDailyTraining();
+                setDailyTraining(dailyTrainingToLoad);
+            } catch (err) {
+                handleErrors(err);
+            }
+        }
+        fetchDailyTraining();
+
+
+    }, []);
+
+    useEffect(() => {
+        console.log("daily training " + dailyTraining);
         if (dailyTraining.find((ex) => ex.idex === parseInt(id, 10))) {
             console.log("entro")
             setIsInDailyTraining(true);
@@ -64,7 +78,7 @@ export default function Exercise(props) {
             setShowDeleteIcon(false);
         }
 
-    }, []);
+    }, [dailyTraining])
 
 
 

@@ -32,7 +32,6 @@ function App() {
   const [exercises, setExercises] = useState([]);
   const [message, setMessage] = useState('');
   const [quizzes, setQuizzes] = useState([]);
-  const [dailyTraining, setDailyTraining] = useState([]);
   const [userLevel, setUserLevel] = useState([]);
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
@@ -53,14 +52,12 @@ function App() {
             const muscleGroupsToLoad = await API.getMuscleGroups();
             const exercisesToLoad = await API.getAllExercises();
             const quizzesToLoad = await API.getAllQuizzes();
-            const dailyTrainingToLoad = await API.getDailyTraining();
             const userLevelToLoad = await API.getUserLevel();
             const questionsToLoad = await API.getQuestions();
             const answersToLoad = await API.getAnswers();
             console.log(exercisesToLoad);
             setMuscleGroups(muscleGroupsToLoad);
             setExercises(exercisesToLoad);
-            setDailyTraining(dailyTrainingToLoad);
             setQuizzes(quizzesToLoad);
             setUserLevel(userLevelToLoad);
             setQuestions(questionsToLoad);
@@ -82,7 +79,7 @@ function App() {
         <Routes>
       <Route path='/' element={<Homepage muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/exercises' element={<Exercises muscleGroups={muscleGroups} exercises={exercises}/>} />
-      <Route path='/exercises/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} dailyTraining={dailyTraining}/>} />
+      <Route path='/exercises/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} />} />
       <Route path='/dailytraining' element={<DailyTraining />} />
       <Route path='/quiz' element={<Quiz muscleGroups={muscleGroups} quizzes={quizzes} userLevel={userLevel} questions={questions} answers={answers}/>} />
       <Route path='*' element={<DefaultRoute />} />
