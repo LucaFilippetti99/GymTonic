@@ -141,10 +141,6 @@ exports.markExDailyTraining = async (idex) => {
   return {success: true};
 };
 
-exports.incrementNumDone = async (idex) => {
-
-};
-
 exports.deleteDailyTraining = async () => {
 
   const sql = "DELETE FROM dailytraining";
