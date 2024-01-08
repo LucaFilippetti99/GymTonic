@@ -10,9 +10,8 @@ import { IconButton } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
 import { Badge } from '@mui/material';
 import { Add } from '@mui/icons-material';
-import { DeleteOutline } from '@mui/icons-material';
+import DeleteIcon from '@mui/icons-material/Delete';
 import API from '../API';
-import Exercises from './Exercises';
 
 
 const Item = styled('div')(({ theme }) => ({
@@ -155,7 +154,7 @@ export default function Exercise(props) {
 
                         {(showDeleteIcon || isInDailyTraining) ? (
                             <IconButton sx={{ marginLeft: '100px' }} onClick={handleClickDelete}>
-                                <DeleteOutline />
+                                <DeleteIcon />
                             </IconButton>
                         ) : null}
                     </Item>

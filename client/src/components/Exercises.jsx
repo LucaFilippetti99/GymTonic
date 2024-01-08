@@ -15,19 +15,22 @@ const Item = styled('div')(({ theme }) => ({
 
 export default function Exercises(props) {
 
+
   const {muscleGroups, exercises} = props;
 
- 
+  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
+
   return (
     <Box sx={{width: '100%'}} >
     <Stack 
         spacing={10}>
       <Item><MyAppBar title="Exercises" /></Item>
       <Item sx={{overflowY: "scroll", maxHeight: "500px" }}
-        container>  <NestedList muscleGroups={muscleGroups} exercises={exercises}/></Item>
-      <Item><Typography fontWeight="bold" style={{ textAlign: 'center' }} variant="h5">
+        container>  <NestedList muscleGroups={muscleGroups} exercises={exercises}
+        isSearchOpen={isSearchOpen} setIsSearchOpen={setIsSearchOpen}/></Item>
+      {!isSearchOpen && <Item><Typography fontWeight="bold" style={{ textAlign: 'center' }} variant="h5">
       Tap on one muscle group to look for related exercises
-      </Typography></Item>
+      </Typography></Item>}
     </Stack>
   </Box>
 

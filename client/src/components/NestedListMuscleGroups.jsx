@@ -55,6 +55,8 @@ const SearchSection = styled('div')({
 export default function NestedList(props) {
 
 
+  const {isSearchOpen,setIsSearchOpen} = props;
+
   const [openStates, setOpenStates] = useState({});
   const [openInternalStates, setOpenInternalStates] = useState({});
 
@@ -63,7 +65,6 @@ export default function NestedList(props) {
 
   const uniqueBodyParts = [...new Set(muscleGroups.map(muscleGroup => muscleGroup.bodypart))];
 
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isSearchIconVisible, setIsSearchIconVisible] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
 
