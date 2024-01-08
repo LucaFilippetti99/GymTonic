@@ -66,9 +66,7 @@ export default function Exercise(props) {
     }, []);
 
     useEffect(() => {
-        console.log("daily training " + dailyTraining);
         if (dailyTraining.find((ex) => ex.idex === parseInt(id, 10))) {
-            console.log("entro")
             setIsInDailyTraining(true);
             setShowAddIcon(false);
             setShowDeleteIcon(true);

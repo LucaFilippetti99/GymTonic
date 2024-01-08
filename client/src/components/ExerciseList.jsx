@@ -7,10 +7,14 @@ import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddIcon from '@mui/icons-material/Add';
 import API from '../API';
+import { useNavigate } from 'react-router-dom';
+
 
 
 export default function ExerciseList(props) {
     const { exercises } = props;
+
+    const navigate = useNavigate();
 
     const [dailyTrainingExercises, setDailyTrainingExercises] = React.useState([]);
 
@@ -45,6 +49,10 @@ export default function ExerciseList(props) {
         console.error('Error adding exercise to daily training', err);
       }
     };
+
+    const handleExerciseClick = (idex) => {
+      navigate(`/exercises/${idex}`)
+    };
   
     function generate(element) {
         return exercises.map((exercise, index) =>
@@ -52,6 +60,9 @@ export default function ExerciseList(props) {
             key: index,
             children: React.cloneElement(element.props.children, {
               primary: exercise.exname,
+              onClick: () => {
+                handleExerciseClick(exercise.idex)
+              }
             }),
             secondaryAction: (
               <IconButton edge="end" aria-label="delete"                                 
@@ -61,7 +72,6 @@ export default function ExerciseList(props) {
                     :
                     addToDailyTraining(exercise.idex)
                 }}>
-                    {/* dopo che cancelli esercizio dal daily training, la prossima riga da problemi */ }
                 {dailyTrainingExercises.some((dailyExercise) => dailyExercise.idex === exercise.idex) ? <DeleteIcon /> : <AddIcon />}
               </IconButton>
             ),
