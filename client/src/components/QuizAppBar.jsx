@@ -1,10 +1,13 @@
 import * as React from 'react';
+import { useState } from 'react';
 import Toolbar from '@mui/material/Toolbar';
 import MuiAppBar from '@mui/material/AppBar';
 import { styled } from '@mui/material/styles';
-import { Box, Typography, Stack } from '@mui/material';
+import { Box, Typography, IconButton, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Button } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
 import LinearProgress from '@mui/material/LinearProgress';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import CloseIcon from '@mui/icons-material/Close';
 
 const Item = styled('div')(({ theme }) => ({
   backgroundColor: '#fff',
@@ -13,45 +16,27 @@ const Item = styled('div')(({ theme }) => ({
   textAlign: 'center',
 }));
 
+const GridItem = ({ xs, children, ...props }) => (
+  <Grid xs={xs} container alignItems="center" {...props}>
+    <Typography color="inherit" noWrap sx={{ flexGrow: 1 }}>
+      {children}
+    </Typography>
+  </Grid>
+);
+
 export default function QuizAppBar(props) {
-
   const { title, userLevel } = props;
-
   const progress = (userLevel.level / 5) * 100;
 
-  /*return (
-    <Box sx={{ width: '100%' }}>
-      <MuiAppBar>
-        <Toolbar>
-          <Grid container alignItems="center">
-            <Grid item xs={6}>
-              <Typography
-                component="h1"
-                variant="h6"
-                color="inherit"
-                noWrap
-                sx={{ flexGrow: 1 }}
-              >
-                {title}
-              </Typography>
-            </Grid>
-            <Grid item xs={6}>
-              <Item>
-                <Stack spacing={1} direction="column">
-                  <Typography variant="h6" color="text.primary">Livello: {userLevel.level}</Typography>
-                  <Box sx={{ width: '100%' }}>
-                    <LinearProgress variant="determinate" value={progress} sx={{ height: '10px' }} color="secondary" />
-                  </Box>
-                </Stack>
-              </Item>
-            </Grid> 
-          </Grid> 
-        </Toolbar>
-      </MuiAppBar>
-    </Box>
-  );
-}
-*/
+  const [open, setOpen] = useState(false);
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
 
   return (
     <Box sx={{ width: '100%' }}>
@@ -59,34 +44,38 @@ export default function QuizAppBar(props) {
         <Toolbar>
           <Box sx={{ flexGrow: 1 }}>
             <Grid container spacing={3}>
-              <Grid xs={2}>
-                <Typography color="inherit" noWrap sx={{ flexGrow: 1 }}></Typography>
+              <GridItem xs={2} />
+              <Grid xs={8} container alignItems="center" sx={{ marginTop: 2 }}>
+                <Typography component="h1" variant="h6" color="inherit" noWrap sx={{ flexGrow: 1 }}> {title} </Typography>
               </Grid>
-              <Grid xs={8}>
-                <Typography
-                  component="h1"
-                  variant="h6"
-                  color="inherit"
-                  noWrap
-                  sx={{ flexGrow: 1 }}
-                >
-                  {title}
-                </Typography>
+              <Grid xs={2} container alignItems="center" sx={{ marginTop: 0.5 }}>
+                <IconButton color="inherit" onClick={handleClickOpen}>
+                  <HelpOutlineIcon />
+                </IconButton>
+                <Dialog open={open} onClose={handleClose}>
+                  <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <IconButton color="inherit" onClick={handleClose} sx={{ marginRight: 'auto' }}>
+                      <CloseIcon />
+                    </IconButton>
+                    <Typography variant="h6" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
+                      Help
+                    </Typography>
+                  </DialogTitle>
+                  <DialogContent>
+                    <DialogContentText>
+                      {"Complete all the Quizzes to reach the final level:\n\nHow:\n- Complete a certain number of exercises belonging to the same muscle group to unlock a specific Quiz.\n- Complete one quiz by answering correctly to increase your current level.\n- You can try a quiz any number of times, even if you have already passed it."}
+                    </DialogContentText>
+                  </DialogContent>
+                </Dialog>
               </Grid>
-              <Grid xs={2}>
-                <Typography color="inherit" noWrap sx={{ flexGrow: 1 }}></Typography>
-              </Grid>
-              <Grid xs={2}>
-                <Item></Item>
-              </Grid>
-              <Grid xs={8}>
-                  <Typography color="inherit" noWrap sx={{ flexGrow: 1 }}>
-                    <LinearProgress variant="determinate" value={progress} sx={{ height: '10px' }} color="secondary" />
-                  </Typography>
-              </Grid>
-              <Grid xs={2}>
-                <Item></Item>
-              </Grid>
+              <GridItem xs={3}>Level:</GridItem>
+              <GridItem xs={6}>
+                <LinearProgress variant="determinate" value={progress} sx={{ height: '10px' }} color="secondary" />
+              </GridItem>
+              <GridItem xs={3}>{userLevel.level}</GridItem>
+              <GridItem xs={2} />
+              <GridItem xs={8} sx={{ marginBottom: 2 }}>Beginner</GridItem>
+              <GridItem xs={2} />
             </Grid>
           </Box>
         </Toolbar>

@@ -44,7 +44,7 @@ export default function Quiz(props) {
   const { muscleGroups, quizzes, userLevel, questions, answers} = props;
 
   return (
-    <Item sx={{ overflowY: "scroll", maxHeight: '800px', width: '100%'}}>
+    <Item sx={{ overflowY: "scroll", maxHeight: '95vh', width: '100%'}}>
       <Box sx={{ width: '100%' }}>
         <Stack spacing={5}>
           <Item>
