@@ -2,7 +2,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from "react";
 import { styled, createTheme, ThemeProvider } from '@mui/material/styles';
 import Stack from '@mui/system/Stack';
-import Box from '@mui/material/Box';
+import { Grid, Box } from '@mui/material';
 import { Typography, Paper, List, ListItem } from '@mui/material';
 import MyAppBar from './MyAppBar';
 import ReactPlayer from 'react-player'
@@ -129,34 +129,42 @@ export default function Exercise(props) {
                     spacing={10}>
                     <Item><MyAppBar title="Exercise" /></Item>
                     <Item>
-                        <IconButton onClick={() => {
-                            navigate(-1);
-                        }}>
-                            <ArrowBack />
-                        </IconButton>
-                        <Typography variant="h6" align="center">
-                            {exercise.exname}
+                        <Grid container>
+                            <Grid item xs={2}>
+                                <IconButton onClick={() => {
+                                    navigate(-1);
+                                }}>
+                                    <ArrowBack />
+                                </IconButton>
+                            </Grid>
+                            <Grid item xs={6}>
+                                <Typography variant="h6" align="center">
+                                    {exercise.exname}
 
-                        </Typography>
-                        <Badge color="secondary"
-                            sx={{
-                                fontSize: '1rem', // Modifica il valore per regolare la dimensione del testo
-                                marginLeft: '50px', // Aggiusta il margine a tuo piacimento
-                                padding: '6px 8px', // Regola il padding interno del badge
-                                marginTop: '20px'
-                            }}
-                            badgeContent={muscleGroup.musclegroup} />
-                        {(showAddIcon && !isInDailyTraining) ? (
-                            <IconButton sx={{ marginLeft: '100px' }} onClick={handleClickAdd}>
-                                <Add />
-                            </IconButton>
-                        ) : null}
+                                </Typography>
+                            </Grid>
+                            <Grid item xs={2}>
+                                <Badge color="secondary"
+                                    sx={{
+                                        fontSize: '1rem', // Modifica il valore per regolare la dimensione del testo
+                                    }}
+                                    badgeContent={muscleGroup.musclegroup} />
+                            </Grid>
+                            <Grid item xs={2}>
+                                {(showAddIcon && !isInDailyTraining) ? (
+                                    <IconButton onClick={handleClickAdd}>
+                                        <Add />
+                                    </IconButton>
+                                ) : null}
 
-                        {(showDeleteIcon || isInDailyTraining) ? (
-                            <IconButton sx={{ marginLeft: '100px' }} onClick={handleClickDelete}>
-                                <DeleteIcon />
-                            </IconButton>
-                        ) : null}
+
+                                {(showDeleteIcon || isInDailyTraining) ? (
+                                    <IconButton onClick={handleClickDelete}>
+                                        <DeleteIcon />
+                                    </IconButton>
+                                ) : null}
+                            </Grid>
+                        </Grid>
                     </Item>
                     <Item>
 
