@@ -24,8 +24,9 @@ const BlinkingListItem = styled(ListItem)(({ theme }) => ({
 }));
 
 
-export default function DailyTrainingList() {
-  const [dirty, setDirty] = React.useState(true);
+export default function DailyTrainingList(props) {
+
+  const {dirty, setDirty} = props;
   const [toRemove, setToRemove] = React.useState(0);
   const [checked, setChecked] = React.useState([0]);
   const [dailyTraining, setDailyTraining] = React.useState([]);

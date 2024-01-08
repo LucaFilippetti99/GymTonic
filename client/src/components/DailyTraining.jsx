@@ -4,6 +4,10 @@ import Stack from '@mui/system/Stack';
 import Box from '@mui/material/Box';
 import MyAppBar from './MyAppBar';
 import DailyTrainingList from './DailyTrainingList';
+import { Dialog, DialogContent, DialogContentText } from '@mui/material';
+
+import { Button } from '@mui/material';
+import API from '../API';
 
 
 const Item = styled('div')(({ theme }) => ({
@@ -15,14 +19,45 @@ const Item = styled('div')(({ theme }) => ({
 
 export default function DailyTraining() {
 
+  const [dirty, setDirty] = React.useState(true);
+
+  const [open, setOpen] = React.useState(false);
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const handleRemoveAll = async () => {
+    await API.removeAllExercisesDailyTraining();
+    setDirty(true);
+    handleClose();
+  };
+
   return (
     <Box sx={{ width: '100%' }}>
-    <Stack 
+      <Stack
         spacing={10}>
-      <Item><MyAppBar title="Daily training" /></Item>
-      <Item sx={{ overflowY: "scroll", maxHeight: "600px" }}
-        container>  <DailyTrainingList /></Item>
-    </Stack>
-  </Box>
+        <Item><MyAppBar title="Daily training" /></Item>
+        <Item sx={{ overflowY: "scroll", minHeight: "500px", maxHeight: "500px" }}
+          container>  <DailyTrainingList dirty={dirty} setDirty={setDirty} /></Item>
+        <Item><Button onClick={handleClickOpen}>Remove all</Button>
+          <Dialog open={open} onClose={handleClose}>
+            <DialogContent align='center'>
+              <DialogContentText >
+                {"All the exercises in your 'Daily Training' will be removed."}
+                <br />
+                {"Do you want to proceed?"}
+              </DialogContentText>
+              <Button onClick={handleRemoveAll}>Yes</Button>
+              <Button onClick={handleClose}>No</Button>
+            </DialogContent>
+          </Dialog>
+        </Item>
+      </Stack>
+    </Box>
   );
 }
