@@ -94,7 +94,7 @@ export default function DailyTrainingList(props) {
               key={index}
               secondaryAction={
                 <>
-                  <IconButton edge="center" aria-label="delete" onClick={
+                  <IconButton edge={false} aria-label="delete" onClick={
                     () => {
                       /* find muscle group */
                       const muscleGroup = muscleGroups.find(m => m.idmusclegroup === exercise.idmusclegroup);
