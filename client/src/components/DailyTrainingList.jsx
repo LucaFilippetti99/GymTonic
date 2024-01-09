@@ -75,7 +75,7 @@ export default function DailyTrainingList(props) {
 
   return (
     <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
-      {dailyTraining.map((exercise, index) => {
+      {dailyTraining.map((exercise) => {
         const labelId = `checkbox-list-label-${exercise.idex}`;
 
         return (
@@ -91,7 +91,7 @@ export default function DailyTrainingList(props) {
             </BlinkingListItem>
             :
             <ListItem
-              key={index}
+              key={exercise.idex}
               secondaryAction={
                 <>
                   <IconButton edge={false} aria-label="delete" onClick={
