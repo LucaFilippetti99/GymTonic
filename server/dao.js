@@ -108,9 +108,9 @@ exports.listDailyTraining = async () => {
 
 exports.swapExDailyTraining = async (idex, iddaily) => {
 
-  const sql = 'UPDATE dailytraining SET done = 0 AND idex=? WHERE iddaily=?';
+  const sql = 'UPDATE dailytraining SET done = 0 , idex=? WHERE iddaily=?';
   await dbRunAsync(db, sql, [idex, iddaily]);
-  
+
   return {success: true};
 
 }

@@ -36,6 +36,7 @@ export default function SwapExercise(props) {
                             <IconButton edge="end" aria-label="delete" onClick={
                                async () => {
                                     await API.swapExerciseDailyTraining(ex.idex, idDaily);
+                                    setSwapOpen(false);
                                     setDirty(true);
                                 }
                               }>
