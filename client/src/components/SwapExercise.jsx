@@ -30,7 +30,7 @@ export default function SwapExercise(props) {
                             <Typography>{ex.exname}</Typography>
                             </Grid>
                             <Grid item xs={4}>
-                            <Image src="vite.svg" showLoading />
+                            <Image src={ex.imagename} showLoading />
                             </Grid>
                             <Grid item xs={2}>
                             <IconButton edge="end" aria-label="delete" onClick={
