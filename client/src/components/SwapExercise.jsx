@@ -35,9 +35,9 @@ export default function SwapExercise(props) {
                             <Grid item xs={2}>
                             <IconButton edge="end" aria-label="delete" onClick={
                                 () => {
-                                  /* TODO swap, devo rimuovere quello che ci stava prima e aggiungere quello nuovo sulla stessa riga
+                                  /* TODO mi serve iddaily
                                    */
-                                  /* and swap in the daily training state array the element at that given index */
+                                  /* create an API called swap ex where you update the idex and set done=0 */
                                 }
                               }>
                                 <ChangeCircleOutlinedIcon />
