@@ -25,6 +25,8 @@ export default function DailyTraining(props) {
 
   const [open, setOpen] = React.useState(false);
 
+  const [idDaily, setIdDaily] = React.useState(0);
+
   const [swapOpen, setSwapOpen] = React.useState(false);
 
   const [swapMuscleGroup, setSwapMuscleGroup] = React.useState("");
@@ -57,9 +59,11 @@ export default function DailyTraining(props) {
           setSwapOpen={setSwapOpen} 
           setSwapMuscleGroup={setSwapMuscleGroup}
           setSwapExAvailable={setSwapExAvailable}
+          setIdDaily={setIdDaily}
           /></Item>
           <SwapExercise swapOpen={swapOpen} setSwapOpen={setSwapOpen}
-                      musclegroup={swapMuscleGroup} exavailable={swapExAvailable}/>
+                      musclegroup={swapMuscleGroup} exavailable={swapExAvailable} idDaily={idDaily}
+                      setDirty={setDirty}/>
         <Item><Button onClick={handleClickOpen}>Remove all</Button>
           <Dialog open={open} onClose={handleClose}>
             <DialogContent align='center'>

@@ -12,7 +12,7 @@ import ChangeCircleOutlinedIcon from '@mui/icons-material/ChangeCircleOutlined';
 
 export default function SwapExercise(props) {
 
-    const { swapOpen, setSwapOpen, musclegroup, exavailable } = props;
+    const { swapOpen, setSwapOpen, musclegroup, exavailable, idDaily, setDirty } = props;
 
     return (
         <Dialog open={swapOpen} onClose={() => setSwapOpen(false)}>
@@ -34,10 +34,9 @@ export default function SwapExercise(props) {
                             </Grid>
                             <Grid item xs={2}>
                             <IconButton edge="end" aria-label="delete" onClick={
-                                () => {
-                                  /* TODO mi serve iddaily
-                                   */
-                                  /* create an API called swap ex where you update the idex and set done=0 */
+                               async () => {
+                                    await API.swapExerciseDailyTraining(ex.idex, idDaily);
+                                    setDirty(true);
                                 }
                               }>
                                 <ChangeCircleOutlinedIcon />

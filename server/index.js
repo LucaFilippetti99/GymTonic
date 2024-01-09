@@ -260,6 +260,21 @@ app.post('/api/dailytraining',
   }
 );
 
+/* swap exercise */
+app.put('/api/dailytraining/swap',
+  [
+    check('idex').isInt({ min: 1 })
+  ],
+  async (req, res) => {
+    try {
+      const result = await dao.swapExDailyTraining(req.body.idex, req.body.iddaily);
+      res.json(result);
+    } catch (err) {
+      res.status(503).json({ error: `Database error: ${err}` });
+    }
+  }
+);
+
 /* mark exercise as done/undone */
 app.put('/api/dailytraining',
   [

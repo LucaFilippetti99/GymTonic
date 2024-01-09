@@ -125,12 +125,24 @@ const tickExerciseDailyTraining = async (idex) => {
     );
 }
 
+const swapExerciseDailyTraining = async (idex, iddaily) => {
+    return getJson(
+        fetch(SERVER_URL + "dailytraining/swap", {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ idex: idex, iddaily: iddaily })
+        })
+    );
+}
+
 
 
 const API = { getAllExercises, getMuscleGroups, getExercisesMuscleGroup, 
     getExerciseInfo, getAllQuizzes, getUserLevel, getQuestions, getAnswers, removeAllExercisesDailyTraining, 
     removeExerciseDailyTraining, addExerciseDailyTraining,
-    tickExerciseDailyTraining, getDailyTraining };
+    tickExerciseDailyTraining, getDailyTraining, swapExerciseDailyTraining };
 export default API;
 
 

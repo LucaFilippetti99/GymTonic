@@ -27,7 +27,7 @@ const BlinkingListItem = styled(ListItem)(({ theme }) => ({
 export default function DailyTrainingList(props) {
 
   const {dirty, setDirty, setSwapOpen, setSwapMuscleGroup, setSwapExAvailable, 
-  exercises, muscleGroups} = props;
+  exercises, muscleGroups, setIdDaily} = props;
 
   const [toRemove, setToRemove] = React.useState(0);
   const [dailyTraining, setDailyTraining] = React.useState([]);
@@ -104,6 +104,7 @@ export default function DailyTrainingList(props) {
                       setSwapMuscleGroup(muscleGroup.musclegroup);
                       setSwapExAvailable(exavailable);
                       setSwapOpen(true);
+                      setIdDaily(exercise.iddaily);
                     }
                   }>
                     <ChangeCircleOutlinedIcon />
