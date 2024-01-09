@@ -4,6 +4,7 @@ import { List, ListItem } from '@mui/material';
 import { Image } from 'mui-image';
 import IconButton from '@mui/material/IconButton';
 import { Grid, Box } from '@mui/material';
+import API from '../API';
 import ChangeCircleOutlinedIcon from '@mui/icons-material/ChangeCircleOutlined';
 
 
@@ -34,7 +35,9 @@ export default function SwapExercise(props) {
                             <Grid item xs={2}>
                             <IconButton edge="end" aria-label="delete" onClick={
                                 () => {
-                                  /* TODO swap */
+                                  /* TODO swap, devo rimuovere quello che ci stava prima e aggiungere quello nuovo sulla stessa riga
+                                   */
+                                  /* and swap in the daily training state array the element at that given index */
                                 }
                               }>
                                 <ChangeCircleOutlinedIcon />

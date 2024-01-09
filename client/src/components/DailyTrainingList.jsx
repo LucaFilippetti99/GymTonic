@@ -75,7 +75,7 @@ export default function DailyTrainingList(props) {
 
   return (
     <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
-      {dailyTraining.map((exercise) => {
+      {dailyTraining.map((exercise, index) => {
         const labelId = `checkbox-list-label-${exercise.idex}`;
 
         return (
@@ -91,7 +91,7 @@ export default function DailyTrainingList(props) {
             </BlinkingListItem>
             :
             <ListItem
-              key={exercise.idex}
+              key={index}
               secondaryAction={
                 <>
                   <IconButton edge="end" aria-label="delete" onClick={
@@ -99,9 +99,8 @@ export default function DailyTrainingList(props) {
                       /* find muscle group */
                       const muscleGroup = muscleGroups.find(m => m.idmusclegroup === exercise.idmusclegroup);
                       const exavailable = exercises.filter(e => e.idmusclegroup === muscleGroup.idmusclegroup).filter(
-                        e => e.idex !== exercise.idex
+                        e => !dailyTraining.some(d => d.idex === e.idex)
                       );
-                      {/* TODO, exavailable devi togliere tutti quelli che sono già in daily training */}
                       setSwapMuscleGroup(muscleGroup.musclegroup);
                       setSwapExAvailable(exavailable);
                       setSwapOpen(true);
