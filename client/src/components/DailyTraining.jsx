@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 import MyAppBar from './MyAppBar';
 import DailyTrainingList from './DailyTrainingList';
 import { Dialog, DialogContent, DialogContentText } from '@mui/material';
-
+import SwapExercise from './SwapExercise';
 import { Button } from '@mui/material';
 import API from '../API';
 
@@ -17,11 +17,19 @@ const Item = styled('div')(({ theme }) => ({
   textAlign: 'center',
 }));
 
-export default function DailyTraining() {
+export default function DailyTraining(props) {
+
+  const {exercises, muscleGroups} = props;
 
   const [dirty, setDirty] = React.useState(true);
 
   const [open, setOpen] = React.useState(false);
+
+  const [swapOpen, setSwapOpen] = React.useState(false);
+
+  const [swapMuscleGroup, setSwapMuscleGroup] = React.useState("");
+
+  const [swapExAvailable, setSwapExAvailable] = React.useState([]);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -43,7 +51,15 @@ export default function DailyTraining() {
         spacing={10}>
         <Item><MyAppBar title="Daily training" /></Item>
         <Item sx={{ overflowY: "scroll", minHeight: "500px", maxHeight: "500px" }}
-          container>  <DailyTrainingList dirty={dirty} setDirty={setDirty} /></Item>
+          container>  <DailyTrainingList dirty={dirty} setDirty={setDirty}
+          exercises={exercises}
+          muscleGroups={muscleGroups}
+          setSwapOpen={setSwapOpen} 
+          setSwapMuscleGroup={setSwapMuscleGroup}
+          setSwapExAvailable={setSwapExAvailable}
+          /></Item>
+          <SwapExercise swapOpen={swapOpen} setSwapOpen={setSwapOpen}
+                      musclegroup={swapMuscleGroup} exavailable={swapExAvailable}/>
         <Item><Button onClick={handleClickOpen}>Remove all</Button>
           <Dialog open={open} onClose={handleClose}>
             <DialogContent align='center'>

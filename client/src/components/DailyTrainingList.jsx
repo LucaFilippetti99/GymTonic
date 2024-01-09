@@ -26,10 +26,12 @@ const BlinkingListItem = styled(ListItem)(({ theme }) => ({
 
 export default function DailyTrainingList(props) {
 
-  const {dirty, setDirty} = props;
+  const {dirty, setDirty, setSwapOpen, setSwapMuscleGroup, setSwapExAvailable, 
+  exercises, muscleGroups} = props;
 
   const [toRemove, setToRemove] = React.useState(0);
   const [dailyTraining, setDailyTraining] = React.useState([]);
+
 
   const navigate = useNavigate();
   const toRemoveRef = useRef(toRemove);
@@ -92,7 +94,19 @@ export default function DailyTrainingList(props) {
               key={exercise.idex}
               secondaryAction={
                 <>
-                  <IconButton edge="end" aria-label="delete">
+                  <IconButton edge="end" aria-label="delete" onClick={
+                    () => {
+                      /* find muscle group */
+                      const muscleGroup = muscleGroups.find(m => m.idmusclegroup === exercise.idmusclegroup);
+                      const exavailable = exercises.filter(e => e.idmusclegroup === muscleGroup.idmusclegroup).filter(
+                        e => e.idex !== exercise.idex
+                      );
+                      {/* TODO, exavailable devi togliere tutti quelli che sono già in daily training */}
+                      setSwapMuscleGroup(muscleGroup.musclegroup);
+                      setSwapExAvailable(exavailable);
+                      setSwapOpen(true);
+                    }
+                  }>
                     <ChangeCircleOutlinedIcon />
                   </IconButton>
                   <IconButton edge="end" aria-label="delete" onClick={async () => {

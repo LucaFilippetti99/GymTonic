@@ -79,7 +79,8 @@ function App() {
       <Route path='/' element={<Homepage muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/exercises' element={<Exercises muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/exercises/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} />} />
-      <Route path='/dailytraining' element={<DailyTraining />} />
+      <Route path='/dailytraining' element={<DailyTraining muscleGroups={muscleGroups}
+      exercises={exercises} />} />
       <Route path='/quiz' element={<Quiz muscleGroups={muscleGroups} quizzes={quizzes} userLevel={userLevel} questions={questions} answers={answers}/>} />
       <Route path='*' element={<DefaultRoute />} />
     </Routes>
