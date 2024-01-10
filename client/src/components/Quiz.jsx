@@ -3,7 +3,9 @@ import { Box, Chip, Grid, ListItem, ListItemText, Stack, Typography } from '@mui
 import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
 import * as React from 'react';
+import { useEffect, useState } from 'react';
 import QuizAppBar from './QuizAppBar';
+import API from '../API';
 
 const Item = styled('div')(({ theme }) => ({
   backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -41,14 +43,29 @@ function QuizStatus({ passed, numdone, unlockat }) {
 
 export default function Quiz(props) {
 
-  const { muscleGroups, quizzes, userLevel, questions, answers} = props;
+  const { quizzes, userLevel, questions, answers } = props;
+
+  const [muscleGroups, setMuscleGroups] = useState([]);
+
+  useEffect(() => {
+      const init = async () => {
+        try {
+          const muscleGroupsToLoad = await API.getMuscleGroups();
+          setMuscleGroups(muscleGroupsToLoad);
+        }
+        catch (err) {
+          console.log(err);
+        }
+      };
+      init();
+  }, []);
 
   return (
-    <Item sx={{ overflowY: "scroll", maxHeight: '95vh', width: '100%'}}>
+    <Item sx={{ overflowY: "scroll", maxHeight: '95vh', width: '100%' }}>
       <Box sx={{ width: '100%' }}>
         <Stack spacing={10}>
           <Item>
-            <QuizAppBar title="Quiz" userLevel={userLevel}/>
+            <QuizAppBar title="Quiz" userLevel={userLevel} />
           </Item>
           <Item>
             <Stack>
