@@ -48,16 +48,16 @@ export default function Quiz(props) {
   const [muscleGroups, setMuscleGroups] = useState([]);
 
   useEffect(() => {
-      const init = async () => {
-        try {
-          const muscleGroupsToLoad = await API.getMuscleGroups();
-          setMuscleGroups(muscleGroupsToLoad);
-        }
-        catch (err) {
-          console.log(err);
-        }
-      };
-      init();
+    const init = async () => {
+      try {
+        const muscleGroupsToLoad = await API.getMuscleGroups();
+        setMuscleGroups(muscleGroupsToLoad);
+      }
+      catch (err) {
+        console.log(err);
+      }
+    };
+    init();
   }, []);
 
   return (
@@ -71,23 +71,25 @@ export default function Quiz(props) {
             <Stack>
               {quizzes.map((quiz) => {
                 const muscleGroup = muscleGroups.find(group => group.idmusclegroup == quiz.idmusclegroup);
-                const label = `${muscleGroup.numdone}/${quiz.unlockat} exercises done`;
+                if (muscleGroup) {
+                  const label = `${muscleGroup.numdone}/${quiz.unlockat} exercises done`;
 
-                return (
-                  <ListItem key={quiz.idquiz}>
-                    <Grid container alignItems="center">
-                      <Grid item xs={7}>
-                        <ListItemText
-                          primary={<Typography variant="body2">{label}</Typography>}
-                          secondary={<Typography variant="body1">{muscleGroup.musclegroup}</Typography>}
-                        />
+                  return (
+                    <ListItem key={quiz.idquiz}>
+                      <Grid container alignItems="center">
+                        <Grid item xs={7}>
+                          <ListItemText
+                            primary={<Typography variant="body2">{label}</Typography>}
+                            secondary={<Typography variant="body1">{muscleGroup.musclegroup}</Typography>}
+                          />
+                        </Grid>
+                        <Grid item xs={5}>
+                          <QuizStatus passed={quiz.passed} numdone={muscleGroup.numdone} unlockat={quiz.unlockat} />
+                        </Grid>
                       </Grid>
-                      <Grid item xs={5}>
-                        <QuizStatus passed={quiz.passed} numdone={muscleGroup.numdone} unlockat={quiz.unlockat} />
-                      </Grid>
-                    </Grid>
-                  </ListItem>
-                );
+                    </ListItem>
+                  );
+                }
               })}
             </Stack>
           </Item>

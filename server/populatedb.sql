@@ -90,14 +90,14 @@ INSERT INTO "musclegroups" ("idmusclegroup", "musclegroup", "numdone", "bodypart
 
 INSERT INTO "quiz" ("idquiz", "idmusclegroup", "unlockat", "passed") VALUES 
 (1, 1, 20, 0),
-(2, 2, 20, 0),
-(3, 3, 20, 1),
+(2, 2, 20, 1),
+(3, 3, 20, 0),
 (4, 4, 20, 1),
 (5, 5, 20, 1),
 (6, 6, 20, 1),
 (7, 7, 20, 1),
 (8, 8, 20, 1),
-(9, 9, 20, 1),
+(9, 9, 20, 0),
 (10, 10, 20, 1);
 
 INSERT INTO "exercises" ("idex", "link_url", "idmusclegroup", "exname", "tips", "toavoid", "imagename") VALUES 
