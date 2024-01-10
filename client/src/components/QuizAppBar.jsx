@@ -6,7 +6,7 @@ import { styled } from '@mui/material/styles';
 import { Box, Typography, IconButton, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Button } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
 import LinearProgress from '@mui/material/LinearProgress';
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 
 const Item = styled('div')(({ theme }) => ({
@@ -50,7 +50,7 @@ export default function QuizAppBar(props) {
               </Grid>
               <Grid xs={2} container alignItems="center" sx={{ marginTop: 0.5 }}>
                 <IconButton color="inherit" onClick={handleClickOpen}>
-                  <HelpOutlineIcon />
+                  <InfoOutlinedIcon />
                 </IconButton>
                 <Dialog open={open} onClose={handleClose}>
                   <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
