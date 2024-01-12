@@ -83,7 +83,7 @@ function App() {
       <Route path='/dailytraining' element={<DailyTraining muscleGroups={muscleGroups}
       exercises={exercises} />} />
       <Route path='/quiz' element={<Quiz quizzes={quizzes} userLevel={userLevel} />} />
-      <Route path='/quiz/:id' element={<QuizChestPage  userLevel={userLevel} questions={questions} answers={answers} />} />
+      <Route path='/quiz/:id' element={<QuizChestPage  questions={questions} answers={answers} userLevel={userLevel} />} />
       <Route path='*' element={<DefaultRoute />} />
     </Routes>
           <FixedBottomNavigation/>
