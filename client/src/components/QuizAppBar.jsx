@@ -21,16 +21,14 @@ const HelpDialog = ({ open, handleClose }) => (
     <IconButton color="inherit" onClick={handleClose} sx={{ marginRight: 'auto' }}>
       <CloseIcon />
     </IconButton>
-    <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
       <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
         Help
       </Typography>
-    </DialogTitle>
     <DialogContent sx={{ textAlign: 'center' }}>
       <DialogContentText sx={{ typography: 'body1', fontWeight: 'medium' }} >
         {"Complete all the Quizzes to reach the final level:"}
       </DialogContentText>
-      <img src="..\public\badge4.svg" alt="MaxLv" style={{ width: '40%', height: 'auto' }} />
+      <img src="\badge4.svg" alt="MaxLv" style={{ width: '40%', height: 'auto' }} />
       <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
         How:
       </Typography>
