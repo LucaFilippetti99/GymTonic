@@ -1,3 +1,5 @@
+import React from 'react';
+import { Fragment } from 'react';
 import { Container, Spinner, Button } from 'react-bootstrap';
 import { Link, Navigate, useNavigate} from 'react-router-dom';
 import { useEffect, useState } from "react";
@@ -167,55 +169,59 @@ export default function NestedList(props) {
         </CustomList>
       )}
 
+      {isSearchOpen && filteredExercises.length === 0 && (
+        <p>No exercise found</p>
+      )}
+
 {!isSearchOpen && (
 
       <CustomList component="nav" aria-labelledby="nested-list-subheader">
 
-        {uniqueBodyParts.map((bodyPart) => {
-          const nomeStato = bodyPart.replace(/\s/g, '');
-          return (
-            <>
-              <ListItemButton onClick={() => handleClick(nomeStato)}>
-                {openStates[nomeStato] ? <ExpandLess /> : <ExpandMore />}
-                <ListItemText primary={bodyPart} />
-              </ListItemButton>
+{uniqueBodyParts.map((bodyPart) => {
+  const nomeStato = bodyPart.replace(/\s/g, '');
+  return (
+    <Fragment key={nomeStato}>
+      <ListItemButton onClick={() => handleClick(nomeStato)}>
+        {openStates[nomeStato] ? <ExpandLess /> : <ExpandMore />}
+        <ListItemText primary={bodyPart} />
+      </ListItemButton>
 
-              <Collapse in={openStates[nomeStato]} timeout="auto" unmountOnExit>
-                <List component="div" disablePadding>
-                  {muscleGroups
-                    .filter(mC => mC.bodypart === bodyPart)
-                    .map(mC => {
-                      const nomeStatoInterno = mC.bodypart.replace(/\s/g, '') + mC.musclegroup.replace(/\s/g, '');
-                      return (
-                        <>
-                          <ListItemButton
-                            onClick={() => handleInternalClick(nomeStatoInterno)}
-                            sx={{ pl: 10 }}
-                          >
-                            {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
-                            <ListItemText primary={mC.musclegroup} />
+      <Collapse in={openStates[nomeStato]} timeout="auto" unmountOnExit>
+        <List key={nomeStato} component="div" disablePadding>
+          {muscleGroups
+            .filter(mC => mC.bodypart === bodyPart)
+            .map(mC => {
+              const nomeStatoInterno = mC.bodypart.replace(/\s/g, '') + mC.musclegroup.replace(/\s/g, '');
+              return (
+                <Fragment key={nomeStatoInterno}>
+                  <ListItemButton
+                    onClick={() => handleInternalClick(nomeStatoInterno)}
+                    key={nomeStatoInterno}
+                    sx={{ pl: 10 }}
+                  >
+                    {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
+                    <ListItemText primary={mC.musclegroup} />
+                  </ListItemButton>
+                  <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
+                    <List component="div" disablePadding key={nomeStatoInterno}>
+                      {exercises
+                        .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
+                        .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
+                        .map(ex => (
+                          <ListItemButton key={ex.idex} sx={{ pl: 14 }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
+                            <ListItemText primary={ex.exname} />
                           </ListItemButton>
-                          <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
-                            <List component="div" disablePadding key={nomeStatoInterno}>
-                              {exercises
-                                .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
-                                .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
-                                .map(ex => (
-                                  <ListItemButton key={ex.idex} sx={{ pl: 14 }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
-                                    <ListItemText primary={ex.exname} />
-                                    
-                                  </ListItemButton>
-                                ))}
-                            </List>
-                          </Collapse>
-                        </>
-                      );
-                    })}
-                </List>
-              </Collapse>
-            </>
-          );
-        })}
+                        ))}
+                    </List>
+                  </Collapse>
+                </Fragment>
+              );
+            })}
+        </List>
+      </Collapse>
+    </Fragment>
+  );
+})}
 
 
       </CustomList>
