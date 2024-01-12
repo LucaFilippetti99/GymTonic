@@ -174,14 +174,14 @@ export default function ThreeFiber(props) {
           <List>
             <ListItem sx={{ display: 'flex', alignItems: 'center' }}>
               <div>
-                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left', marginLeft: '15px' }}>
+                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left' }}>
                   {"Beginner"}
                 </DialogContentText>
-                <Typography variant="body2" color="textSecondary" sx={{ marginLeft: '15px' }}>
+                <Typography variant="body2" color="textSecondary">
                   {"Level 0-4"}
                 </Typography>
               </div>
-              <ListItemIcon>
+              <ListItemIcon sx={{marginLeft: '20px'}}>
                 <ArrowForwardIcon />
               </ListItemIcon>
               <img src="\badge1.svg" alt="Lv0" style={{ width: '30%', height: 'auto' }} />
@@ -189,14 +189,14 @@ export default function ThreeFiber(props) {
 
             <ListItem sx={{ display: 'flex', alignItems: 'center' }}>
               <div>
-                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left', marginLeft: '15px' }}>
+                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left'}}>
                   {"Determined Athlete"}
                 </DialogContentText>
-                <Typography variant="body2" color="textSecondary" sx={{ marginLeft: '15px' }}>
+                <Typography variant="body2" color="textSecondary" >
                   {"Level 5-9"}
                 </Typography>
               </div>
-              <ListItemIcon>
+              <ListItemIcon sx={{marginLeft: '20px'}}>
                 <ArrowForwardIcon />
               </ListItemIcon>
               <img src="\badge2.svg" alt="Lv1" style={{ width: '30%', height: 'auto' }} />
@@ -204,14 +204,14 @@ export default function ThreeFiber(props) {
 
             <ListItem sx={{ display: 'flex', alignItems: 'center' }}>
               <div>
-                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left', marginLeft: '15px' }}>
+                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left'}}>
                   {"Master Of Endurance"}
                 </DialogContentText>
-                <Typography variant="body2" color="textSecondary" sx={{ marginLeft: '15px' }}>
+                <Typography variant="body2" color="textSecondary">
                   {"Level 10-14"}
                 </Typography>
               </div>
-              <ListItemIcon>
+              <ListItemIcon sx={{marginLeft: '20px'}}>
                 <ArrowForwardIcon />
               </ListItemIcon>
               <img src="\badge3.svg" alt="Lv2" style={{ width: '30%', height: 'auto' }} />
@@ -219,14 +219,14 @@ export default function ThreeFiber(props) {
 
             <ListItem sx={{ display: 'flex', alignItems: 'center' }}>
               <div>
-                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left', marginLeft: '15px' }}>
+                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left'}}>
                   {"Fitness Champion"}
                 </DialogContentText>
-                <Typography variant="body2" color="textSecondary" sx={{ marginLeft: '15px' }}>
+                <Typography variant="body2" color="textSecondary">
                   {"Level 15"}
                 </Typography>
               </div>
-              <ListItemIcon>
+              <ListItemIcon sx={{marginLeft: '20px'}}>
                 <ArrowForwardIcon />
               </ListItemIcon>
               <img src="\badge4.svg" alt="Lv3" style={{ width: '30%', height: 'auto' }} />
