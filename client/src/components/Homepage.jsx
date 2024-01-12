@@ -4,7 +4,7 @@ import ThreeFiber from './ThreeFiber';
 
 export default function Homepage(props) {
 
-  const {muscleGroups, exercises} = props;
+  const {muscleGroups, exercises, userLevel} = props;
 
 
   return (

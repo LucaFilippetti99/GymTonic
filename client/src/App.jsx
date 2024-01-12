@@ -62,6 +62,7 @@ function App() {
             setUserLevel(userLevelToLoad);
             setQuestions(questionsToLoad);
             setAnswers(answersToLoad);
+            console.log(userLevelToLoad);
           }
         catch (err) {
           handleErrors(err);
@@ -77,7 +78,7 @@ function App() {
       <Box sx={{ display: 'flex' }}>
         <CssBaseline />
         <Routes>
-      <Route path='/' element={<Homepage muscleGroups={muscleGroups} exercises={exercises}/>} />
+      <Route path='/' element={<Homepage muscleGroups={muscleGroups} exercises={exercises} />} />
       <Route path='/exercises' element={<Exercises muscleGroups={muscleGroups} exercises={exercises}/>} />
       <Route path='/exercises/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} />} />
       <Route path='/dailytraining' element={<DailyTraining muscleGroups={muscleGroups}

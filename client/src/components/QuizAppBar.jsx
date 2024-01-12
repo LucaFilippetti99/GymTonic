@@ -21,9 +21,9 @@ const HelpDialog = ({ open, handleClose }) => (
     <IconButton color="inherit" onClick={handleClose} sx={{ marginRight: 'auto' }}>
       <CloseIcon />
     </IconButton>
-      <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
-        Help
-      </Typography>
+    <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
+      Help
+    </Typography>
     <DialogContent sx={{ textAlign: 'center' }}>
       <DialogContentText sx={{ typography: 'body1', fontWeight: 'medium' }} >
         {"Complete all the Quizzes to reach the final level:"}
