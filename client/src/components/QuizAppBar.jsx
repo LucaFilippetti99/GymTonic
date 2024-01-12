@@ -41,7 +41,7 @@ export default function QuizAppBar(props) {
   return (
     <Box sx={{ width: '100%' }}>
       <MuiAppBar>
-        <Toolbar sx={{minHeight : 100, height: 100}}>
+        <Toolbar sx={{ minHeight: 100, height: 100 }}>
           <Box sx={{ flexGrow: 1 }}>
             <Grid container spacing={3}>
               <GridItem xs={2} />
@@ -52,18 +52,22 @@ export default function QuizAppBar(props) {
                 <IconButton color="inherit" onClick={handleClickOpen}>
                   <InfoOutlinedIcon />
                 </IconButton>
-                <Dialog open={open} onClose={handleClose}>
+
+                <Dialog open={open} onClose={handleClose} >
+                  <IconButton color="inherit" onClick={handleClose} sx={{ marginRight: 'auto' }}>
+                    <CloseIcon />
+                  </IconButton>
                   <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <IconButton color="inherit" onClick={handleClose} sx={{ marginRight: 'auto' }}>
-                      <CloseIcon />
-                    </IconButton>
-                    <Typography variant="h6" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
-                      Help
-                    </Typography>
+                        <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
+                          Help
+                        </Typography>
                   </DialogTitle>
-                  <DialogContent>
+                  <DialogContent sx={{textAlign: 'center' }}>
+                    <DialogContentText sx={{typography: 'body1' }}>
+                      {"Complete all the Quizzes to reach the final level:"}
+                    </DialogContentText>
                     <DialogContentText>
-                      {"Complete all the Quizzes to reach the final level:\n\nHow:\n- Complete a certain number of exercises belonging to the same muscle group to unlock a specific Quiz.\n- Complete one quiz by answering correctly to increase your current level.\n- You can try a quiz any number of times, even if you have already passed it."}
+                      {"How:\n- Complete a certain number of exercises belonging to the same muscle group to unlock a specific Quiz.\n- Complete one quiz by answering correctly to increase your current level.\n- You can try a quiz any number of times, even if you have already passed it."}
                     </DialogContentText>
                   </DialogContent>
                 </Dialog>

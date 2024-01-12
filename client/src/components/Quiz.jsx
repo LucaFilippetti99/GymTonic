@@ -6,6 +6,7 @@ import * as React from 'react';
 import { useEffect, useState } from 'react';
 import QuizAppBar from './QuizAppBar';
 import API from '../API';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Item = styled('div')(({ theme }) => ({
   backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -14,7 +15,10 @@ const Item = styled('div')(({ theme }) => ({
   textAlign: 'center',
 }));
 
-function QuizStatus({ passed, numdone, unlockat }) {
+function QuizStatus({ idQuiz, passed, numdone, unlockat }) {
+
+  const navigate = useNavigate(); 
+
   if (numdone >= unlockat) {
     return (
       <Stack>
@@ -33,7 +37,11 @@ function QuizStatus({ passed, numdone, unlockat }) {
             color="error"
           />
         )}
-        <Button>Try now</Button>
+        {idQuiz === 1 ? (
+          <Button onClick={() => navigate(`/quiz/${idQuiz}`)}>Try now</Button>
+        ) : (
+          <Button>Try now</Button>
+        )}
       </Stack>
     );
   } else {
@@ -43,9 +51,11 @@ function QuizStatus({ passed, numdone, unlockat }) {
 
 export default function Quiz(props) {
 
-  const { quizzes, userLevel, questions, answers } = props;
+  const { quizzes, userLevel } = props;
 
   const [muscleGroups, setMuscleGroups] = useState([]);
+
+  
 
   useEffect(() => {
     const init = async () => {
@@ -84,7 +94,7 @@ export default function Quiz(props) {
                           />
                         </Grid>
                         <Grid item xs={5}>
-                          <QuizStatus passed={quiz.passed} numdone={muscleGroup.numdone} unlockat={quiz.unlockat} />
+                          <QuizStatus idQuiz={quiz.idquiz} passed={quiz.passed} numdone={muscleGroup.numdone} unlockat={quiz.unlockat} />
                         </Grid>
                       </Grid>
                     </ListItem>

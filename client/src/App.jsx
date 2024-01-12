@@ -13,6 +13,7 @@ import Exercises from './components/Exercises';
 import FixedBottomNavigation from './components/FixedBottomNavigation';
 import Homepage from './components/Homepage';
 import Quiz from './components/Quiz';
+import QuizChestPage from './components/QuizChestPage';
 
 function DefaultRoute() {
   return (
@@ -81,7 +82,8 @@ function App() {
       <Route path='/exercises/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} />} />
       <Route path='/dailytraining' element={<DailyTraining muscleGroups={muscleGroups}
       exercises={exercises} />} />
-      <Route path='/quiz' element={<Quiz quizzes={quizzes} userLevel={userLevel} questions={questions} answers={answers}/>} />
+      <Route path='/quiz' element={<Quiz quizzes={quizzes} userLevel={userLevel} />} />
+      <Route path='/quiz/:id' element={<QuizChestPage  userLevel={userLevel} questions={questions} answers={answers} />} />
       <Route path='*' element={<DefaultRoute />} />
     </Routes>
           <FixedBottomNavigation/>

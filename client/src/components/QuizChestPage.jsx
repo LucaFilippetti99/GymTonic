@@ -1,0 +1,110 @@
+import { CheckCircleOutlineOutlined, HighlightOffOutlined } from '@mui/icons-material';
+import { Box, Chip, Grid, ListItem, ListItemText, Stack, Typography } from '@mui/material';
+import Button from '@mui/material/Button';
+import { styled } from '@mui/material/styles';
+import * as React from 'react';
+import { useEffect, useState } from 'react';
+import QuizAppBar from './QuizAppBar';
+import API from '../API';
+import { Link, useNavigate } from 'react-router-dom';
+
+const Item = styled('div')(({ theme }) => ({
+  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+  borderColor: theme.palette.mode === 'dark' ? '#444d58' : '#ced7e0',
+  padding: theme.spacing(1),
+  textAlign: 'center',
+}));
+
+function QuizStatus({ idQuiz, passed, numdone, unlockat }) {
+
+  const navigate = useNavigate(); 
+
+  if (numdone >= unlockat) {
+    return (
+      <Stack>
+        {passed ? (
+          <Chip
+            label="Passed"
+            icon={<CheckCircleOutlineOutlined />}
+            variant="outlined"
+            color="success"
+          />
+        ) : (
+          <Chip
+            label="Not Passed"
+            icon={<HighlightOffOutlined />}
+            variant="outlined"
+            color="error"
+          />
+        )}
+        {idQuiz === 1 ? (
+          <Button onClick={() => navigate(`/quiz/${idQuiz}`)}>Try now</Button>
+        ) : (
+          <Button>Try now</Button>
+        )}
+      </Stack>
+    );
+  } else {
+    return <Typography align='center'>Unlock at {unlockat} ex.</Typography>;
+  }
+}
+
+export default function QuizChestPage(props) {
+
+  const { quizzes, userLevel } = props;
+
+  const [muscleGroups, setMuscleGroups] = useState([]);
+
+  
+
+  useEffect(() => {
+    const init = async () => {
+      try {
+        const muscleGroupsToLoad = await API.getMuscleGroups();
+        setMuscleGroups(muscleGroupsToLoad);
+      }
+      catch (err) {
+        console.log(err);
+      }
+    };
+    init();
+  }, []);
+
+  return (
+    <Item sx={{ overflowY: "scroll", maxHeight: '95vh', width: '100%' }}>
+      <Box sx={{ width: '100%' }}>
+        <Stack spacing={10}>
+          <Item>
+            <QuizAppBar title="Quiz" userLevel={userLevel} />
+          </Item>
+          <Item>
+            <Stack>
+              {quizzes.map((quiz) => {
+                const muscleGroup = muscleGroups.find(group => group.idmusclegroup == quiz.idmusclegroup);
+                if (muscleGroup) {
+                  const label = `${muscleGroup.numdone}/${quiz.unlockat} exercises done`;
+
+                  return (
+                    <ListItem key={quiz.idquiz}>
+                      <Grid container alignItems="center">
+                        <Grid item xs={7}>
+                          <ListItemText
+                            primary={<Typography variant="body2">{label}</Typography>}
+                            secondary={<Typography variant="body1">{muscleGroup.musclegroup}</Typography>}
+                          />
+                        </Grid>
+                        <Grid item xs={5}>
+                          <QuizStatus idQuiz={quiz.idquiz} passed={quiz.passed} numdone={muscleGroup.numdone} unlockat={quiz.unlockat} />
+                        </Grid>
+                      </Grid>
+                    </ListItem>
+                  );
+                }
+              })}
+            </Stack>
+          </Item>
+        </Stack>
+      </Box>
+    </Item>
+  );
+}
