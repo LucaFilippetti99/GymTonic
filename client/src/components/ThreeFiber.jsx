@@ -181,7 +181,7 @@ export default function ThreeFiber(props) {
                   {"Level 0-4"}
                 </Typography>
               </div>
-              <ListItemIcon sx={{marginLeft: '20px'}}>
+              <ListItemIcon sx={{marginLeft: '45px'}}>
                 <ArrowForwardIcon />
               </ListItemIcon>
               <img src="\badge1.svg" alt="Lv0" style={{ width: '30%', height: 'auto' }} />
