@@ -13,6 +13,8 @@ import { useNavigate } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import API from '../API';
 import { Button } from '@mui/material';
+import { shadows } from '@mui/system';
+
 
 const BlinkingListItem = styled(ListItem)(({ theme }) => ({
   animation: `blinking 0.7s linear infinite`,
@@ -26,8 +28,8 @@ const BlinkingListItem = styled(ListItem)(({ theme }) => ({
 
 export default function DailyTrainingList(props) {
 
-  const {dirty, setDirty, setSwapOpen, setSwapMuscleGroup, setSwapExAvailable, 
-  exercises, muscleGroups, setIdDaily} = props;
+  const { dirty, setDirty, setSwapOpen, setSwapMuscleGroup, setSwapExAvailable,
+    exercises, muscleGroups, setIdDaily } = props;
 
   const [toRemove, setToRemove] = React.useState(0);
   const [dailyTraining, setDailyTraining] = React.useState([]);
@@ -68,7 +70,7 @@ export default function DailyTrainingList(props) {
     navigate(`/exercises/${idex}`)
   };
 
-  const handleToggle =  (value) => async () => {
+  const handleToggle = (value) => async () => {
     await API.tickExerciseDailyTraining(value);
     setDirty(true);
   };
@@ -81,16 +83,19 @@ export default function DailyTrainingList(props) {
         return (
           toRemove === exercise.idex ?
             <BlinkingListItem
+
+              sx={{ boxShadow: 1 }}
               key={exercise.idex}
               style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
             >
               <Button onClick={() => {
                 setToRemove(0);
                 clearTimeout(timeoutIdRef.current);
-                }}>UNDO</Button>
+              }}>UNDO</Button>
             </BlinkingListItem>
             :
             <ListItem
+              sx={{ boxShadow: 1 }}
               key={exercise.idex}
               secondaryAction={
                 <>
@@ -115,7 +120,7 @@ export default function DailyTrainingList(props) {
                       if (toRemoveRef.current) {
                         await API.removeExerciseDailyTraining(exercise.idex);
                         setDirty(true);
-                      } 
+                      }
                     }, 2000);
                   }}>
                     <Delete />
