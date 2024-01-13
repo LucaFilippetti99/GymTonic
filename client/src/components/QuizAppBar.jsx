@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useState } from 'react';
 import Toolbar from '@mui/material/Toolbar';
 import MuiAppBar from '@mui/material/AppBar';
-import { Box, Typography, IconButton, Dialog, DialogTitle, DialogContent, DialogContentText } from '@mui/material';
+import { Box, Typography, IconButton, Dialog, DialogContent, DialogContentText } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import LinearProgress from '@mui/material/LinearProgress';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';

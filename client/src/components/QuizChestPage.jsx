@@ -54,9 +54,9 @@ export default function QuizChestPage({ questions, answers, userLevel }) {
                         <FormLabel component="legend">{question.question}</FormLabel>
                         {/* Il nome di un RadioGroup deve essere una stringa | value è una stringa vuota se l'utente non ha selezionato nulla, cioè selectedAnswers[question.idquestion] è null come da inizializzazione */}
                         <RadioGroup name={String(question.idquestion)} onChange={handleChange} value={selectedAnswers[question.idquestion] || ''}>
-                            <Grid container spacing={3}>
+                            <Grid container spacing={1} alignItems="center">
                                 {answers.filter(answer => answer.idquestion === question.idquestion).map((answer) => (
-                                    <Grid item xs={6} key={answer.idanswer}>
+                                    <Grid item xs={6} key={answer.idanswer} sx={{ marginTop: 2, marginBottom: 2}}>
                                         {/* il value di un Radio deve essere una stringa */}
                                         <FormControlLabel value={String(answer.idanswer)}
                                             control={<Radio />}
