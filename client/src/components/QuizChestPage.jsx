@@ -4,108 +4,111 @@ import { styled } from '@mui/material/styles';
 import { green, red } from '@mui/material/colors';
 
 const Item = styled('div')(({ theme }) => ({
-  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-  borderColor: theme.palette.mode === 'dark' ? '#444d58' : '#ced7e0',
-  padding: theme.spacing(3),
+    backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+    borderColor: theme.palette.mode === 'dark' ? '#444d58' : '#ced7e0',
+    padding: theme.spacing(2),
 }));
 
 function ConfirmationDialog({ open, handleClose, handleConfirm }) {
-  return (
-    <Dialog open={open} onClose={handleClose}>
-      <DialogTitle>{"Conferma"}</DialogTitle>
-      <DialogContent>
-        <DialogContentText>
-          Stai per inviare le tue risposte. Vuoi procedere?
-        </DialogContentText>
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={handleClose}>Annulla</Button>
-        <Button onClick={handleConfirm}>Invia</Button>
-      </DialogActions>
-    </Dialog>
-  );
+    return (
+        <Dialog open={open} onClose={handleClose}>
+            <DialogTitle>{"Conferma"}</DialogTitle>
+            <DialogContent>
+                <DialogContentText>
+                    Stai per inviare le tue risposte. Vuoi procedere?
+                </DialogContentText>
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={handleClose}>Annulla</Button>
+                <Button onClick={handleConfirm}>Invia</Button>
+            </DialogActions>
+        </Dialog>
+    );
 }
 
 export default function QuizChestPage({ questions, answers, userLevel }) {
 
-  const correctAnswers = {};
+    const correctAnswers = {};
 
-  questions.forEach(question => {
-    const correctAnswer = answers.find(answer => answer.idquestion === question.idquestion && answer.correct === 1);
-    if (correctAnswer) {
-      correctAnswers[question.idquestion] = correctAnswer.idanswer;
-    }
-  });
-
-  const initialSelectedAnswers = {};
-
-  questions.forEach(question => {
-    initialSelectedAnswers[question.idquestion] = null;
-  });
-
-  const [selectedAnswers, setSelectedAnswers] = useState(initialSelectedAnswers);
-  const [submitted, setSubmitted] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  const handleChange = (event) => {
-    setSelectedAnswers({
-      ...selectedAnswers,
-      [event.target.name]: event.target.value
+    questions.forEach(question => {
+        const correctAnswer = answers.find(answer => answer.idquestion === question.idquestion && answer.correct === 1);
+        if (correctAnswer) {
+            correctAnswers[question.idquestion] = correctAnswer.idanswer;
+        }
     });
-  };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    handleClickOpen();
-  };
+    const initialSelectedAnswers = {};
 
-  const handleConfirm = () => {
-    setSubmitted(true);
-    console.log(selectedAnswers);
-    console.log(correctAnswers);
-    handleClose();
-  };
+    questions.forEach(question => {
+        initialSelectedAnswers[question.idquestion] = null;
+    });
 
-  return (
-    <Item sx={{ overflowY: "scroll", maxHeight: '95vh', width: '100%', pointerEvents: submitted ? 'none' : 'auto' }}>
-      <form onSubmit={handleSubmit}>
-        {questions.map((question) => (
-          <FormControl key={question.idquestion} component="fieldset">
-            <FormLabel component="legend" >
-              <Typography variant="h6" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
-                {question.question}
-              </Typography>
-            </FormLabel>
-            <RadioGroup name={String(question.idquestion)} onChange={handleChange} value={selectedAnswers[question.idquestion] || ''}>
-              <Grid container spacing={1} alignItems="center">
-                {answers.filter(answer => answer.idquestion === question.idquestion).map((answer) => (
-                  <Grid item xs={6} key={answer.idanswer} sx={{ marginTop: 2, marginBottom: 2 }}>
-                    <FormControlLabel value={String(answer.idanswer)}
-                      control={<Radio />}
-                      label={answer.answer}
-                      style={{
-                        color: submitted && correctAnswers[question.idquestion] === answer.idanswer ? green[500] :
-                          submitted && selectedAnswers[question.idquestion] === String(answer.idanswer) && correctAnswers[question.idquestion] !== answer.idanswer ? red[500] : undefined
-                      }} />
-                  </Grid>
-                ))}
-              </Grid>
-            </RadioGroup>
-          </FormControl>
-        ))}
-        <Grid container justifyContent="center" sx={{ marginTop: 2, marginBottom: 2 }}>
-          <Button type="submit" variant="contained">Invia</Button>
-        </Grid>
-      </form>
-      <ConfirmationDialog open={open} handleClose={handleClose} handleConfirm={handleConfirm} />
-    </Item>
-  );
+    const [selectedAnswers, setSelectedAnswers] = useState(initialSelectedAnswers);
+    const [submitted, setSubmitted] = useState(false);
+    const [open, setOpen] = useState(false);
+
+    const handleClickOpen = () => {
+        setOpen(true);
+    };
+
+    const handleClose = () => {
+        setOpen(false);
+    };
+
+    const handleChange = (event) => {
+        setSelectedAnswers({
+            ...selectedAnswers,
+            [event.target.name]: event.target.value
+        });
+    };
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        handleClickOpen();
+    };
+
+    const handleConfirm = () => {
+        setSubmitted(true);
+        console.log(selectedAnswers);
+        console.log(correctAnswers);
+        handleClose();
+    };
+
+    return (
+        <Item sx={{ overflowY: "scroll", maxHeight: '95vh', width: '100%' }}>
+            <Item sx={{ pointerEvents: submitted ? 'none' : 'auto' }}>
+                <form onSubmit={handleSubmit}>
+                    {questions.map((question) => (
+                        <FormControl key={question.idquestion} component="fieldset">
+                            <FormLabel component="legend" >
+                                <Typography variant="h6" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
+                                    {question.question}
+                                </Typography>
+                            </FormLabel>
+                            <RadioGroup name={String(question.idquestion)} onChange={handleChange} value={selectedAnswers[question.idquestion] || ''}>
+                                <Grid container spacing={1} alignItems="center">
+                                    {answers.filter(answer => answer.idquestion === question.idquestion).map((answer) => (
+                                        <Grid item xs={6} key={answer.idanswer} sx={{ marginTop: 2, marginBottom: 2 }}>
+                                            <FormControlLabel value={String(answer.idanswer)}
+                                                control={<Radio />}
+                                                label={answer.answer}
+                                                style={{
+                                                    color: submitted && correctAnswers[question.idquestion] === answer.idanswer ? green[500] :
+                                                        submitted && selectedAnswers[question.idquestion] === String(answer.idanswer) && correctAnswers[question.idquestion] !== answer.idanswer ? red[500] : undefined
+                                                }} />
+                                        </Grid>
+                                    ))}
+                                </Grid>
+                            </RadioGroup>
+                        </FormControl>
+                    ))}
+                    <Grid container justifyContent="center" sx={{ marginTop: 2, marginBottom: 2 }}>
+                        {submitted ? (<Typography></Typography>)
+                            : (<Button type="submit" variant="contained">Invia</Button>)}
+                    </Grid>
+                </form>
+                <ConfirmationDialog open={open} handleClose={handleClose} handleConfirm={handleConfirm} />
+            </Item>
+        </Item>
+    );
 }
