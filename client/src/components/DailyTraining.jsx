@@ -53,7 +53,7 @@ export default function DailyTraining(props) {
       <Stack
         spacing={10}>
         <Item><DailyTrainingAppBar title="Daily training" /></Item>
-        <Item sx={{ overflowY: "scroll", minHeight: "250px", maxHeight: "250px" }}
+        <Item sx={{ overflowY: "scroll", minHeight: "250px", maxHeight: "500px" }}
           container>  <DailyTrainingList dirty={dirty} setDirty={setDirty}
           exercises={exercises}
           muscleGroups={muscleGroups}
@@ -65,7 +65,7 @@ export default function DailyTraining(props) {
           <SwapExercise swapOpen={swapOpen} setSwapOpen={setSwapOpen}
                       musclegroup={swapMuscleGroup} exavailable={swapExAvailable} idDaily={idDaily}
                       setDirty={setDirty}/>
-        <Item><Button onClick={handleClickOpen} sx={{marginBottom: '5px'}}>Remove all</Button>
+        <Item><Button onClick={handleClickOpen} sx={{marginBottom: '20px'}}>Remove all</Button>
           <Dialog open={open} onClose={handleClose}>
             <DialogContent align='center'>
               <DialogContentText >
