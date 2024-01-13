@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { green, red } from '@mui/material/colors';
+import API from '../API';
+import { useParams } from 'react-router-dom';
 
 const Item = styled('div')(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -27,7 +29,20 @@ function ConfirmationDialog({ open, handleClose, handleConfirm }) {
 }
 
 function PassedOrNot({ correctCount }) {
+    const { id } = useParams();
+    const quiz = API.getQuizInfo(id);
+    console.log(quiz);
+    const [hasIncreasedLevel, setHasIncreasedLevel] = useState(false);
+    console.log(hasIncreasedLevel);
+
     if (correctCount >= 6) {
+
+        if (!quiz.passed && !hasIncreasedLevel) {
+            API.increaseUserLevel();
+            API.setQuizPassed(id);
+            setHasIncreasedLevel(true);
+        }
+
         return (
             <Typography variant="h5" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
                 {`${correctCount} / 10`}
@@ -45,9 +60,14 @@ function PassedOrNot({ correctCount }) {
     }
 }
 
-export default function QuizChestPage({ questions, answers}) {
+export default function QuizChestPage({ questions, answers }) {
 
     const correctAnswers = {};
+    const initialSelectedAnswers = {};
+    const [selectedAnswers, setSelectedAnswers] = useState(initialSelectedAnswers);
+    const [submitted, setSubmitted] = useState(false);
+    const [open, setOpen] = useState(false);
+    const [correctCount, setCorrectCount] = useState(0);
 
     questions.forEach(question => {
         const correctAnswer = answers.find(answer => answer.idquestion === question.idquestion && answer.correct === 1);
@@ -56,16 +76,9 @@ export default function QuizChestPage({ questions, answers}) {
         }
     });
 
-    const initialSelectedAnswers = {};
-
     questions.forEach(question => {
         initialSelectedAnswers[question.idquestion] = null;
     });
-
-    const [selectedAnswers, setSelectedAnswers] = useState(initialSelectedAnswers);
-    const [submitted, setSubmitted] = useState(false);
-    const [open, setOpen] = useState(false);
-    const [correctCount, setCorrectCount] = useState(0);
 
     const handleClickOpen = () => {
         setOpen(true);
@@ -88,8 +101,6 @@ export default function QuizChestPage({ questions, answers}) {
     };
 
     const handleConfirm = () => {
-        setSubmitted(true);
-        handleClose();
 
         let correctCount = 0;
         for (let question in selectedAnswers) {
@@ -99,6 +110,8 @@ export default function QuizChestPage({ questions, answers}) {
         }
 
         setCorrectCount(correctCount);
+        setSubmitted(true);
+        handleClose();
     };
 
     return (
@@ -131,7 +144,7 @@ export default function QuizChestPage({ questions, answers}) {
                     ))}
                     <Grid container justifyContent="center" sx={{ marginTop: 2, marginBottom: 2 }}>
                         {submitted
-                            ? <PassedOrNot correctCount={correctCount} userLevel={userLevel} />
+                            ? <PassedOrNot correctCount={correctCount}/>
                             : (<Button type="submit" variant="contained">Invia</Button>)}
                     </Grid>
                 </form>

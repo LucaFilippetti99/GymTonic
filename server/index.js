@@ -182,6 +182,18 @@ app.get('/api/quizzes', async (req, res) => {
 }
 );
 
+/* returns info on a specified quiz */
+app.get('/api/quizzes/:idquiz',
+  async (req, res) => {
+    try {
+      const quiz = await dao.getQuizInfo(req.params.idquiz);
+      res.json(quiz);
+    } catch {
+      res.status(500).json({ errors: ["Database error"] });
+    }
+  }
+);
+
 /* returns userLevel */
 app.get('/api/userlevel',
   async (req, res) => {
@@ -301,6 +313,22 @@ app.put('/api/userlevel',
     }
   }
 );
+
+/* set quiz as passed */
+app.put('/api/quiz/:idquiz',
+  [
+    check('idquiz').isInt({ min: 1 })
+  ],
+  async (req, res) => {
+    try {
+      const result = await dao.setQuizPassed(req.params.idquiz);
+      res.json(result);
+    } catch (err) {
+      res.status(503).json({ error: `Database error: ${err}` });
+    }
+  }
+);
+
 
 /* remove all exercises from daily training */
 app.delete('/api/dailytraining',
