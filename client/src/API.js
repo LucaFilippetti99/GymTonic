@@ -73,6 +73,14 @@ const getUserLevel = async () => {
     )
 }
 
+const increaseUserLevel = async () => {
+    return getJson(
+        fetch(SERVER_URL + 'userlevel', {
+            method: 'PUT',
+        })
+    )
+}
+
 const getQuestions = async () => {
     return getJson(
         fetch(SERVER_URL + 'questions')
@@ -140,7 +148,7 @@ const swapExerciseDailyTraining = async (idex, iddaily) => {
 
 
 const API = { getAllExercises, getMuscleGroups, getExercisesMuscleGroup, 
-    getExerciseInfo, getAllQuizzes, getUserLevel, getQuestions, getAnswers, removeAllExercisesDailyTraining, 
+    getExerciseInfo, getAllQuizzes, getUserLevel, increaseUserLevel, getQuestions, getAnswers, removeAllExercisesDailyTraining, 
     removeExerciseDailyTraining, addExerciseDailyTraining,
     tickExerciseDailyTraining, getDailyTraining, swapExerciseDailyTraining };
 export default API;

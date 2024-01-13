@@ -49,19 +49,21 @@ function QuizStatus({ idQuiz, passed, numdone, unlockat }) {
   }
 }
 
-export default function Quiz(props) {
-
-  const { quizzes, userLevel } = props;
+export default function Quiz() {
 
   const [muscleGroups, setMuscleGroups] = useState([]);
-
-  
+  const [userLevel, setUserLevel] = useState([]);
+  const [quizzes, setQuizzes] = useState([]);
 
   useEffect(() => {
     const init = async () => {
       try {
         const muscleGroupsToLoad = await API.getMuscleGroups();
+        const userLevelToLoad = await API.getUserLevel();
+        const quizzesToLoad = await API.getAllQuizzes();
         setMuscleGroups(muscleGroupsToLoad);
+        setUserLevel(userLevelToLoad);
+        setQuizzes(quizzesToLoad);
       }
       catch (err) {
         console.log(err);

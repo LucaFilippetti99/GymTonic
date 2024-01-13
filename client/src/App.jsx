@@ -32,8 +32,6 @@ function App() {
   const [muscleGroups, setMuscleGroups] = useState([]);
   const [exercises, setExercises] = useState([]);
   const [message, setMessage] = useState('');
-  const [quizzes, setQuizzes] = useState([]);
-  const [userLevel, setUserLevel] = useState([]);
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
 
@@ -52,17 +50,12 @@ function App() {
         try {
             const muscleGroupsToLoad = await API.getMuscleGroups();
             const exercisesToLoad = await API.getAllExercises();
-            const quizzesToLoad = await API.getAllQuizzes();
-            const userLevelToLoad = await API.getUserLevel();
             const questionsToLoad = await API.getQuestions();
             const answersToLoad = await API.getAnswers();
             setMuscleGroups(muscleGroupsToLoad);
             setExercises(exercisesToLoad);
-            setQuizzes(quizzesToLoad);
-            setUserLevel(userLevelToLoad);
             setQuestions(questionsToLoad);
             setAnswers(answersToLoad);
-            console.log(userLevelToLoad);
           }
         catch (err) {
           handleErrors(err);
@@ -83,8 +76,8 @@ function App() {
       <Route path='/exercises/:id' element={<Exercise muscleGroups={muscleGroups} exercises={exercises} />} />
       <Route path='/dailytraining' element={<DailyTraining muscleGroups={muscleGroups}
       exercises={exercises} />} />
-      <Route path='/quiz' element={<Quiz quizzes={quizzes} userLevel={userLevel} />} />
-      <Route path='/quiz/:id' element={<QuizChestPage  questions={questions} answers={answers} userLevel={userLevel} />} />
+      <Route path='/quiz' element={<Quiz/>} />
+      <Route path='/quiz/:id' element={<QuizChestPage  questions={questions} answers={answers} />} />
       <Route path='*' element={<DefaultRoute />} />
     </Routes>
           <FixedBottomNavigation/>

@@ -290,6 +290,18 @@ app.put('/api/dailytraining',
   }
 );
 
+/* increase user level by 1 */
+app.put('/api/userlevel',
+  async (req, res) => {
+    try {
+      const result = await dao.increaseUserLevel();
+      res.json(result);
+    } catch (err) {
+      res.status(503).json({ error: `Database error: ${err}` });
+    }
+  }
+);
+
 /* remove all exercises from daily training */
 app.delete('/api/dailytraining',
   async (req, res) => {

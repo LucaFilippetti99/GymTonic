@@ -26,7 +26,26 @@ function ConfirmationDialog({ open, handleClose, handleConfirm }) {
     );
 }
 
-export default function QuizChestPage({ questions, answers, userLevel }) {
+function PassedOrNot({ correctCount }) {
+    if (correctCount >= 6) {
+        return (
+            <Typography variant="h5" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
+                {`${correctCount} / 10`}
+                <br />
+                Passed
+            </Typography>
+        );
+    } else {
+        return (
+            <Typography variant="h5" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
+                {`${correctCount} / 10`}
+                <br />
+                Not Passed
+            </Typography>);
+    }
+}
+
+export default function QuizChestPage({ questions, answers}) {
 
     const correctAnswers = {};
 
@@ -46,6 +65,7 @@ export default function QuizChestPage({ questions, answers, userLevel }) {
     const [selectedAnswers, setSelectedAnswers] = useState(initialSelectedAnswers);
     const [submitted, setSubmitted] = useState(false);
     const [open, setOpen] = useState(false);
+    const [correctCount, setCorrectCount] = useState(0);
 
     const handleClickOpen = () => {
         setOpen(true);
@@ -69,9 +89,16 @@ export default function QuizChestPage({ questions, answers, userLevel }) {
 
     const handleConfirm = () => {
         setSubmitted(true);
-        console.log(selectedAnswers);
-        console.log(correctAnswers);
         handleClose();
+
+        let correctCount = 0;
+        for (let question in selectedAnswers) {
+            if (selectedAnswers[question] == correctAnswers[question]) {
+                correctCount++;
+            }
+        }
+
+        setCorrectCount(correctCount);
     };
 
     return (
@@ -103,7 +130,8 @@ export default function QuizChestPage({ questions, answers, userLevel }) {
                         </FormControl>
                     ))}
                     <Grid container justifyContent="center" sx={{ marginTop: 2, marginBottom: 2 }}>
-                        {submitted ? (<Typography></Typography>)
+                        {submitted
+                            ? <PassedOrNot correctCount={correctCount} userLevel={userLevel} />
                             : (<Button type="submit" variant="contained">Invia</Button>)}
                     </Grid>
                 </form>
