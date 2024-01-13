@@ -16,6 +16,7 @@ import TextField from '@mui/material/TextField';
 import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
 import { Badge } from '@mui/material';
+import { Typography } from '@mui/material';
 
 
 
@@ -174,61 +175,60 @@ export default function NestedList(props) {
       )}
 
 {!isSearchOpen && (
-
       <CustomList component="nav" aria-labelledby="nested-list-subheader">
+        {uniqueBodyParts.map((bodyPart) => {
+          const nomeStato = bodyPart.replace(/\s/g, '');
+          return (
+            <Fragment key={nomeStato}>
+              {/* Titolo della body part (sempre aperto) */}
+              <ListItemText >
+              <Typography variant="subtitle1" fontWeight="bold" sx={{textAlign: "left", marginLeft: "50px"}}>
+                {bodyPart}
+              </Typography>
+            </ListItemText>
 
-{uniqueBodyParts.map((bodyPart) => {
-  const nomeStato = bodyPart.replace(/\s/g, '');
-  return (
-    <Fragment key={nomeStato}>
-      <ListItemButton onClick={() => handleClick(nomeStato)}>
-        {openStates[nomeStato] ? <ExpandLess /> : <ExpandMore />}
-        <ListItemText primary={bodyPart} />
-      </ListItemButton>
+              {/* Lista dei musclegroups sotto la body part */}
+              <List key={nomeStato} component="div" disablePadding>
+                {muscleGroups
+                  .filter(mC => mC.bodypart === bodyPart)
+                  .map(mC => {
+                    const nomeStatoInterno = mC.bodypart.replace(/\s/g, '') + mC.musclegroup.replace(/\s/g, '');
+                    return (
+                      <Fragment key={nomeStatoInterno}>
+                        {/* Titolo del musclegroup */}
+                        <ListItemButton
+                          onClick={() => handleInternalClick(nomeStatoInterno)}
+                          key={nomeStatoInterno}
+                          sx={{ pl: 10 }}
+                        >
+                          {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
+                          <ListItemText primary={mC.musclegroup} />
+                        </ListItemButton>
 
-      <Collapse in={openStates[nomeStato]} timeout="auto" unmountOnExit>
-        <List key={nomeStato} component="div" disablePadding>
-          {muscleGroups
-            .filter(mC => mC.bodypart === bodyPart)
-            .map(mC => {
-              const nomeStatoInterno = mC.bodypart.replace(/\s/g, '') + mC.musclegroup.replace(/\s/g, '');
-              return (
-                <Fragment key={nomeStatoInterno}>
-                  <ListItemButton
-                    onClick={() => handleInternalClick(nomeStatoInterno)}
-                    key={nomeStatoInterno}
-                    sx={{ pl: 10 }}
-                  >
-                    {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
-                    <ListItemText primary={mC.musclegroup} />
-                  </ListItemButton>
-                  <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
-                    <List component="div" disablePadding key={nomeStatoInterno}>
-                      {exercises
-                        .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
-                        .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
-                        .map(ex => (
-                          <ListItemButton key={ex.idex} sx={{ pl: 14 }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
-                            <ListItemText primary={ex.exname} />
-                          </ListItemButton>
-                        ))}
-                    </List>
-                  </Collapse>
-                </Fragment>
-              );
-            })}
-        </List>
-      </Collapse>
-    </Fragment>
-  );
-})}
-
-
+                        {/* Lista degli esercizi sotto il musclegroup */}
+                        <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
+                          <List component="div" disablePadding key={nomeStatoInterno}>
+                            {exercises
+                              .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
+                              .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
+                              .map(ex => (
+                                <ListItemButton key={ex.idex} sx={{ pl: 14 }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
+                                  <ListItemText primary={ex.exname} />
+                                </ListItemButton>
+                              ))}
+                          </List>
+                        </Collapse>
+                      </Fragment>
+                    );
+                  })}
+              </List>
+            </Fragment>
+          );
+        })}
       </CustomList>
-)}
-    </>
-
-  );
+    )}
+  </>
+);
 }
 
 
