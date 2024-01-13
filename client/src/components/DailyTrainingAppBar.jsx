@@ -87,6 +87,20 @@ const HelpDialog = ({ open, handleClose }) => (
                 </ListItem>
 
                 <ListItem>
+                <DialogContentText sx={{ typography: 'body2', textAlign: 'left'}}>
+                        {"REMOVE ALL"}
+                    </DialogContentText>
+
+                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
+                        {":"}
+                    </DialogContentText>
+
+                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
+                        {"Tap here to remove all your exercises from your daily training list "}
+                    </DialogContentText>
+                </ListItem>
+
+                <ListItem>
                     <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
                         {"Click on the exercise name to view additional details and the execution video"}
                     </DialogContentText>
