@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogContentText } from '@mui/material';
 import SwapExercise from './SwapExercise';
 import { Button } from '@mui/material';
 import API from '../API';
+import DailyTrainingAppBar from './DailyTrainingAppBar';
 
 
 const Item = styled('div')(({ theme }) => ({
@@ -51,7 +52,7 @@ export default function DailyTraining(props) {
     <Box sx={{ width: '100%' }}>
       <Stack
         spacing={10}>
-        <Item><MyAppBar title="Daily training" /></Item>
+        <Item><DailyTrainingAppBar title="Daily training" /></Item>
         <Item sx={{ overflowY: "scroll", minHeight: "500px", maxHeight: "500px" }}
           container>  <DailyTrainingList dirty={dirty} setDirty={setDirty}
           exercises={exercises}
