@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle,
-    Box, Stack, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography } from '@mui/material';
+import {
+    Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle,
+    Box, Stack, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography
+} from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { green, red } from '@mui/material/colors';
 import API from '../API';
@@ -16,16 +18,16 @@ const Item = styled('div')(({ theme }) => ({
 function ConfirmationDialog({ open, handleClose, handleConfirm }) {
     return (
         <Dialog open={open} onClose={handleClose}>
-            <DialogTitle>{"Submit"}</DialogTitle>
-            <DialogContent>
+            <DialogContent align='center'>
                 <DialogContentText>
-                    Stai per inviare le tue risposte. Vuoi procedere?
+                    {"You are going to submit your answers."}
+                    <br /><br />
+                    {"Do you want to proceed?"}
+                    <br /><br />
                 </DialogContentText>
+                <Button onClick={handleConfirm}>Submit</Button>
+                <Button onClick={handleClose}>No</Button>
             </DialogContent>
-            <DialogActions>
-                <Button onClick={handleClose}>Annulla</Button>
-                <Button onClick={handleConfirm}>Invia</Button>
-            </DialogActions>
         </Dialog>
     );
 }
@@ -119,7 +121,7 @@ export default function QuizChestPage({ questions, answers }) {
         }
         setCorrectCount(correctCount);
 
-        if(correctCount >= questionsToPass && !passed && !increased){
+        if (correctCount >= questionsToPass && !passed && !increased) {
             await API.increaseUserLevel();
             setIncreased(true);
             await API.setQuizPassed(id);
@@ -132,46 +134,46 @@ export default function QuizChestPage({ questions, answers }) {
 
     return (
         <Item sx={{ overflowY: "scroll", maxHeight: '96vh', width: '100%' }}>
-        <Stack spacing={7}>
-            <Item sx={{ textAlign: 'center' }}>
-            <QuizChestBar title="Chest" questionsToPass={questionsToPass} />
-            </Item>
-            <Item sx={{ pointerEvents: submitted ? 'none' : 'auto' }}>
-                <form onSubmit={handleSubmit}>
-                    {questions.map((question) => (
-                        <FormControl key={question.idquestion} component="fieldset">
-                            <FormLabel component="legend" >
-                                <Typography variant="h6" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
-                                    {question.question}
-                                </Typography>
-                            </FormLabel>
-                            <RadioGroup name={String(question.idquestion)} onChange={handleChange} value={selectedAnswers[question.idquestion] || ''}>
-                                <Grid container spacing={1} alignItems="center">
-                                    {answers.filter(answer => answer.idquestion === question.idquestion).map((answer) => (
-                                        <Grid item xs={6} key={answer.idanswer} sx={{ marginTop: 2, marginBottom: 2 }}>
-                                            <FormControlLabel value={String(answer.idanswer)}
-                                                control={<Radio />}
-                                                label={answer.answer}
-                                                style={{
-                                                    color: submitted && correctAnswers[question.idquestion] === answer.idanswer ? green[500] :
-                                                        submitted && selectedAnswers[question.idquestion] === String(answer.idanswer) && correctAnswers[question.idquestion] !== answer.idanswer ? red[500] : undefined
-                                                }} />
-                                        </Grid>
-                                    ))}
-                                </Grid>
-                            </RadioGroup>
-                        </FormControl>
-                    ))}
-                    <Item sx={{position: 'sticky', bottom: 0, width: '100%'}} >
-                    <Grid container justifyContent="center">
-                        {submitted
-                            ? <PassedOrNot correctCount={correctCount}/>
-                            : (<Button type="submit" variant="contained">Invia</Button>)}
-                    </Grid>
-                    </Item>
-                </form>
-                <ConfirmationDialog open={open} handleClose={handleClose} handleConfirm={handleConfirm} />
-            </Item>
+            <Stack spacing={7}>
+                <Item sx={{ textAlign: 'center' }}>
+                    <QuizChestBar title="Chest" questionsToPass={questionsToPass} submitted={submitted} />
+                </Item>
+                <Item sx={{ pointerEvents: submitted ? 'none' : 'auto' }}>
+                    <form onSubmit={handleSubmit}>
+                        {questions.map((question) => (
+                            <FormControl key={question.idquestion} component="fieldset">
+                                <FormLabel component="legend" >
+                                    <Typography variant="h6" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
+                                        {question.question}
+                                    </Typography>
+                                </FormLabel>
+                                <RadioGroup name={String(question.idquestion)} onChange={handleChange} value={selectedAnswers[question.idquestion] || ''}>
+                                    <Grid container spacing={1} alignItems="center">
+                                        {answers.filter(answer => answer.idquestion === question.idquestion).map((answer) => (
+                                            <Grid item xs={6} key={answer.idanswer} sx={{ marginTop: 2, marginBottom: 2 }}>
+                                                <FormControlLabel value={String(answer.idanswer)}
+                                                    control={<Radio />}
+                                                    label={answer.answer}
+                                                    style={{
+                                                        color: submitted && correctAnswers[question.idquestion] === answer.idanswer ? green[500] :
+                                                            submitted && selectedAnswers[question.idquestion] === String(answer.idanswer) && correctAnswers[question.idquestion] !== answer.idanswer ? red[500] : undefined
+                                                    }} />
+                                            </Grid>
+                                        ))}
+                                    </Grid>
+                                </RadioGroup>
+                            </FormControl>
+                        ))}
+                        <Item sx={{ position: 'sticky', bottom: 0, width: '100%' }} >
+                            <Grid container justifyContent="center">
+                                {submitted
+                                    ? <PassedOrNot correctCount={correctCount} />
+                                    : (<Button type="submit" variant="contained">Submit</Button>)}
+                            </Grid>
+                        </Item>
+                    </form>
+                    <ConfirmationDialog open={open} handleClose={handleClose} handleConfirm={handleConfirm} />
+                </Item>
             </Stack>
 
         </Item>
