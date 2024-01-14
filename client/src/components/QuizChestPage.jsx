@@ -61,7 +61,6 @@ export default function QuizChestPage({ questions, answers }) {
     const [open, setOpen] = useState(false);
     const [correctCount, setCorrectCount] = useState(0);
     const { id } = useParams();
-    const [quiz, setQuiz] = useState([]);
     const [passed, setPassed] = useState();
     const [increased, setIncreased] = useState();
     const [questionsToPass, setQuestionsToPass] = useState(6);
@@ -81,7 +80,6 @@ export default function QuizChestPage({ questions, answers }) {
         const init = async () => {
             try {
                 const quizToLoad = await API.getQuizInfo(id);
-                setQuiz(quizToLoad);
                 setPassed(quizToLoad.passed);
             }
             catch (err) {
@@ -175,7 +173,6 @@ export default function QuizChestPage({ questions, answers }) {
                     <ConfirmationDialog open={open} handleClose={handleClose} handleConfirm={handleConfirm} />
                 </Item>
             </Stack>
-
         </Item>
     );
 }

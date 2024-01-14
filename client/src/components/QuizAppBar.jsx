@@ -49,6 +49,40 @@ const HelpDialog = ({ open, handleClose }) => (
   </Dialog>
 );
 
+function UserTitle({ userLevel }) {
+
+  if (userLevel.level >= 0 && userLevel.level <= 4) {
+    return (
+      <GridItem xs={8} sx={{ marginBottom: 2 }}>
+        Beginner
+      </GridItem>
+    );
+  }
+  else if (userLevel.level >= 5 && userLevel.level <= 9) {
+    return (
+      <GridItem xs={8} sx={{ marginBottom: 2 }}>
+        Determined Athlete
+      </GridItem>
+    );
+  }
+  else if (userLevel.level >= 10 && userLevel.level <= 14){
+    return (
+      <GridItem xs={8} sx={{ marginBottom: 2 }}>
+        Master Of Endurance
+      </GridItem>
+    );
+  }
+  else {
+    return (
+      <GridItem xs={8} sx={{ marginBottom: 2 }}>
+        Fitness Champion
+      </GridItem>
+    );
+  }
+
+}
+
+
 export default function QuizAppBar(props) {
   const { title, userLevel } = props;
   const progress = (userLevel.level / 5) * 100;
@@ -87,7 +121,7 @@ export default function QuizAppBar(props) {
               </GridItem>
               <GridItem xs={3}>{userLevel.level}</GridItem>
               <GridItem xs={2} />
-              <GridItem xs={8} sx={{ marginBottom: 2 }}>Beginner</GridItem>
+              <UserTitle userLevel={userLevel} />
               <GridItem xs={2} />
             </Grid>
           </Box>
