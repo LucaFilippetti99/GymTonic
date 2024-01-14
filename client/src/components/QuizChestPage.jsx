@@ -28,27 +28,7 @@ function ConfirmationDialog({ open, handleClose, handleConfirm }) {
     );
 }
 
-function PassedOrNot({ correctCount, quiz, id }) {
-
-    const [passed, setPassed] = useState(quiz.passed);
-    const [increased, setIncreased] = useState(false);
-
-    useEffect(() => {
-        if (correctCount >= 6 && !passed && !increased) {
-            const init = async () => {
-                try {
-                    const passedToLoad = await API.setQuizPassed(id);
-                    const increasedToLoad = await API.increaseUserLevel();
-                    setPassed(passedToLoad);
-                    setIncreased(increasedToLoad);
-                }
-                catch (err) {
-                    console.log(err);
-                }
-            };
-            init();
-        }
-    }, []);
+function PassedOrNot({ correctCount }) {
 
     if (correctCount >= 6) {
         return (
@@ -78,6 +58,8 @@ export default function QuizChestPage({ questions, answers }) {
     const [correctCount, setCorrectCount] = useState(0);
     const { id } = useParams();
     const [quiz, setQuiz] = useState([]);
+    const [passed, setPassed] = useState();
+    const [increased, setIncreased] = useState();
 
     questions.forEach(question => {
         const correctAnswer = answers.find(answer => answer.idquestion === question.idquestion && answer.correct === 1);
@@ -95,6 +77,8 @@ export default function QuizChestPage({ questions, answers }) {
             try {
                 const quizToLoad = await API.getQuizInfo(id);
                 setQuiz(quizToLoad);
+                setPassed(quizToLoad.passed);
+                console.log(quizToLoad.passed,passed,increased);
             }
             catch (err) {
                 console.log(err);
@@ -131,8 +115,15 @@ export default function QuizChestPage({ questions, answers }) {
                 correctCount++;
             }
         }
-
         setCorrectCount(correctCount);
+
+        if(correctCount >= 6 && !passed && !increased){
+            API.increaseUserLevel();
+            setIncreased(true);
+            API.setQuizPassed(id);
+            setPassed(true);
+        }
+
         setSubmitted(true);
         handleClose();
     };
@@ -167,7 +158,7 @@ export default function QuizChestPage({ questions, answers }) {
                     ))}
                     <Grid container justifyContent="center" sx={{ marginTop: 2, marginBottom: 2 }}>
                         {submitted
-                            ? <PassedOrNot correctCount={correctCount} quiz={quiz} id={id} />
+                            ? <PassedOrNot correctCount={correctCount}/>
                             : (<Button type="submit" variant="contained">Invia</Button>)}
                     </Grid>
                 </form>
