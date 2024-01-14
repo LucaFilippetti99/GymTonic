@@ -8,7 +8,7 @@ import MyAppBar from './MyAppBar';
 import ReactPlayer from 'react-player'
 import { IconButton } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
-import { Badge } from '@mui/material';
+import { Badge, Alert, Snackbar } from '@mui/material';
 import { Add } from '@mui/icons-material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import API from '../API';
@@ -95,6 +95,7 @@ export default function Exercise(props) {
             setShowAddIcon(false);
             setShowDeleteIcon(true);
             setIsInDailyTraining(true);
+            setMessage("Exercise added to your daily training");
 
         } catch (err) {
             handleErrors(err);
@@ -107,6 +108,7 @@ export default function Exercise(props) {
             setShowAddIcon(true);
             setShowDeleteIcon(false);
             setIsInDailyTraining(false);
+            setMessage("Exercise deleted from your daily training");
 
         } catch (err) {
             handleErrors(err);
@@ -202,6 +204,13 @@ export default function Exercise(props) {
                     </Item>
                 </Stack>
             </Box>
+            {message && (
+                <Snackbar open={Boolean(message)} autoHideDuration={4000} onClose={() => setMessage('')}>
+                    <Alert onClose={() => setMessage('')} severity="success">
+                        {message}
+                    </Alert>
+                </Snackbar>
+            )}
         </>
     );
 }
