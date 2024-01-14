@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS "users" (
 	"name" TEXT NOT NULL,
 	"hash" TEXT NOT NULL,
 	"salt" TEXT NOT NULL,
-	"level" INTEGER NOT NULL,
+	"level" FLOAT NOT NULL,
 	PRIMARY KEY ("id" AUTOINCREMENT)
 );
 

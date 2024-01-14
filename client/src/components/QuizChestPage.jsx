@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { green, red } from '@mui/material/colors';
@@ -14,7 +14,7 @@ const Item = styled('div')(({ theme }) => ({
 function ConfirmationDialog({ open, handleClose, handleConfirm }) {
     return (
         <Dialog open={open} onClose={handleClose}>
-            <DialogTitle>{"Conferma"}</DialogTitle>
+            <DialogTitle>{"Submit"}</DialogTitle>
             <DialogContent>
                 <DialogContentText>
                     Stai per inviare le tue risposte. Vuoi procedere?
@@ -28,21 +28,29 @@ function ConfirmationDialog({ open, handleClose, handleConfirm }) {
     );
 }
 
-function PassedOrNot({ correctCount }) {
-    const { id } = useParams();
-    const quiz = API.getQuizInfo(id);
-    console.log(quiz);
-    const [hasIncreasedLevel, setHasIncreasedLevel] = useState(false);
-    console.log(hasIncreasedLevel);
+function PassedOrNot({ correctCount, quiz, id }) {
+
+    const [passed, setPassed] = useState(quiz.passed);
+    const [increased, setIncreased] = useState(false);
+
+    useEffect(() => {
+        if (correctCount >= 6 && !passed && !increased) {
+            const init = async () => {
+                try {
+                    const passedToLoad = await API.setQuizPassed(id);
+                    const increasedToLoad = await API.increaseUserLevel();
+                    setPassed(passedToLoad);
+                    setIncreased(increasedToLoad);
+                }
+                catch (err) {
+                    console.log(err);
+                }
+            };
+            init();
+        }
+    }, []);
 
     if (correctCount >= 6) {
-
-        if (!quiz.passed && !hasIncreasedLevel) {
-            API.increaseUserLevel();
-            API.setQuizPassed(id);
-            setHasIncreasedLevel(true);
-        }
-
         return (
             <Typography variant="h5" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
                 {`${correctCount} / 10`}
@@ -68,6 +76,8 @@ export default function QuizChestPage({ questions, answers }) {
     const [submitted, setSubmitted] = useState(false);
     const [open, setOpen] = useState(false);
     const [correctCount, setCorrectCount] = useState(0);
+    const { id } = useParams();
+    const [quiz, setQuiz] = useState([]);
 
     questions.forEach(question => {
         const correctAnswer = answers.find(answer => answer.idquestion === question.idquestion && answer.correct === 1);
@@ -79,6 +89,19 @@ export default function QuizChestPage({ questions, answers }) {
     questions.forEach(question => {
         initialSelectedAnswers[question.idquestion] = null;
     });
+
+    useEffect(() => {
+        const init = async () => {
+            try {
+                const quizToLoad = await API.getQuizInfo(id);
+                setQuiz(quizToLoad);
+            }
+            catch (err) {
+                console.log(err);
+            }
+        };
+        init();
+    }, []);
 
     const handleClickOpen = () => {
         setOpen(true);
@@ -144,7 +167,7 @@ export default function QuizChestPage({ questions, answers }) {
                     ))}
                     <Grid container justifyContent="center" sx={{ marginTop: 2, marginBottom: 2 }}>
                         {submitted
-                            ? <PassedOrNot correctCount={correctCount}/>
+                            ? <PassedOrNot correctCount={correctCount} quiz={quiz} id={id} />
                             : (<Button type="submit" variant="contained">Invia</Button>)}
                     </Grid>
                 </form>

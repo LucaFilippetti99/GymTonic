@@ -174,7 +174,7 @@ exports.increaseUserLevel = async () => {
   const sql1 = 'SELECT level FROM users';
   const userLevel = await dbGetAsync(db, sql1, []);
 
-  const sql2 = 'UPDATE users SET level = level + 1';
+  const sql2 = 'UPDATE users SET level = level + 0.5';
   await dbRunAsync(db, sql2, []);
 
   return {success: true};
