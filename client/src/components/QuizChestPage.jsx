@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle,
+    Box, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { green, red } from '@mui/material/colors';
 import API from '../API';
@@ -78,7 +79,6 @@ export default function QuizChestPage({ questions, answers }) {
                 const quizToLoad = await API.getQuizInfo(id);
                 setQuiz(quizToLoad);
                 setPassed(quizToLoad.passed);
-                console.log(quizToLoad.passed,passed,increased);
             }
             catch (err) {
                 console.log(err);
@@ -129,7 +129,7 @@ export default function QuizChestPage({ questions, answers }) {
     };
 
     return (
-        <Item sx={{ overflowY: "scroll", maxHeight: '95vh', width: '100%' }}>
+        <Item sx={{ overflowY: "scroll", maxHeight: '96vh', width: '100%' }}>
             <Item sx={{ pointerEvents: submitted ? 'none' : 'auto' }}>
                 <form onSubmit={handleSubmit}>
                     {questions.map((question) => (
@@ -156,11 +156,13 @@ export default function QuizChestPage({ questions, answers }) {
                             </RadioGroup>
                         </FormControl>
                     ))}
-                    <Grid container justifyContent="center" sx={{ marginTop: 2, marginBottom: 2 }}>
+                    <Item sx={{position: 'sticky', bottom: 0, width: '100%'}} >
+                    <Grid container justifyContent="center">
                         {submitted
                             ? <PassedOrNot correctCount={correctCount}/>
                             : (<Button type="submit" variant="contained">Invia</Button>)}
                     </Grid>
+                    </Item>
                 </form>
                 <ConfirmationDialog open={open} handleClose={handleClose} handleConfirm={handleConfirm} />
             </Item>
