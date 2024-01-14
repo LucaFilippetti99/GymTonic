@@ -107,7 +107,7 @@ export default function QuizChestPage({ questions, answers }) {
         handleClickOpen();
     };
 
-    const handleConfirm = () => {
+    const handleConfirm = async () => {
 
         let correctCount = 0;
         for (let question in selectedAnswers) {
@@ -118,9 +118,9 @@ export default function QuizChestPage({ questions, answers }) {
         setCorrectCount(correctCount);
 
         if(correctCount >= 6 && !passed && !increased){
-            API.increaseUserLevel();
+            await API.increaseUserLevel();
             setIncreased(true);
-            API.setQuizPassed(id);
+            await API.setQuizPassed(id);
             setPassed(true);
         }
 
