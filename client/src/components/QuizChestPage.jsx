@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle,
-    Box, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography } from '@mui/material';
+    Box, Stack, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { green, red } from '@mui/material/colors';
 import API from '../API';
 import { useParams } from 'react-router-dom';
+import QuizChestBar from './QuizChestBar';
 
 const Item = styled('div')(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -61,6 +62,7 @@ export default function QuizChestPage({ questions, answers }) {
     const [quiz, setQuiz] = useState([]);
     const [passed, setPassed] = useState();
     const [increased, setIncreased] = useState();
+    const [questionsToPass, setQuestionsToPass] = useState(6);
 
     questions.forEach(question => {
         const correctAnswer = answers.find(answer => answer.idquestion === question.idquestion && answer.correct === 1);
@@ -117,7 +119,7 @@ export default function QuizChestPage({ questions, answers }) {
         }
         setCorrectCount(correctCount);
 
-        if(correctCount >= 6 && !passed && !increased){
+        if(correctCount >= questionsToPass && !passed && !increased){
             await API.increaseUserLevel();
             setIncreased(true);
             await API.setQuizPassed(id);
@@ -130,6 +132,10 @@ export default function QuizChestPage({ questions, answers }) {
 
     return (
         <Item sx={{ overflowY: "scroll", maxHeight: '96vh', width: '100%' }}>
+        <Stack spacing={7}>
+            <Item sx={{ textAlign: 'center' }}>
+            <QuizChestBar title="Chest" questionsToPass={questionsToPass} />
+            </Item>
             <Item sx={{ pointerEvents: submitted ? 'none' : 'auto' }}>
                 <form onSubmit={handleSubmit}>
                     {questions.map((question) => (
@@ -166,6 +172,8 @@ export default function QuizChestPage({ questions, answers }) {
                 </form>
                 <ConfirmationDialog open={open} handleClose={handleClose} handleConfirm={handleConfirm} />
             </Item>
+            </Stack>
+
         </Item>
     );
 }
