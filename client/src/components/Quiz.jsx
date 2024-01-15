@@ -87,12 +87,12 @@ export default function Quiz() {
                   const label = `${muscleGroup.numdone}/${quiz.unlockat} exercises done`;
 
                   return (
-                    <ListItem key={quiz.idquiz}>
+                    <ListItem key={quiz.idquiz} sx={{ boxShadow: 1 }}>
                       <Grid container alignItems="center">
                         <Grid item xs={7}>
                           <ListItemText
                             primary={<Typography variant="body2">{label}</Typography>}
-                            secondary={<Typography variant="body1">{muscleGroup.musclegroup}</Typography>}
+                            secondary={<Typography variant="body1" fontWeight={"bold"} fontSize={20}>{muscleGroup.musclegroup}</Typography>}
                           />
                         </Grid>
                         <Grid item xs={5}>

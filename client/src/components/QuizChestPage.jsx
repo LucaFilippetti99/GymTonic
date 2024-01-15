@@ -140,7 +140,7 @@ export default function QuizChestPage({ questions, answers }) {
                     <form onSubmit={handleSubmit}>
                         {questions.map((question) => (
                             <FormControl key={question.idquestion} component="fieldset">
-                                <FormLabel component="legend" >
+                                <FormLabel component="legend">
                                     <Typography variant="h6" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
                                         {question.question}
                                     </Typography>
