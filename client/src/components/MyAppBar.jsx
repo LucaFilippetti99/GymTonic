@@ -17,7 +17,7 @@ export default function MyAppBar(props) {
               variant="h6"
               color="inherit"
               noWrap
-              sx={{ flexGrow: 1, fontSize: '3rem' }}
+              sx={{ flexGrow: 1, fontSize: '2rem' }}
             >
               {title}
             </Typography>

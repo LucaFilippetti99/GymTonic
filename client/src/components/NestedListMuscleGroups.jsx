@@ -162,7 +162,7 @@ export default function NestedList(props) {
             return (
               <Fragment key={nomeStato}>
                 <ListItemText>
-                  <Typography variant="subtitle1" fontWeight="bold" sx={{ textAlign: "left" }}>
+                  <Typography variant="subtitle1" fontWeight="bold" sx={{ textAlign: "left" }} fontSize={25}>
                     {bodyPart}
                   </Typography>
                 </ListItemText>
@@ -176,10 +176,10 @@ export default function NestedList(props) {
                           <ListItemButton
                             onClick={() => handleInternalClick(nomeStatoInterno)}
                             key={nomeStatoInterno}
-                            sx={{ boxShadow: 1  , textAlign: 'left'}}
+                            sx={{  textAlign: 'left'}}
                           >
                             {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
-                            <ListItemText primary={<Typography variant='body1' fontWeight="bold">{mC.musclegroup}</Typography>} sx={{textAlign: 'left'}} />
+                            <ListItemText primary={<Typography variant='body1' fontWeight="medium" fontSize={25}>{mC.musclegroup}</Typography>} sx={{textAlign: 'left'}} />
                           </ListItemButton>
                           <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
                             <List component="div" disablePadding key={nomeStatoInterno}>
