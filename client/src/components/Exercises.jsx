@@ -34,7 +34,7 @@ export default function Exercises(props) {
          
 
 
-            <Typography fontWeight="bold">
+            <Typography fontWeight="bold" fontSize={20}>
               Tap on one muscle group to get related exercises
             </Typography>
 

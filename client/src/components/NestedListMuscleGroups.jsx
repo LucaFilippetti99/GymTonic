@@ -162,7 +162,7 @@ export default function NestedList(props) {
             return (
               <Fragment key={nomeStato}>
                 <ListItemText>
-                  <Typography variant="subtitle1" fontWeight="bold" sx={{ textAlign: "left" }} fontSize={25}>
+                  <Typography variant="body1" fontWeight="bold" sx={{ textAlign: "left" }} fontSize={18}>
                     {bodyPart}
                   </Typography>
                 </ListItemText>
@@ -179,7 +179,7 @@ export default function NestedList(props) {
                             sx={{  textAlign: 'left'}}
                           >
                             {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
-                            <ListItemText primary={<Typography variant='body1' fontWeight="medium" fontSize={25}>{mC.musclegroup}</Typography>} sx={{textAlign: 'left'}} />
+                            <ListItemText primary={<Typography variant='body1' fontWeight="medium" fontSize={18}>{mC.musclegroup}</Typography>} sx={{textAlign: 'left'}} />
                           </ListItemButton>
                           <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
                             <List component="div" disablePadding key={nomeStatoInterno}>
@@ -187,8 +187,8 @@ export default function NestedList(props) {
                                 .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
                                 .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
                                 .map(ex => (
-                                  <ListItemButton key={ex.idex} sx={{ boxShadow: 1,   }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
-                                    <ListItemText primary={ex.exname} sx={{textAlign: 'left', pl: '30px'}}/>
+                                  <ListItemButton key={ex.idex} sx={{ boxShadow: 1 }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
+                                    <ListItemText primary={<Typography variant='body1' fontSize={17}>{ex.exname}</Typography>} sx={{textAlign: 'left', pl: '30px'}}/>
                                   </ListItemButton>
                                 ))}
                             </List>
