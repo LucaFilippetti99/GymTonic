@@ -157,10 +157,10 @@ export default function ThreeFiber(props) {
 
 
       <Dialog open={openDialog} onClose={() => onClose = { handleCloseDialog }} sx={{
-    width: '90%', // Imposta la larghezza del dialog
-    margin: 'auto', // Centra il dialog
-    marginTop: '60px', // Imposta la distanza dal top
-  }}>
+        width: '90%', // Imposta la larghezza del dialog
+           margin: 'auto', // Centra il dialog
+         marginTop: '60px', // Imposta la distanza dal top 
+        }}>
         <IconButton color="inherit" onClick={handleCloseDialog} sx={{ marginRight: 'auto' }}>
           <CloseIcon />
         </IconButton>
