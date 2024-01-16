@@ -139,7 +139,7 @@ export default function QuizChestPage({ questions, answers }) {
                 <Item sx={{ pointerEvents: submitted ? 'none' : 'auto' }}>
                     <form onSubmit={handleSubmit}>
                         {questions.map((question) => (
-                            <FormControl key={question.idquestion} component="fieldset" sx={{ marginTop: 2, borderBottom: '2px solid #FF8600'}}>
+                            <FormControl key={question.idquestion} component="fieldset" sx={{ marginTop: 2, borderBottom: '2px solid black'}}>
                                 <FormLabel component="legend">
                                     <Typography variant="h6" sx={{ textAlign: 'left', fontWeight: 'bold' }}>
                                         {question.question}
