@@ -74,11 +74,11 @@ export default function QuizChestBar(props) {
                             </Grid>
                             <GridItem xs={12} sx={{ marginBottom: 2 }}>
                                 {submitted ? (
-                                    <Typography component="h1" variant="subtitle1" color="inherit" sx={{ textAlign: 'center', whiteSpace: 'normal', fontSize: 18 }}>
+                                    <Typography component="span" variant="subtitle1" color="inherit" sx={{ textAlign: 'center', whiteSpace: 'normal', fontSize: 18 }}>
                                         {`Report`}
                                     </Typography>
                                 ) : (
-                                    <Typography component="h1" variant="subtitle1" color="inherit" sx={{ textAlign: 'center', whiteSpace: 'normal', fontSize: 17 }}>
+                                    <Typography component="span" variant="subtitle1" color="inherit" sx={{ textAlign: 'center', whiteSpace: 'normal', fontSize: 17 }}>
                                         {`Answer ${questionsToPass}/10 questions correctly to pass the quiz`}
                                     </Typography>
                                 )}
