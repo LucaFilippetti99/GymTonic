@@ -15,7 +15,13 @@ import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
-import { Badge, Typography } from '@mui/material';
+import { Badge, Typography, Alert, Snackbar } from '@mui/material';
+import { Add } from '@mui/icons-material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import API from '../API';
+import { useTheme } from '@mui/system';
+
+
 
 const CustomList = styled(List)({
   width: '100%',
@@ -59,7 +65,13 @@ export default function NestedList(props) {
   const uniqueBodyParts = [...new Set(muscleGroups.map(muscleGroup => muscleGroup.bodypart))];
   const [isSearchIconVisible, setIsSearchIconVisible] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [message, setMessage] = useState('');
+  const [dailyTraining, setDailyTraining] = useState([]);
   const navigate = useNavigate();
+  const theme = useTheme();
+  const [refresh, setRefresh] = useState(false);
+  const [openSnackBar, setOpenSnackBar] = useState(false);
+
 
   useEffect(() => {
     const initialState = {};
@@ -75,6 +87,35 @@ export default function NestedList(props) {
     });
     setOpenInternalStates(initialInternalState);
   }, []);
+
+  useEffect(() => {
+    const fetchDailyTraining = async () => {
+        try {
+            const dailyTrainingToLoad = await API.getDailyTraining();
+            setDailyTraining(dailyTrainingToLoad);
+        } catch (err) {
+            handleErrors(err);
+        }
+    }
+    fetchDailyTraining();
+
+
+}, []);
+
+useEffect(() => {
+  if (message) {
+    // Se message è impostato, mostra la Snackbar
+    setOpenSnackBar(true);
+  }
+}, [message]); // Assicurati che useEffect venga attivato solo quando message cambia
+
+const handleCloseSnackBar = () => {
+  // Chiudi la Snackbar quando l'utente fa clic sulla 'X'
+  setOpenSnackBar(false);
+  setMessage(''); // Pulisci il messaggio per garantire che non venga visualizzato nuovamente
+};
+
+
 
   const handleClick = (menu) => {
     setOpenStates(prevStates => ({
@@ -109,7 +150,54 @@ export default function NestedList(props) {
     ex.exname.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  const handleErrors = (err) => {
+    let msg = '';
+    if (err.error) msg = err.error;
+    else if (String(err) === "string") msg = String(err);
+    else msg = "Unknown Error";
+    setMessage(msg); // WARN: a more complex application requires a queue of messages. In this example only last error is shown.
+  }
+
+  const handleDeleteIconClick = async (event, id) => {
+    console.log(dailyTraining);
+    event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
+    try {
+      await API.removeExerciseDailyTraining(id);
+        console.log("D");
+        setMessage("deleted!");
+        setRefresh(r => !r);
+        setDailyTraining(prevDailyTraining => prevDailyTraining.filter(training => training.idex !== id));
+
+      
+    } catch (err) {
+      handleErrors(err);
+    }
+  }
+
+  const handleAddIconClick = async (event, id) => {
+    event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
+    try {
+      await API.addExerciseDailyTraining(id);
+        console.log("A")
+        setMessage("added!");
+        setRefresh(prev => {
+          if(prev)
+            return !prev;
+          else
+            return prev;
+        });
+
+        setDailyTraining(prevDailyTraining => [...prevDailyTraining, { idex: id }]);
+
+
+      
+    } catch (err) {
+      handleErrors(err);
+    }
+  }
+
   return (
+    <>
     <Wrapper>
       <SearchSection>
         {isSearchIconVisible && (
@@ -156,7 +244,7 @@ export default function NestedList(props) {
         </Typography>
       )}
       {!isSearchOpen && (
-        <CustomList component="nav" aria-labelledby="nested-list-subheader" sx={{maxWidth: 360}}>
+        <CustomList component="nav" aria-labelledby="nested-list-subheader" sx={{ maxWidth: 360 }}>
           {uniqueBodyParts.map((bodyPart) => {
             const nomeStato = bodyPart.replace(/\s/g, '');
             return (
@@ -176,10 +264,10 @@ export default function NestedList(props) {
                           <ListItemButton
                             onClick={() => handleInternalClick(nomeStatoInterno)}
                             key={nomeStatoInterno}
-                            sx={{  textAlign: 'left'}}
+                            sx={{ textAlign: 'left' }}
                           >
                             {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
-                            <ListItemText primary={<Typography variant='body1' fontWeight="medium" fontSize={18}>{mC.musclegroup}</Typography>} sx={{textAlign: 'left'}} />
+                            <ListItemText primary={<Typography variant='body1' fontWeight="medium" fontSize={18}>{mC.musclegroup}</Typography>} sx={{ textAlign: 'left' }} />
                           </ListItemButton>
                           <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
                             <List component="div" disablePadding key={nomeStatoInterno}>
@@ -188,7 +276,13 @@ export default function NestedList(props) {
                                 .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
                                 .map(ex => (
                                   <ListItemButton key={ex.idex} sx={{ boxShadow: 1 }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
-                                    <ListItemText primary={<Typography variant='body1' fontSize={17}>{ex.exname}</Typography>} sx={{textAlign: 'left', pl: '30px'}}/>
+                                    <ListItemText primary={<Typography variant='body1' fontSize={17}>{ex.exname}</Typography>} sx={{ textAlign: 'left', pl: '30px' }} />
+                                    <IconButton onClick={(e) => handleDeleteIconClick(e, ex.idex)} size="small" sx={{ marginLeft: 'auto' }} disabled={!dailyTraining.map(training => training.idex).includes(ex.idex)}>
+                                      <DeleteIcon />
+                                    </IconButton>
+                                    <IconButton onClick={(e) => handleAddIconClick(e, ex.idex)} size="small" sx={{ marginLeft: 'auto' }} disabled={dailyTraining.map(training => training.idex).includes(ex.idex)}>
+                                      <Add />
+                                    </IconButton>
                                   </ListItemButton>
                                 ))}
                             </List>
@@ -200,8 +294,27 @@ export default function NestedList(props) {
               </Fragment>
             );
           })}
+            {message && (
+               <Snackbar
+               open={openSnackBar}
+               autoHideDuration={4000}
+               onClose={handleCloseSnackBar}
+               anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+               sx={{ zIndex: theme => theme.zIndex.snackbar + 1 }}
+             >
+               <Alert onClose={handleCloseSnackBar} severity="success">
+                 {message}
+               </Alert>
+             </Snackbar>
+            )}
         </CustomList>
       )}
+      
     </Wrapper>
+    <div>
+     
+    </div>
+    </>
+
   );
 }
