@@ -92,7 +92,7 @@ export default function Quiz() {
                         <Grid item xs={7}>
                           <ListItemText
                             primary={<Typography variant="body2">{label}</Typography>}
-                            secondary={<Typography variant="body1" fontWeight={"bold"} fontSize={20}>{muscleGroup.musclegroup}</Typography>}
+                            secondary={<Typography variant="body1" sx={{ fontWeight: 'bold', fontSize: 18 }}>{muscleGroup.musclegroup}</Typography>}
                           />
                         </Grid>
                         <Grid item xs={5}>

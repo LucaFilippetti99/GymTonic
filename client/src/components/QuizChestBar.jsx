@@ -20,22 +20,22 @@ const HelpDialog = ({ open, handleClose, navigate, submitted }) => (
     <Dialog open={open} onClose={handleClose}>
         <DialogContent align='center'>
             {submitted ? (
-                <DialogContentText>
+                <DialogContentText sx={{fontSize: 20}}>
                     {"Going back will result in the report being inaccesible."}
                     <br /><br />
                     {"Do you want to proceed?"}
                     <br /><br />
                 </DialogContentText>
             ) : (
-                <DialogContentText>
-                    {"Cosa scriviamo qui ?"}
+                <DialogContentText sx={{fontSize: 20}}>
+                    {"If you go back all your changes will be lost."}
                     <br /><br />
                     {"Do you want to proceed?"}
                     <br /><br />
                 </DialogContentText>
             )}
-            <Button onClick={() => navigate(`/quiz`)}>Yes</Button>
-            <Button onClick={handleClose}>No</Button>
+            <Button sx={{fontSize: 17}} onClick={() => navigate(`/quiz`)}>Yes</Button>
+            <Button sx={{fontSize: 17}} onClick={handleClose}>No</Button>
         </DialogContent>
     </Dialog>
 );
@@ -68,23 +68,21 @@ export default function QuizChestBar(props) {
                                 <HelpDialog open={open} handleClose={handleClose} navigate={navigate} submitted={submitted} />
                             </GridItem>
                             <Grid xs={8} alignItems="center" >
-                                <Typography component="h1" variant="h6" color="inherit" noWrap sx={{ flexGrow: 1, fontWeight: 'bold' }}> {title} </Typography>
+                                <Typography component="h1" variant="h6" color="inherit" noWrap sx={{ flexGrow: 1, fontWeight: 'bold', fontSize: 25 }}> {title} </Typography>
                             </Grid>
                             <Grid xs={2} alignItems="center" >
                             </Grid>
-                            <GridItem xs={1} />
-                            <GridItem xs={10} sx={{ marginBottom: 2 }}>
+                            <GridItem xs={12} sx={{ marginBottom: 2 }}>
                                 {submitted ? (
-                                    <Typography component="h1" variant="subtitle1" color="inherit" sx={{ textAlign: 'center', whiteSpace: 'normal' }}>
+                                    <Typography component="h1" variant="subtitle1" color="inherit" sx={{ textAlign: 'center', whiteSpace: 'normal', fontSize: 18 }}>
                                         {`Report`}
                                     </Typography>
                                 ) : (
-                                    <Typography component="h1" variant="subtitle1" color="inherit" sx={{ textAlign: 'center', whiteSpace: 'normal' }}>
-                                        {`You must answer ${questionsToPass} out of 10 questions correctly to pass the quiz`}
+                                    <Typography component="h1" variant="subtitle1" color="inherit" sx={{ textAlign: 'center', whiteSpace: 'normal', fontSize: 17 }}>
+                                        {`Answer ${questionsToPass}/10 questions correctly to pass the quiz`}
                                     </Typography>
                                 )}
                             </GridItem>
-                            <GridItem xs={1} />
                         </Grid>
                     </Box>
                 </Toolbar>
