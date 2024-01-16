@@ -19,14 +19,14 @@ function ConfirmationDialog({ open, handleClose, handleConfirm }) {
     return (
         <Dialog open={open} onClose={handleClose}>
             <DialogContent align='center'>
-                <DialogContentText>
+                <DialogContentText sx={{fontSize: 20}}>
                     {"You are going to submit your answers."}
                     <br /><br />
                     {"Do you want to proceed?"}
                     <br /><br />
                 </DialogContentText>
-                <Button onClick={handleConfirm}>Submit</Button>
-                <Button onClick={handleClose}>No</Button>
+                <Button sx={{fontSize: 17}} onClick={handleConfirm}>Submit</Button>
+                <Button sx={{fontSize: 17}} onClick={handleClose}>No</Button>
             </DialogContent>
         </Dialog>
     );
@@ -139,16 +139,16 @@ export default function QuizChestPage({ questions, answers }) {
                 <Item sx={{ pointerEvents: submitted ? 'none' : 'auto' }}>
                     <form onSubmit={handleSubmit}>
                         {questions.map((question) => (
-                            <FormControl key={question.idquestion} component="fieldset">
+                            <FormControl key={question.idquestion} component="fieldset" sx={{ marginTop: 2, borderBottom: '2px solid #FF8600'}}>
                                 <FormLabel component="legend">
-                                    <Typography variant="h6" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
+                                    <Typography variant="h6" sx={{ textAlign: 'left', fontWeight: 'bold' }}>
                                         {question.question}
                                     </Typography>
                                 </FormLabel>
                                 <RadioGroup name={String(question.idquestion)} onChange={handleChange} value={selectedAnswers[question.idquestion] || ''}>
                                     <Grid container spacing={1} alignItems="center">
                                         {answers.filter(answer => answer.idquestion === question.idquestion).map((answer) => (
-                                            <Grid item xs={6} key={answer.idanswer} sx={{ marginTop: 2, marginBottom: 2 }}>
+                                            <Grid item xs={6} key={answer.idanswer} sx={{ marginTop: 2, marginBottom: 2}}>
                                                 <FormControlLabel value={String(answer.idanswer)}
                                                     control={<Radio />}
                                                     label={answer.answer}
