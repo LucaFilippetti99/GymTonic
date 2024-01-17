@@ -52,9 +52,13 @@ function PassedOrNot({ correctCount }) {
     }
 }
 
-function NewLevelDialog({ open, handleClose, userLevel }) {
-    
-    if (userLevel === 5) {
+function NewLevelDialog({ open, handleClose, userLevel, increased, passed, submitted }) {
+    console.log("inside NewLevelDialog user level  " + userLevel);
+    console.log("inside NewLevelDialog increased  " + increased);
+    console.log("inside NewLevelDialog passed  " + passed);
+    console.log("inside NewLevelDialog submitted  " + submitted);
+    if (userLevel === 5 && increased && passed && submitted) {
+
         return (
             <Dialog open={open} onClose={handleClose}>
                 <DialogTitle align='center'>{"Congratulations, you have reached the certified level: {userLevel}!"}</DialogTitle>
@@ -62,11 +66,11 @@ function NewLevelDialog({ open, handleClose, userLevel }) {
                     <img src="badge2.svg" alt="badge2" />
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => navigate(`/quiz`)}>Close</Button>
+                    <Button onClick={handleClose}>Close</Button>
                 </DialogActions>
             </Dialog>
         );
-    } else if (userLevel === 10) {
+    } else if (userLevel === 10 && increased && passed && submitted) {
         return (
             <Dialog open={open} onClose={handleClose}>
                 <DialogTitle align='center'>{"Congratulations, you have reached the certified level: {userLevel}!"}</DialogTitle>
@@ -74,11 +78,11 @@ function NewLevelDialog({ open, handleClose, userLevel }) {
                     <img src="badge3.svg" alt="badge3" />
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => navigate(`/quiz`)}>Close</Button>
+                    <Button onClick={handleClose}>Close</Button>
                 </DialogActions>
             </Dialog>
         );
-    } else if (userLevel === 15) {
+    } else if (userLevel === 15 && increased && passed && submitted) {
         return (
             <Dialog open={open} onClose={handleClose}>
                 <DialogTitle align='center'>{"Congratulations, you have reached the certified level: {userLevel}!"}</DialogTitle>
@@ -86,7 +90,7 @@ function NewLevelDialog({ open, handleClose, userLevel }) {
                     <img src="badge4.svg" alt="badge4" />
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => navigate(`/quiz`)}>Close</Button>
+                    <Button onClick={handleClose}>Close</Button>
                 </DialogActions>
             </Dialog>
         );
@@ -106,6 +110,7 @@ export default function QuizChestPage({ questions, answers }) {
     const [increased, setIncreased] = useState();
     const [questionsToPass, setQuestionsToPass] = useState(6);
     const [userLevel, setUserLevel] = useState();
+    const [openNewLevelDialog, setOpenNewLevelDialog] = useState(false);
 
     questions.forEach(question => {
         const correctAnswer = answers.find(answer => answer.idquestion === question.idquestion && answer.correct === 1);
@@ -131,18 +136,15 @@ export default function QuizChestPage({ questions, answers }) {
         init();
     }, []);
 
-    useEffect(() => {
-        const init = async () => {
-            try {
-                const userLevelToLoad = await API.getUserLevel();
-                setUserLevel(userLevelToLoad.level);
-            }
-            catch (err) {
-                console.log(err);
-            }
-        }
-        init();
-    }, [userLevel]);
+    console.log("outside useEffect user level  " + userLevel);
+
+    const handleNewLevelOpen = () => {
+        setOpenNewLevelDialog(true);
+    };
+
+    const handleNewLevelClose = () => {
+        setOpenNewLevelDialog(false);
+    }
 
     const handleClickOpen = () => {
         setOpen(true);
@@ -179,10 +181,13 @@ export default function QuizChestPage({ questions, answers }) {
             setIncreased(true);
             await API.setQuizPassed(id);
             setPassed(true);
+            const actualLevel = await API.getUserLevel();
+            setUserLevel(actualLevel.level);
         }
 
         setSubmitted(true);
         handleClose();
+        handleNewLevelOpen();
     };
 
     return (
@@ -223,10 +228,10 @@ export default function QuizChestPage({ questions, answers }) {
                                     ? <PassedOrNot correctCount={correctCount} />
                                     : (<Button type="submit" variant="contained">Submit</Button>)}
                             </Grid>
-                            <NewLevelDialog open={open} handleClose={handleClose} userLevel={userLevel} />
                         </Item>
                     </form>
                     <ConfirmationDialog open={open} handleClose={handleClose} handleConfirm={handleConfirm} />
+                    <NewLevelDialog open={openNewLevelDialog} handleClose={handleNewLevelClose} userLevel={userLevel} increased={increased} passed={passed} submitted={submitted} handleClickOpen={handleClickOpen}/>
                 </Item>
             </Stack>
         </Item>

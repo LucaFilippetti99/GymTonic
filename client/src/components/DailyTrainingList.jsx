@@ -76,7 +76,7 @@ export default function DailyTrainingList(props) {
   };
 
   return (
-    <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+    <List sx={{ width: '100%', bgcolor: 'background.paper' }}>
       {dailyTraining.map((exercise) => {
         const labelId = `checkbox-list-label-${exercise.idex}`;
 
