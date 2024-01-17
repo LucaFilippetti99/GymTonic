@@ -7,6 +7,7 @@ import ExerciseList from "./ExerciseList";
 import { Image } from 'mui-image';
 import Grid from '@mui/material/Unstable_Grid2';
 import { Avatar, Typography, IconButton, List, ListItem } from "@mui/material";
+import { Badge, Alert, Snackbar } from '@mui/material';
 import API from '../API';
 import { Dialog, DialogTitle, DialogContent, DialogActions, Button, DialogContentText, ListItemIcon } from "@mui/material";
 import CloseIcon from '@mui/icons-material/Close';
@@ -43,11 +44,9 @@ export default function ThreeFiber(props) {
   const [selectedMuscleGroup, setSelectedMuscleGroup] = useState('');
   const [selectedExercises, setSelectedExercises] = useState([]);
   const [userLevel, setUserLevel] = useState({});
-  const [message, setMessage] = useState('');
   const [iconName, setIconName] = useState('');
+  const [message, setMessage] = useState('');
   const [openDialog, setOpenDialog] = useState(false);
-
-
 
   // If an error occurs, the error message will be shown in a toast.
   const handleErrors = (err) => {
@@ -270,7 +269,7 @@ export default function ThreeFiber(props) {
         open={popupOpen}
         handleClose={closePopup}
         title={selectedMuscleGroup}
-        content={<ExerciseList exercises={selectedExercises} />}
+        content={<ExerciseList exercises={selectedExercises} setMessage={setMessage}/>}
       />
       <Canvas camera={{ position: [0, 0, 2] }}>
         <Suspense fallback={null}>
@@ -279,6 +278,13 @@ export default function ThreeFiber(props) {
         </Suspense>
         <Environment preset="studio" />
       </Canvas>
+      {message && (
+                <Snackbar open={Boolean(message)} autoHideDuration={4000} onClose={() => setMessage('')}>
+                    <Alert onClose={() => setMessage('')} severity="success">
+                        {message}
+                    </Alert>
+                </Snackbar>
+      )}
     </div >
   );
 }

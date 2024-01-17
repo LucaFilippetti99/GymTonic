@@ -12,7 +12,7 @@ import { useNavigate } from 'react-router-dom';
 
 
 export default function ExerciseList(props) {
-    const { exercises } = props;
+    const { exercises, setMessage } = props;
 
     const navigate = useNavigate();
 
@@ -35,6 +35,7 @@ export default function ExerciseList(props) {
         const result = await API.removeExerciseDailyTraining(idexercise);
         const exercises = dailyTrainingExercises.filter(e => e.idex !== idexercise);
         setDailyTrainingExercises(exercises);
+        setMessage("Exercise deleted from your daily training");
       } catch (err) {
         console.error('Error removing exercise from daily training', err);
       }
@@ -45,6 +46,7 @@ export default function ExerciseList(props) {
         await API.addExerciseDailyTraining(idexercise);
         const exercise = exercises.find(e => e.idex === idexercise);
         setDailyTrainingExercises([...dailyTrainingExercises, exercise]);
+        setMessage("Exercise added to your daily training");
       } catch (err) {
         console.error('Error adding exercise to daily training', err);
       }
