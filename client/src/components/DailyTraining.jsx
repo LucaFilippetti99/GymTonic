@@ -68,8 +68,10 @@ export default function DailyTraining(props) {
             /></Item>
           <SwapExercise swapOpen={swapOpen} setSwapOpen={setSwapOpen}
             musclegroup={swapMuscleGroup} exavailable={swapExAvailable} idDaily={idDaily}
-            setDirty={setDirty} setMessage={setMessage}/>
-          <Item><Button onClick={handleClickOpen}>Remove all</Button>
+            setDirty={setDirty} setMessage={setMessage} />
+          <Item style={{ position: 'fixed', bottom: '80px', width: '100%', textAlign: 'center', paddingTop: '10px' }}>
+
+            <Button variant="contained" onClick={handleClickOpen}>Remove all</Button>
             <Dialog open={open} onClose={handleClose}>
               <DialogContent align='center'>
                 <DialogContentText >
@@ -81,6 +83,8 @@ export default function DailyTraining(props) {
                 <Button onClick={handleClose}>No</Button>
               </DialogContent>
             </Dialog>
+
+
           </Item>
         </Stack>
       </Box>

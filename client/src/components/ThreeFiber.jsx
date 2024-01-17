@@ -261,7 +261,7 @@ export default function ThreeFiber(props) {
 
 
       <div style={{ position: 'absolute', bottom: '80px', width: '100%', textAlign: 'center' }}>
-        <Typography fontWeight="bold">
+        <Typography fontWeight="bold" fontSize={20}>
           Tap on one muscle group to get started
         </Typography>
       </div>
