@@ -90,30 +90,30 @@ export default function NestedList(props) {
 
   useEffect(() => {
     const fetchDailyTraining = async () => {
-        try {
-            const dailyTrainingToLoad = await API.getDailyTraining();
-            setDailyTraining(dailyTrainingToLoad);
-        } catch (err) {
-            handleErrors(err);
-        }
+      try {
+        const dailyTrainingToLoad = await API.getDailyTraining();
+        setDailyTraining(dailyTrainingToLoad);
+      } catch (err) {
+        handleErrors(err);
+      }
     }
     fetchDailyTraining();
 
 
-}, []);
+  }, []);
 
-useEffect(() => {
-  if (message) {
-    // Se message è impostato, mostra la Snackbar
-    setOpenSnackBar(true);
-  }
-}, [message]); // Assicurati che useEffect venga attivato solo quando message cambia
+  useEffect(() => {
+    if (message) {
+      // Se message è impostato, mostra la Snackbar
+      setOpenSnackBar(true);
+    }
+  }, [message]); // Assicurati che useEffect venga attivato solo quando message cambia
 
-const handleCloseSnackBar = () => {
-  // Chiudi la Snackbar quando l'utente fa clic sulla 'X'
-  setOpenSnackBar(false);
-  setMessage(''); // Pulisci il messaggio per garantire che non venga visualizzato nuovamente
-};
+  const handleCloseSnackBar = () => {
+    // Chiudi la Snackbar quando l'utente fa clic sulla 'X'
+    setOpenSnackBar(false);
+    setMessage(''); // Pulisci il messaggio per garantire che non venga visualizzato nuovamente
+  };
 
 
 
@@ -163,12 +163,12 @@ const handleCloseSnackBar = () => {
     event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
     try {
       await API.removeExerciseDailyTraining(id);
-        console.log("D");
-        setMessage("deleted!");
-        setRefresh(r => !r);
-        setDailyTraining(prevDailyTraining => prevDailyTraining.filter(training => training.idex !== id));
+      console.log("D");
+      setMessage("deleted!");
+      setRefresh(r => !r);
+      setDailyTraining(prevDailyTraining => prevDailyTraining.filter(training => training.idex !== id));
 
-      
+
     } catch (err) {
       handleErrors(err);
     }
@@ -178,19 +178,19 @@ const handleCloseSnackBar = () => {
     event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
     try {
       await API.addExerciseDailyTraining(id);
-        console.log("A")
-        setMessage("added!");
-        setRefresh(prev => {
-          if(prev)
-            return !prev;
-          else
-            return prev;
-        });
+      console.log("A")
+      setMessage("added!");
+      setRefresh(prev => {
+        if (prev)
+          return !prev;
+        else
+          return prev;
+      });
 
-        setDailyTraining(prevDailyTraining => [...prevDailyTraining, { idex: id }]);
+      setDailyTraining(prevDailyTraining => [...prevDailyTraining, { idex: id }]);
 
 
-      
+
     } catch (err) {
       handleErrors(err);
     }
@@ -198,122 +198,125 @@ const handleCloseSnackBar = () => {
 
   return (
     <>
-    <Wrapper>
-      <SearchSection>
-        {isSearchIconVisible && (
-          <IconButton onClick={toggleSearch} size="small" >
-            <SearchIcon />
-          </IconButton>
+      <Wrapper>
+        <SearchSection>
+          {isSearchIconVisible && (
+            <IconButton onClick={toggleSearch} size="small" >
+              <SearchIcon />
+            </IconButton>
+          )}
+          {isSearchOpen && (
+            <SearchField
+              variant="standard"
+              placeholder="Search..."
+              value={searchQuery}
+              onChange={handleSearch}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={closeSearch}>
+                      <ClearIcon />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              }}
+            />
+          )}
+        </SearchSection>
+        {isSearchOpen && filteredExercises.length > 0 && (
+          <CustomList component="nav" aria-labelledby="nested-list-subheader">
+            {filteredExercises.map((ex) => {
+              const muscleGroup = muscleGroups.find((group) => group.idmusclegroup === ex.idmusclegroup);
+              return (
+                <ListItemButton key={ex.idex} onClick={() => navigate(`/exercises/${ex.idex}`)}>
+                  <ListItemText primary={ex.exname} />
+                  {muscleGroup && (
+                    <Badge color="primary" badgeContent={muscleGroup.musclegroup} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} />
+                  )}
+                </ListItemButton>
+              );
+            })}
+          </CustomList>
         )}
-        {isSearchOpen && (
-          <SearchField
-            variant="standard"
-            placeholder="Search..."
-            value={searchQuery}
-            onChange={handleSearch}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton onClick={closeSearch}>
-                    <ClearIcon />
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-          />
+        {isSearchOpen && filteredExercises.length === 0 && (
+          <Typography variant="body1" color="textSecondary">
+            No exercise found
+          </Typography>
         )}
-      </SearchSection>
-      {isSearchOpen && filteredExercises.length > 0 && (
-        <CustomList component="nav" aria-labelledby="nested-list-subheader">
-          {filteredExercises.map((ex) => {
-            const muscleGroup = muscleGroups.find((group) => group.idmusclegroup === ex.idmusclegroup);
-            return (
-              <ListItemButton key={ex.idex} onClick={() => navigate(`/exercises/${ex.idex}`)}>
-                <ListItemText primary={ex.exname} />
-                {muscleGroup && (
-                  <Badge color="primary" badgeContent={muscleGroup.musclegroup} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} />
-                )}
-              </ListItemButton>
-            );
-          })}
-        </CustomList>
-      )}
-      {isSearchOpen && filteredExercises.length === 0 && (
-        <Typography variant="body1" color="textSecondary">
-          No exercise found
-        </Typography>
-      )}
-      {!isSearchOpen && (
-        <CustomList component="nav" aria-labelledby="nested-list-subheader" sx={{ maxWidth: 360 }}>
-          {uniqueBodyParts.map((bodyPart) => {
-            const nomeStato = bodyPart.replace(/\s/g, '');
-            return (
-              <Fragment key={nomeStato}>
-                <ListItemText>
-                  <Typography variant="body1" fontWeight="bold" sx={{ textAlign: "left" }} fontSize={18}>
-                    {bodyPart}
-                  </Typography>
-                </ListItemText>
-                <List key={nomeStato} component="div" disablePadding>
-                  {muscleGroups
-                    .filter(mC => mC.bodypart === bodyPart)
-                    .map(mC => {
-                      const nomeStatoInterno = mC.bodypart.replace(/\s/g, '') + mC.musclegroup.replace(/\s/g, '');
-                      return (
-                        <Fragment key={nomeStatoInterno}>
-                          <ListItemButton
-                            onClick={() => handleInternalClick(nomeStatoInterno)}
-                            key={nomeStatoInterno}
-                            sx={{ textAlign: 'left' }}
-                          >
-                            {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
-                            <ListItemText primary={<Typography variant='body1' fontWeight="medium" fontSize={18}>{mC.musclegroup}</Typography>} sx={{ textAlign: 'left' }} />
-                          </ListItemButton>
-                          <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
-                            <List component="div" disablePadding key={nomeStatoInterno}>
-                              {exercises
-                                .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
-                                .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
-                                .map(ex => (
-                                  <ListItemButton key={ex.idex} sx={{ boxShadow: 1 }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
-                                    <ListItemText primary={<Typography variant='body1' fontSize={17}>{ex.exname}</Typography>} sx={{ textAlign: 'left', pl: '30px' }} />
-                                    <IconButton onClick={(e) => handleDeleteIconClick(e, ex.idex)} size="small" sx={{ marginLeft: 'auto' }} disabled={!dailyTraining.map(training => training.idex).includes(ex.idex)}>
-                                      <DeleteIcon />
-                                    </IconButton>
-                                    <IconButton onClick={(e) => handleAddIconClick(e, ex.idex)} size="small" sx={{ marginLeft: 'auto' }} disabled={dailyTraining.map(training => training.idex).includes(ex.idex)}>
-                                      <Add />
-                                    </IconButton>
-                                  </ListItemButton>
-                                ))}
-                            </List>
-                          </Collapse>
-                        </Fragment>
-                      );
-                    })}
-                </List>
-              </Fragment>
-            );
-          })}
+        {!isSearchOpen && (
+          <CustomList component="nav" aria-labelledby="nested-list-subheader" sx={{ maxWidth: 360 }}>
+            {uniqueBodyParts.map((bodyPart) => {
+              const nomeStato = bodyPart.replace(/\s/g, '');
+              return (
+                <Fragment key={nomeStato}>
+                  <ListItemText>
+                    <Typography variant="body1" fontWeight="bold" sx={{ textAlign: "left" }} fontSize={18}>
+                      {bodyPart}
+                    </Typography>
+                  </ListItemText>
+                  <List key={nomeStato} component="div" disablePadding>
+                    {muscleGroups
+                      .filter(mC => mC.bodypart === bodyPart)
+                      .map(mC => {
+                        const nomeStatoInterno = mC.bodypart.replace(/\s/g, '') + mC.musclegroup.replace(/\s/g, '');
+                        return (
+                          <Fragment key={nomeStatoInterno}>
+                            <ListItemButton
+                              onClick={() => handleInternalClick(nomeStatoInterno)}
+                              key={nomeStatoInterno}
+                              sx={{ textAlign: 'left' }}
+                            >
+                              {openInternalStates[nomeStatoInterno] ? <ExpandLess /> : <ExpandMore />}
+                              <ListItemText primary={<Typography variant='body1' fontWeight="medium" fontSize={18}>{mC.musclegroup}</Typography>} sx={{ textAlign: 'left' }} />
+                            </ListItemButton>
+                            <Collapse in={openInternalStates[nomeStatoInterno]} timeout="auto" unmountOnExit>
+                              <List component="div" disablePadding key={nomeStatoInterno}>
+                                {exercises
+                                  .filter(ex => ex.idmusclegroup === mC.idmusclegroup)
+                                  .filter(ex => ex.exname.toLowerCase().includes(searchQuery.toLowerCase()))
+                                  .map(ex => (
+                                    <ListItemButton key={ex.idex} sx={{ boxShadow: 1 }} onClick={() => navigate(`/exercises/${ex.idex}`)}>
+                                      <ListItemText primary={<Typography variant='body1' fontSize={17}>{ex.exname}</Typography>} sx={{ textAlign: 'left', pl: '30px' }} />
+                                      {dailyTraining.map(training => training.idex).includes(ex.idex) ? (
+                                        <IconButton onClick={(e) => handleDeleteIconClick(e, ex.idex)} size="small" sx={{ marginLeft: 'auto' }}>
+                                          <DeleteIcon />
+                                        </IconButton>
+                                      ) : (
+                                        <IconButton onClick={(e) => handleAddIconClick(e, ex.idex)} size="small" sx={{ marginLeft: 'auto' }}>
+                                          <Add />
+                                        </IconButton>
+                                      )}
+                                    </ListItemButton>
+                                  ))}
+                              </List>
+                            </Collapse>
+                          </Fragment>
+                        );
+                      })}
+                  </List>
+                </Fragment>
+              );
+            })}
             {message && (
-               <Snackbar
-               open={openSnackBar}
-               autoHideDuration={4000}
-               onClose={handleCloseSnackBar}
-               anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-               sx={{ zIndex: theme => theme.zIndex.snackbar + 1 }}
-             >
-               <Alert onClose={handleCloseSnackBar} severity="success">
-                 {message}
-               </Alert>
-             </Snackbar>
+              <Snackbar
+                open={openSnackBar}
+                autoHideDuration={4000}
+                onClose={handleCloseSnackBar}
+                anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+                sx={{ zIndex: theme => theme.zIndex.snackbar + 1 }}
+              >
+                <Alert onClose={handleCloseSnackBar} severity="success">
+                  {message}
+                </Alert>
+              </Snackbar>
             )}
-        </CustomList>
-      )}
-      
-    </Wrapper>
-    <div>
-     
-    </div>
+          </CustomList>
+        )}
+
+      </Wrapper>
+      <div>
+
+      </div>
     </>
 
   );
