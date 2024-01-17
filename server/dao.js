@@ -147,7 +147,7 @@ exports.markExDailyTraining = async (idex) => {
     await dbRunAsync(db, sql3, [result.idmusclegroup]);
   }
   
-  return {success: true};
+  return {success: true, ticked: !result.done};
 };
 
 exports.deleteDailyTraining = async () => {

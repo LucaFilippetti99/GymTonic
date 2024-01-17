@@ -71,9 +71,10 @@ export default function DailyTrainingList(props) {
   };
 
   const handleToggle = (value) => async () => {
-    await API.tickExerciseDailyTraining(value);
+    const result = await API.tickExerciseDailyTraining(value);
     setDirty(true);
-    setMessage("Marked as done!");
+    if (result.ticked)
+      setMessage("Marked as done!");
   };
 
   return (
