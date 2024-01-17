@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS "quiz" (
 	"idmusclegroup" INTEGER NOT NULL,
 	"unlockat" INTEGER NOT NULL,
 	"passed" BIT NOT NULL,
+	"new" BIT NOT NULL,
 	PRIMARY KEY ("idquiz" AUTOINCREMENT),
 	FOREIGN KEY ("idmusclegroup") REFERENCES "musclegroups" ("idmusclegroup")
 );
@@ -88,17 +89,17 @@ INSERT INTO "musclegroups" ("idmusclegroup", "musclegroup", "numdone", "bodypart
 (9, 'Quadriceps', 17, 'LOWER LIMBS'),
 (10, 'Calves', 20, 'LOWER LIMBS');
 
-INSERT INTO "quiz" ("idquiz", "idmusclegroup", "unlockat", "passed") VALUES 
-(1, 1, 20, 0),
-(2, 2, 20, 1),
-(3, 3, 20, 0),
-(4, 4, 20, 1),
-(5, 5, 20, 1),
-(6, 6, 20, 1),
-(7, 7, 20, 0),
-(8, 8, 20, 0),
-(9, 9, 20, 0),
-(10, 10, 20, 0);
+INSERT INTO "quiz" ("idquiz", "idmusclegroup", "unlockat", "passed", "new") VALUES 
+(1, 1, 20, 0, 0),
+(2, 2, 20, 1, 0),
+(3, 3, 20, 0, 1),
+(4, 4, 20, 1, 0),
+(5, 5, 20, 1, 0),
+(6, 6, 20, 1, 0),
+(7, 7, 20, 0, 0),
+(8, 8, 20, 0, 0),
+(9, 9, 20, 0, 0),
+(10, 10, 20, 0, 0);
 
 INSERT INTO "exercises" ("idex", "link_url", "idmusclegroup", "exname", "tips", "toavoid", "imagename") VALUES 
 (1, "https://youtu.be/1ezRy5FcvwY?si=6S6Ux1in3dpOxe2X", 1, "Dumbbell Flyes", "Palms facing each other | Inhale as you lower the dumbbells, exhale as you lift them | Keep your shoulder blades against the bench throughout the entire exercise", "Don't fully extend your arms when lowering the dumbbells | Avoid overloading with excessive weight | Don't perform the repetitions too quickly", "DumbbellFlyes.jpg"),
@@ -132,7 +133,12 @@ INSERT INTO "questions" ("idquestion", "idquiz", "question") VALUES
 (7, 1, "Which muscles make up the pectoral muscle?"),
 (8, 1, "How should the arms be positioned during Peck deck Machine Flyes?"),
 (9, 1, "Should I arch my back during push ups?"),
-(10, 1, "What should I absolutely not do during barbell bench press?");
+(10, 1, "What should I absolutely not do during barbell bench press?"),
+(11, 2, "Which exercise does not train the back?"),
+(12, 2, "Which of these bodyweight exercises trains the back?"),
+(13, 2, "Which is the starting position for the barbell bent over row exercise?"),
+(14, 2, "What should I avoid while performing barbell bent over row exercise?"),
+(15, 2, "Which stretching position is used to stretch the back muscle?");
 
 INSERT INTO "answers" ("idanswer", "idquestion", "answer", "correct") VALUES 
 (1, 1, "Push up", 1),
@@ -174,7 +180,27 @@ INSERT INTO "answers" ("idanswer", "idquestion", "answer", "correct") VALUES
 (37, 10, "Alter the trajectory of the barbell", 1),
 (38, 10, "Keep the feet on the ground", 0),
 (39, 10, "Arch the back", 0),
-(40, 10, "Inhale in the starting position", 0);
+(40, 10, "Inhale in the starting position", 0),
+(41, 11, "Push up", 1),
+(42, 11, "Barbell bent over row", 0),
+(43, 11, "Pull up", 0),
+(44, 11, "Seated cable row close grip", 0),
+(45, 12, "Pull up", 1),
+(46, 12, "Push up", 0),
+(47, 12, "Squat", 0),
+(48, 12, "Crunch", 0),
+(49, 13, "Forward flexed torso, knees slightly bent", 1),
+(50, 13, "Standing with palms facing each other", 0),
+(51, 13, "Plank position", 0),
+(52, 13, "Supine position", 0),
+(53, 14, "Fully extending the knees", 1),
+(54, 14, "Slightly bent knees", 0),
+(55, 14, "Prone grip", 0),
+(56, 14, "Supine grip", 0),
+(57, 15, "Knees-to-chest position", 1),
+(58, 15, "Frog pose", 0),
+(59, 15, "Bow pose", 0),
+(60, 15, "Prayer pose", 0);
 
 COMMIT;
 
