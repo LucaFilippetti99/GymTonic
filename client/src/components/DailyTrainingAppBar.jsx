@@ -22,10 +22,7 @@ const GridItem = ({ xs, children, ...props }) => (
 
 const HelpDialog = ({ open, handleClose }) => (
     <Dialog open={open} onClose={handleClose} >
-        <IconButton color="inherit" onClick={handleClose} sx={{ marginRight: 'auto' }}>
-            <CloseIcon />
-        </IconButton>
-        <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
+        <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold', marginTop: 2 }}>
             Help
         </Typography>
         <DialogContent sx={{ textAlign: 'center' }}>
