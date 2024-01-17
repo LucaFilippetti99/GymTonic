@@ -25,7 +25,6 @@ import { useTheme } from '@mui/system';
 
 const CustomList = styled(List)({
   width: '100%',
-  maxWidth: 360,
   backgroundColor: 'background.paper',
   maxHeight: '80vh',
   overflowY: 'auto',
@@ -244,7 +243,7 @@ export default function NestedList(props) {
           </Typography>
         )}
         {!isSearchOpen && (
-          <CustomList component="nav" aria-labelledby="nested-list-subheader" sx={{ maxWidth: 360 }}>
+          <CustomList component="nav" aria-labelledby="nested-list-subheader" >
             {uniqueBodyParts.map((bodyPart) => {
               const nomeStato = bodyPart.replace(/\s/g, '');
               return (
