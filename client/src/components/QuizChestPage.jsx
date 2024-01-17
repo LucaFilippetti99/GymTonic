@@ -206,7 +206,7 @@ export default function QuizChestPage({ questions, answers }) {
                                         {question.question}
                                     </Typography>
                                 </FormLabel>
-                                <RadioGroup name={String(question.idquestion)} onChange={handleChange} value={selectedAnswers[question.idquestion] || ''}>
+                                <RadioGroup name={String(question.idquestion)} onChange={handleChange} style={{ zIndex: 0 }} value={selectedAnswers[question.idquestion] || ''}>
                                     <Grid container spacing={1} alignItems="center">
                                         {answers.filter(answer => answer.idquestion === question.idquestion).map((answer) => (
                                             <Grid item xs={6} key={answer.idanswer} sx={{ marginTop: 2, marginBottom: 2}}>
@@ -227,7 +227,7 @@ export default function QuizChestPage({ questions, answers }) {
                             <Grid container justifyContent="center">
                                 {submitted
                                     ? <PassedOrNot correctCount={correctCount} />
-                                    : (<Button type="submit" variant="contained">Submit</Button>)}
+                                    : (<Button type="submit" variant="contained" style={{ zIndex: 2 }}>Submit</Button>)}
                             </Grid>
                         </Item>
                     </form>
