@@ -52,6 +52,47 @@ function PassedOrNot({ correctCount }) {
     }
 }
 
+function NewLevelDialog({ open, handleClose, userLevel }) {
+    
+    if (userLevel === 5) {
+        return (
+            <Dialog open={open} onClose={handleClose}>
+                <DialogTitle align='center'>{"Congratulations, you have reached the certified level: {userLevel}!"}</DialogTitle>
+                <DialogContent align='center'>
+                    <img src="badge2.svg" alt="badge2" />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => navigate(`/quiz`)}>Close</Button>
+                </DialogActions>
+            </Dialog>
+        );
+    } else if (userLevel === 10) {
+        return (
+            <Dialog open={open} onClose={handleClose}>
+                <DialogTitle align='center'>{"Congratulations, you have reached the certified level: {userLevel}!"}</DialogTitle>
+                <DialogContent align='center'>
+                    <img src="badge3.svg" alt="badge3" />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => navigate(`/quiz`)}>Close</Button>
+                </DialogActions>
+            </Dialog>
+        );
+    } else if (userLevel === 15) {
+        return (
+            <Dialog open={open} onClose={handleClose}>
+                <DialogTitle align='center'>{"Congratulations, you have reached the certified level: {userLevel}!"}</DialogTitle>
+                <DialogContent align='center'>
+                    <img src="badge4.svg" alt="badge4" />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => navigate(`/quiz`)}>Close</Button>
+                </DialogActions>
+            </Dialog>
+        );
+    }
+}
+
 export default function QuizChestPage({ questions, answers }) {
 
     const correctAnswers = {};
@@ -64,6 +105,7 @@ export default function QuizChestPage({ questions, answers }) {
     const [passed, setPassed] = useState();
     const [increased, setIncreased] = useState();
     const [questionsToPass, setQuestionsToPass] = useState(6);
+    const [userLevel, setUserLevel] = useState();
 
     questions.forEach(question => {
         const correctAnswer = answers.find(answer => answer.idquestion === question.idquestion && answer.correct === 1);
@@ -88,6 +130,19 @@ export default function QuizChestPage({ questions, answers }) {
         };
         init();
     }, []);
+
+    useEffect(() => {
+        const init = async () => {
+            try {
+                const userLevelToLoad = await API.getUserLevel();
+                setUserLevel(userLevelToLoad.level);
+            }
+            catch (err) {
+                console.log(err);
+            }
+        }
+        init();
+    }, [userLevel]);
 
     const handleClickOpen = () => {
         setOpen(true);
@@ -168,6 +223,7 @@ export default function QuizChestPage({ questions, answers }) {
                                     ? <PassedOrNot correctCount={correctCount} />
                                     : (<Button type="submit" variant="contained">Submit</Button>)}
                             </Grid>
+                            <NewLevelDialog open={open} handleClose={handleClose} userLevel={userLevel} />
                         </Item>
                     </form>
                     <ConfirmationDialog open={open} handleClose={handleClose} handleConfirm={handleConfirm} />
