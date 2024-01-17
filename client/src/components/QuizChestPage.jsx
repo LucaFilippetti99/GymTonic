@@ -53,10 +53,7 @@ function PassedOrNot({ correctCount }) {
 }
 
 function NewLevelDialog({ open, handleClose, userLevel, increased, passed, submitted }) {
-    console.log("inside NewLevelDialog user level  " + userLevel);
-    console.log("inside NewLevelDialog increased  " + increased);
-    console.log("inside NewLevelDialog passed  " + passed);
-    console.log("inside NewLevelDialog submitted  " + submitted);
+
     if (userLevel === 5 && increased && passed && submitted) {
 
         return (
@@ -141,8 +138,6 @@ export default function QuizChestPage({ questions, answers }) {
         };
         init();
     }, []);
-
-    console.log("outside useEffect user level  " + userLevel);
 
     const handleNewLevelOpen = () => {
         setOpenNewLevelDialog(true);
