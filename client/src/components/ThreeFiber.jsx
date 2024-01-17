@@ -132,9 +132,9 @@ export default function ThreeFiber(props) {
             alt="Logo"
             style={{
               position: 'absolute',
-              top: '7px',
-              left: '15px',
-              width: '45px',
+              top: '20px',
+              left: '25px',
+              width: '50px',
               height: 'auto',
               zIndex: 9999,
             }} />
@@ -144,7 +144,7 @@ export default function ThreeFiber(props) {
             style={{
               position: 'absolute',
               top: '0px',
-              right: '15px',
+              right: '9px',
               width: '90px',
               height: 'auto',
               zIndex: 9999,
