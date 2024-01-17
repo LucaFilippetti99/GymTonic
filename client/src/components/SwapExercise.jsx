@@ -12,7 +12,7 @@ import ChangeCircleOutlinedIcon from '@mui/icons-material/ChangeCircleOutlined';
 
 export default function SwapExercise(props) {
 
-    const { swapOpen, setSwapOpen, musclegroup, exavailable, idDaily, setDirty } = props;
+    const { swapOpen, setSwapOpen, musclegroup, exavailable, idDaily, setDirty, setMessage } = props;
 
     return (
         <Dialog open={swapOpen} onClose={() => setSwapOpen(false)}>
@@ -38,6 +38,7 @@ export default function SwapExercise(props) {
                                     await API.swapExerciseDailyTraining(ex.idex, idDaily);
                                     setSwapOpen(false);
                                     setDirty(true);
+                                    setMessage('Swapped successfully!');
                                 }
                               }>
                                 <ChangeCircleOutlinedIcon />

@@ -2,8 +2,8 @@ import * as React from 'react';
 import { styled, createTheme, ThemeProvider } from '@mui/material/styles';
 import Stack from '@mui/system/Stack';
 import Box from '@mui/material/Box';
-import MyAppBar from './MyAppBar';
 import DailyTrainingList from './DailyTrainingList';
+import { Badge, Alert, Snackbar } from '@mui/material';
 import { Dialog, DialogContent, DialogContentText } from '@mui/material';
 import SwapExercise from './SwapExercise';
 import { Button } from '@mui/material';
@@ -20,7 +20,9 @@ const Item = styled('div')(({ theme }) => ({
 
 export default function DailyTraining(props) {
 
-  const {exercises, muscleGroups} = props;
+  const { exercises, muscleGroups } = props;
+
+  const [message, setMessage] = React.useState('');
 
   const [dirty, setDirty] = React.useState(true);
 
@@ -49,36 +51,46 @@ export default function DailyTraining(props) {
   };
 
   return (
-    <Box sx={{ width: '100%', overflowY: "scroll", maxHeight: '95vh' }}>
-      <Stack
-        spacing={10}>
-        <Item><DailyTrainingAppBar title="Daily training" /></Item>
-        <Item sx={{ overflowY: "scroll", minHeight: "250px", maxHeight: "500px" }}
-          container>  <DailyTrainingList dirty={dirty} setDirty={setDirty}
-          exercises={exercises}
-          muscleGroups={muscleGroups}
-          setSwapOpen={setSwapOpen} 
-          setSwapMuscleGroup={setSwapMuscleGroup}
-          setSwapExAvailable={setSwapExAvailable}
-          setIdDaily={setIdDaily}
-          /></Item>
+    <>
+      <Box sx={{ width: '100%', overflowY: "scroll", maxHeight: '95vh' }}>
+        <Stack
+          spacing={10}>
+          <Item><DailyTrainingAppBar title="Daily training" /></Item>
+          <Item sx={{ overflowY: "scroll", minHeight: "250px", maxHeight: "500px" }}
+            container>  <DailyTrainingList dirty={dirty} setDirty={setDirty}
+              exercises={exercises}
+              muscleGroups={muscleGroups}
+              setSwapOpen={setSwapOpen}
+              setSwapMuscleGroup={setSwapMuscleGroup}
+              setSwapExAvailable={setSwapExAvailable}
+              setIdDaily={setIdDaily}
+              setMessage={setMessage}
+            /></Item>
           <SwapExercise swapOpen={swapOpen} setSwapOpen={setSwapOpen}
-                      musclegroup={swapMuscleGroup} exavailable={swapExAvailable} idDaily={idDaily}
-                      setDirty={setDirty}/>
-        <Item><Button onClick={handleClickOpen} sx={{marginBottom: '20px'}}>Remove all</Button>
-          <Dialog open={open} onClose={handleClose}>
-            <DialogContent align='center'>
-              <DialogContentText >
-                {"All the exercises in your 'Daily Training' will be removed."}
-                <br />
-                {"Do you want to proceed?"}
-              </DialogContentText>
-              <Button onClick={handleRemoveAll}>Yes</Button>
-              <Button onClick={handleClose}>No</Button>
-            </DialogContent>
-          </Dialog>
-        </Item>
-      </Stack>
-    </Box>
+            musclegroup={swapMuscleGroup} exavailable={swapExAvailable} idDaily={idDaily}
+            setDirty={setDirty} setMessage={setMessage}/>
+          <Item><Button onClick={handleClickOpen} sx={{ marginBottom: '20px' }}>Remove all</Button>
+            <Dialog open={open} onClose={handleClose}>
+              <DialogContent align='center'>
+                <DialogContentText >
+                  {"All the exercises in your 'Daily Training' will be removed."}
+                  <br />
+                  {"Do you want to proceed?"}
+                </DialogContentText>
+                <Button onClick={handleRemoveAll}>Yes</Button>
+                <Button onClick={handleClose}>No</Button>
+              </DialogContent>
+            </Dialog>
+          </Item>
+        </Stack>
+      </Box>
+      {message && (
+        <Snackbar open={Boolean(message)} autoHideDuration={4000} onClose={() => setMessage('')}>
+          <Alert onClose={() => setMessage('')} severity="success">
+            {message}
+          </Alert>
+        </Snackbar>
+      )}
+    </>
   );
 }

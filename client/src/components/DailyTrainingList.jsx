@@ -29,7 +29,7 @@ const BlinkingListItem = styled(ListItem)(({ theme }) => ({
 export default function DailyTrainingList(props) {
 
   const { dirty, setDirty, setSwapOpen, setSwapMuscleGroup, setSwapExAvailable,
-    exercises, muscleGroups, setIdDaily } = props;
+    exercises, muscleGroups, setIdDaily, setMessage } = props;
 
   const [toRemove, setToRemove] = React.useState(0);
   const [dailyTraining, setDailyTraining] = React.useState([]);
@@ -73,6 +73,7 @@ export default function DailyTrainingList(props) {
   const handleToggle = (value) => async () => {
     await API.tickExerciseDailyTraining(value);
     setDirty(true);
+    setMessage("Marked as done!");
   };
 
   return (
@@ -120,6 +121,7 @@ export default function DailyTrainingList(props) {
                       if (toRemoveRef.current) {
                         await API.removeExerciseDailyTraining(exercise.idex);
                         setDirty(true);
+                        setMessage("Exercise deleted from your daily training");
                       }
                     }, 2000);
                   }}>
