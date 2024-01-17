@@ -6,7 +6,6 @@ import { Box, Typography, IconButton, Dialog, DialogContent, DialogContentText }
 import Grid from '@mui/material/Unstable_Grid2';
 import LinearProgress from '@mui/material/LinearProgress';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import CloseIcon from '@mui/icons-material/Close';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 const GridItem = ({ xs, children, ...props }) => (

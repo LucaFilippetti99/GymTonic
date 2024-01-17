@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import {
-    Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle,
-    Box, Stack, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography
-} from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Stack,
+    FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Button, Grid, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { green, red } from '@mui/material/colors';
 import API from '../API';
