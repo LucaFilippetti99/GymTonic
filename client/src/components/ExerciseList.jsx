@@ -84,7 +84,7 @@ export default function ExerciseList(props) {
           <nav aria-label="main mailbox folders">
             <List>
               {generate(
-                <ListItem>
+                <ListItem sx={{boxShadow: 1}}>
                   <ListItemText primary="Single-line item" />
                 </ListItem>
               )}

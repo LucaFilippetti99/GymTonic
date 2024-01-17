@@ -4,6 +4,8 @@ import { Environment, OrbitControls } from "@react-three/drei";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import PopupHP from "./PopUpHomepage";
 import ExerciseList from "./ExerciseList";
+import { Image } from 'mui-image';
+import Grid from '@mui/material/Unstable_Grid2';
 import { Avatar, Typography, IconButton, List, ListItem } from "@mui/material";
 import API from '../API';
 import { Dialog, DialogTitle, DialogContent, DialogActions, Button, DialogContentText, ListItemIcon } from "@mui/material";
@@ -60,7 +62,6 @@ export default function ThreeFiber(props) {
     const initLevel = async () => {
       try {
         const userLevelToLoad = await API.getUserLevel();
-        console.log(userLevelToLoad);
         setUserLevel(userLevelToLoad);
 
 
@@ -72,8 +73,6 @@ export default function ThreeFiber(props) {
     }
 
     initLevel();
-    console.log("entro nella use effect");
-    console.log(userLevel);
 
   }, [])
 
@@ -94,7 +93,6 @@ export default function ThreeFiber(props) {
       numBadge = "4";
 
     let nameImg = "./badge" + numBadge + ".svg";
-    console.log(nameImg);
     setIconName(nameImg);
   }, [userLevel])
 
@@ -132,7 +130,7 @@ export default function ThreeFiber(props) {
             alt="Logo"
             style={{
               position: 'absolute',
-              top: '20px',
+              top: '15px',
               left: '25px',
               width: '50px',
               height: 'auto',
@@ -156,95 +154,110 @@ export default function ThreeFiber(props) {
       </List>
 
 
-      <Dialog open={openDialog} onClose={() => onClose = { handleCloseDialog }} sx={{
+      <Dialog open={openDialog} onClose={handleCloseDialog} sx={{
         width: '90%', // Imposta la larghezza del dialog
-           margin: 'auto', // Centra il dialog
-         marginTop: '60px', // Imposta la distanza dal top 
-        }}>
-        <IconButton color="inherit" onClick={handleCloseDialog} sx={{ marginRight: 'auto' }}>
-          <CloseIcon />
-        </IconButton>
-        <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
-          Level
-        </Typography>
-        <DialogContent sx={{ textAlign: 'left' }}>
+        margin: 'auto', // Centra il dialog
+        marginTop: '60px', // Imposta la distanza dal top 
+      }}>
+        <DialogContent align='center'>
+          <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold' }}>
+            Level
+          </Typography>
           <DialogContentText sx={{ typography: 'body1', fontWeight: 'medium' }} >
             {"Complete quizzes to increase your level:"}
           </DialogContentText>
           <List>
             <ListItem sx={{ display: 'flex', alignItems: 'center' }}>
-              <div>
-                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left' }}>
-                  {"Beginner"}
-                </DialogContentText>
-                <Typography variant="body2" color="textSecondary">
-                  {"Level 0-4"}
-                </Typography>
-              </div>
-              <ListItemIcon sx={{marginLeft: '45px'}}>
-                <ArrowForwardIcon />
-              </ListItemIcon>
-              <img src="\badge1.svg" alt="Lv0" style={{ width: '30%', height: 'auto' }} />
+              <Grid container spacing={2} alignItems="center">
+                <Grid item xs={5}>
+                  <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left' }}>
+                    {"Beginner"}
+                  </DialogContentText>
+                  <Typography variant="body2" color="textSecondary">
+                    {"Level 0-4"}
+                  </Typography>
+                </Grid>
+                <Grid item xs={2}>
+                  <ListItemIcon sx={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+                    <ArrowForwardIcon />
+                  </ListItemIcon>
+                </Grid>
+                <Grid item xs={5}>
+                  <Image src="\badge1.svg" showLoading sx={{ width: '100%', height: '100%' }} />
+                  {/* Adjust the width and maxWidth values as needed */}
+                </Grid>
+              </Grid>
             </ListItem>
 
+
+
             <ListItem sx={{ display: 'flex', alignItems: 'center' }}>
-              <div>
-                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left'}}>
+              <Grid container spacing={2} alignItems="center">
+                <Grid item xs={5}>
+                  <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left' }}>
                   {"Determined Athlete"}
-                </DialogContentText>
-                <Typography variant="body2" color="textSecondary" >
+                  </DialogContentText>
+                  <Typography variant="body2" color="textSecondary">
                   {"Level 5-9"}
-                </Typography>
-              </div>
-              <ListItemIcon sx={{marginLeft: '20px'}}>
-                <ArrowForwardIcon />
-              </ListItemIcon>
-              <img src="\badge2.svg" alt="Lv1" style={{ width: '30%', height: 'auto' }} />
+                  </Typography>
+                </Grid>
+                <Grid item xs={2}>
+                  <ListItemIcon sx={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+                    <ArrowForwardIcon />
+                  </ListItemIcon>
+                </Grid>
+                <Grid item xs={5}>
+                  <Image src="\badge2.svg" showLoading sx={{ width: '100%', height: '100%' }} />
+                </Grid>
+              </Grid>
             </ListItem>
 
+
+
             <ListItem sx={{ display: 'flex', alignItems: 'center' }}>
-              <div>
-                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left'}}>
+              <Grid container spacing={2} alignItems="center">
+                <Grid item xs={5}>
+                  <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left' }}>
                   {"Master Of Endurance"}
-                </DialogContentText>
-                <Typography variant="body2" color="textSecondary">
+                  </DialogContentText>
+                  <Typography variant="body2" color="textSecondary">
                   {"Level 10-14"}
-                </Typography>
-              </div>
-              <ListItemIcon sx={{marginLeft: '20px'}}>
-                <ArrowForwardIcon />
-              </ListItemIcon>
-              <img src="\badge3.svg" alt="Lv2" style={{ width: '30%', height: 'auto' }} />
+                  </Typography>
+                </Grid>
+                <Grid item xs={2}>
+                  <ListItemIcon sx={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+                    <ArrowForwardIcon />
+                  </ListItemIcon>
+                </Grid>
+                <Grid item xs={5}>
+                  <Image src="\badge3.svg" showLoading sx={{ width: '100%', height: '100%' }} />
+                </Grid>
+              </Grid>
             </ListItem>
 
             <ListItem sx={{ display: 'flex', alignItems: 'center' }}>
-              <div>
-                <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left'}}>
+              <Grid container spacing={2} alignItems="center">
+                <Grid item xs={5}>
+                  <DialogContentText sx={{ typography: 'body1', fontWeight: 'bold', textAlign: 'left' }}>
                   {"Fitness Champion"}
-                </DialogContentText>
-                <Typography variant="body2" color="textSecondary">
+                  </DialogContentText>
+                  <Typography variant="body2" color="textSecondary">
                   {"Level 15"}
-                </Typography>
-              </div>
-              <ListItemIcon sx={{marginLeft: '20px'}}>
-                <ArrowForwardIcon />
-              </ListItemIcon>
-              <img src="\badge4.svg" alt="Lv3" style={{ width: '30%', height: 'auto' }} />
+                  </Typography>
+                </Grid>
+                <Grid item xs={2}>
+                  <ListItemIcon sx={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+                    <ArrowForwardIcon />
+                  </ListItemIcon>
+                </Grid>
+                <Grid item xs={5}>
+                  <Image src="\badge4.svg" showLoading sx={{ width: '100%', height: '100%' }} />
+                </Grid>
+              </Grid>
             </ListItem>
-
-
 
           </List>
-
-
-
-
-
-
-
-
         </DialogContent>
-
       </Dialog>
 
 
@@ -266,6 +279,6 @@ export default function ThreeFiber(props) {
         </Suspense>
         <Environment preset="studio" />
       </Canvas>
-    </div>
+    </div >
   );
 }

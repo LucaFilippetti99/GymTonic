@@ -158,11 +158,9 @@ export default function NestedList(props) {
   }
 
   const handleDeleteIconClick = async (event, id) => {
-    console.log(dailyTraining);
     event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
     try {
       await API.removeExerciseDailyTraining(id);
-      console.log("D");
       setMessage("deleted!");
       setRefresh(r => !r);
       setDailyTraining(prevDailyTraining => prevDailyTraining.filter(training => training.idex !== id));
@@ -177,7 +175,6 @@ export default function NestedList(props) {
     event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
     try {
       await API.addExerciseDailyTraining(id);
-      console.log("A")
       setMessage("added!");
       setRefresh(prev => {
         if (prev)
