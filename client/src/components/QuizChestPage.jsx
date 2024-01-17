@@ -61,9 +61,11 @@ function NewLevelDialog({ open, handleClose, userLevel, increased, passed, submi
 
         return (
             <Dialog open={open} onClose={handleClose}>
-                <DialogTitle align='center'>{"Congratulations, you have reached the certified level: {userLevel}!"}</DialogTitle>
-                <DialogContent align='center'>
-                    <img src="badge2.svg" alt="badge2" />
+                <DialogTitle align='center' sx={{ fontSize: 30}}>{"Congratulations, you have reached the certified level:"}</DialogTitle>
+                <DialogContent align='center' sx={{ fontWeight: 'bold', fontSize: 30 }}>
+                    <img src="\badge2.svg" alt="badge2" style={{ width: '60%', height: 'auto' }}/>
+                    <br /><br />
+                    {"Determined Athlete"}
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={handleClose}>Close</Button>
@@ -73,9 +75,11 @@ function NewLevelDialog({ open, handleClose, userLevel, increased, passed, submi
     } else if (userLevel === 10 && increased && passed && submitted) {
         return (
             <Dialog open={open} onClose={handleClose}>
-                <DialogTitle align='center'>{"Congratulations, you have reached the certified level: {userLevel}!"}</DialogTitle>
+                <DialogTitle align='center'>{"Congratulations, you have reached the certified level:"}</DialogTitle>
                 <DialogContent align='center'>
-                    <img src="badge3.svg" alt="badge3" />
+                    <img src="\badge3.svg" alt="badge3" />
+                    <br /><br />
+                    {"Master Of Endurance"}
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={handleClose}>Close</Button>
@@ -85,9 +89,11 @@ function NewLevelDialog({ open, handleClose, userLevel, increased, passed, submi
     } else if (userLevel === 15 && increased && passed && submitted) {
         return (
             <Dialog open={open} onClose={handleClose}>
-                <DialogTitle align='center'>{"Congratulations, you have reached the certified level: {userLevel}!"}</DialogTitle>
+                <DialogTitle align='center'>{"Congratulations, you have reached the certified level:"}</DialogTitle>
                 <DialogContent align='center'>
-                    <img src="badge4.svg" alt="badge4" />
+                    <img src="\badge4.svg" alt="badge4" />
+                    <br /><br />
+                    {"Fitness Champion"}
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={handleClose}>Close</Button>
