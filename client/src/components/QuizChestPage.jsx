@@ -77,7 +77,7 @@ function NewLevelDialog({ open, handleClose, userLevel, increased, passed, submi
             <Dialog open={open} onClose={handleClose}>
                 <DialogTitle align='center'>{"Congratulations, you have reached the certified level:"}</DialogTitle>
                 <DialogContent align='center'>
-                    <img src="\badge3.svg" alt="badge3" />
+                    <img src="\badge3.svg" alt="badge3" style={{ width: '60%', height: 'auto' }}/>
                     <br /><br />
                     {"Master Of Endurance"}
                 </DialogContent>
@@ -91,7 +91,7 @@ function NewLevelDialog({ open, handleClose, userLevel, increased, passed, submi
             <Dialog open={open} onClose={handleClose}>
                 <DialogTitle align='center'>{"Congratulations, you have reached the certified level:"}</DialogTitle>
                 <DialogContent align='center'>
-                    <img src="\badge4.svg" alt="badge4" />
+                    <img src="\badge4.svg" alt="badge4" style={{ width: '60%', height: 'auto' }}/>
                     <br /><br />
                     {"Fitness Champion"}
                 </DialogContent>
