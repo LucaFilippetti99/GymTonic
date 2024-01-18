@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import QuizAppBar from './QuizAppBar';
 import API from '../API';
 import { useNavigate } from 'react-router-dom';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 
 const Item = styled('div')(({ theme }) => ({
   backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -25,12 +26,15 @@ function QuizStatus({ idQuiz, passed, numdone, unlockat, newQuiz}) {
         <Stack>
           <Chip
             label="New"
-            color="primary"
+            icon={<AutoAwesomeOutlinedIcon style={{ color: '#ff8600' }} />}
+            variant="outlined"
+            size='medium'
+            sx={{ color: '#ff8600', backgroundColor: 'white', borderColor: '#ff8600' }}
           />
           {idQuiz === 1 || idQuiz === 3 ? (
-            <Button onClick={() => navigate(`/quiz/${idQuiz}`)}>Try now</Button>
+            <Button variant='contained' size='medium' sx={{marginTop: 1}} onClick={() => navigate(`/quiz/${idQuiz}`)}>Try now</Button>
           ) : (
-            <Button>Try now</Button>
+            <Button variant='contained' size='medium' sx={{marginTop: 1}} >Try now</Button>
           )}
         </Stack>
       );
@@ -42,20 +46,22 @@ function QuizStatus({ idQuiz, passed, numdone, unlockat, newQuiz}) {
               label="Passed"
               icon={<CheckCircleOutlineOutlined />}
               variant="outlined"
-              color="success"
+              size='medium'
+              sx={{ color: '#1b998b', backgroundColor: 'white', borderColor: '#1b998b' }}
             />
           ) : (
             <Chip
               label="Not Passed"
               icon={<HighlightOffOutlined />}
               variant="outlined"
-              color="error"
+              size='medium'
+              sx={{ color: '#A30000', backgroundColor: 'white', borderColor: '#A30000' }}
             />
           )}
           {idQuiz === 1 || idQuiz === 3 ? (
-            <Button onClick={() => navigate(`/quiz/${idQuiz}`)}>Try now</Button>
+            <Button variant='contained' size='medium' sx={{marginTop: 1}} onClick={() => navigate(`/quiz/${idQuiz}`)}>Try now</Button>
           ) : (
-            <Button>Try now</Button>
+            <Button variant='contained' size='medium' sx={{marginTop: 1}}>Try now</Button>
           )}
         </Stack>
       );
@@ -108,7 +114,7 @@ export default function Quiz() {
                         <Grid item xs={7}>
                           <ListItemText
                             primary={<Typography variant="body2">{label}</Typography>}
-                            secondary={<Typography variant="body1" sx={{ fontWeight: 'bold', fontSize: 18 }}>{muscleGroup.musclegroup}</Typography>}
+                            secondary={<Typography variant="body1" sx={{ fontWeight: 'bold', fontSize: 18, color: '#050609' }}>{muscleGroup.musclegroup}</Typography>}
                           />
                         </Grid>
                         <Grid item xs={5}>
