@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { Snackbar } from '@mui/material';
 import { Alert } from '@mui/material';
+import Slide from '@mui/material/Slide';
 
 const Item = styled('div')(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -43,9 +44,10 @@ export default function Exercises(props) {
       {message && (
         <Snackbar
           open={Boolean(message)}
-          autoHideDuration={2500}
+          autoHideDuration={2000}
           onClose={() => setMessage('')}
           anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+          TransitionComponent={Slide}
         >
           <Alert onClose={() => setMessage('')} severity="success">
             {message}

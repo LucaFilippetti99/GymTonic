@@ -9,6 +9,7 @@ import SwapExercise from './SwapExercise';
 import { Button } from '@mui/material';
 import API from '../API';
 import DailyTrainingAppBar from './DailyTrainingAppBar';
+import Slide from '@mui/material/Slide';
 
 
 const Item = styled('div')(({ theme }) => ({
@@ -89,7 +90,7 @@ export default function DailyTraining(props) {
         </Stack>
       </Box>
       {message && (
-        <Snackbar anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} open={Boolean(message)} autoHideDuration={2500} onClose={() => setMessage('')}>
+        <Snackbar TransitionComponent={Slide} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} open={Boolean(message)} autoHideDuration={2000} onClose={() => setMessage('')}>
           <Alert onClose={() => setMessage('')} severity="success">
             {message}
           </Alert>

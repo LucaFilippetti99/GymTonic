@@ -14,7 +14,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
-import { Badge, Typography, Alert, Snackbar } from '@mui/material';
+import { Badge, Typography } from '@mui/material';
 import { Add } from '@mui/icons-material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import API from '../API';
@@ -140,7 +140,7 @@ export default function NestedList(props) {
   }
 
   const handleDeleteIconClick = async (event, id) => {
-    setMessage('Deleted from your Daily Training !');
+    setMessage(' Exercise deleted from your Daily Training ');
     event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
     try {
       await API.removeExerciseDailyTraining(id);
@@ -152,7 +152,7 @@ export default function NestedList(props) {
   }
 
   const handleAddIconClick = async (event, id) => {
-    setMessage("Added to your Daily Training !");
+    setMessage("Exercise added to your Daily Training ");
     event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
     try {
       await API.addExerciseDailyTraining(id);

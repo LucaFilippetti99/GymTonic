@@ -12,6 +12,7 @@ import { Badge, Alert, Snackbar } from '@mui/material';
 import { Add } from '@mui/icons-material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import API from '../API';
+import Slide from '@mui/material/Slide';
 
 
 const Item = styled('div')(({ theme }) => ({
@@ -133,14 +134,14 @@ export default function Exercise(props) {
                     <Item>
                         <Grid container>
                             <Grid item xs={2}>
-                                <IconButton onClick={() => {
+                                <IconButton sx={{ marginTop: 1 }} onClick={() => {
                                     navigate(-1);
                                 }}>
                                     <ArrowBack />
                                 </IconButton>
                             </Grid>
                             <Grid item xs={6}>
-                                <Typography variant="h6" align="center">
+                                <Typography variant="h6" align="center" fontWeight={'bold'} marginTop={1.5}>
                                     {exercise.exname}
 
                                 </Typography>
@@ -148,13 +149,15 @@ export default function Exercise(props) {
                             <Grid item xs={2}>
                                 <Badge color="secondary"
                                     sx={{
-                                        fontSize: '1rem', // Modifica il valore per regolare la dimensione del testo
+                                        fontSize: '1rem',
+                                        marginTop: 3.5,
+                                        marginLeft: 2, // Modifica il valore per regolare la dimensione del testo
                                     }}
                                     badgeContent={muscleGroup.musclegroup} />
                             </Grid>
                             <Grid item xs={2}>
                                 {(showAddIcon && !isInDailyTraining) ? (
-                                    <IconButton onClick={handleClickAdd}>
+                                    <IconButton sx={{ marginTop: 1 }} onClick={handleClickAdd}>
                                         <Add style={{ color: '#1b998b' }}
                                         />
                                     </IconButton>
@@ -162,7 +165,7 @@ export default function Exercise(props) {
 
 
                                 {(showDeleteIcon || isInDailyTraining) ? (
-                                    <IconButton onClick={handleClickDelete}>
+                                    <IconButton sx={{ marginTop: 1 }} onClick={handleClickDelete}>
                                         <DeleteIcon style={{ color: '#a30000' }} />
                                     </IconButton>
                                 ) : null}
@@ -206,7 +209,7 @@ export default function Exercise(props) {
                 </Stack>
             </Box>
             {message && (
-                <Snackbar anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} open={Boolean(message)} autoHideDuration={2500} onClose={() => setMessage('')}>
+                <Snackbar TransitionComponent={Slide} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} open={Boolean(message)} autoHideDuration={2000} onClose={() => setMessage('')}>
                     <Alert onClose={() => setMessage('')} severity="success">
                         {message}
                     </Alert>

@@ -6,12 +6,12 @@ import PopupHP from "./PopUpHomepage";
 import ExerciseList from "./ExerciseList";
 import { Image } from 'mui-image';
 import Grid from '@mui/material/Unstable_Grid2';
-import { Avatar, Typography, IconButton, List, ListItem } from "@mui/material";
-import { Badge, Alert, Snackbar } from '@mui/material';
+import { Avatar, Typography, List, ListItem } from "@mui/material";
+import { Alert, Snackbar } from '@mui/material';
 import API from '../API';
-import { Dialog, DialogTitle, DialogContent, DialogActions, Button, DialogContentText, ListItemIcon } from "@mui/material";
-import CloseIcon from '@mui/icons-material/Close';
+import { Dialog, DialogContent, DialogContentText, ListItemIcon } from "@mui/material";
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import Slide from '@mui/material/Slide';
 
 
 
@@ -279,7 +279,7 @@ export default function ThreeFiber(props) {
         <Environment preset="studio" />
       </Canvas>
       {message && (
-                <Snackbar anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} open={Boolean(message)} autoHideDuration={2500} onClose={() => setMessage('')}>
+                <Snackbar TransitionComponent={Slide} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} open={Boolean(message)} autoHideDuration={2000} onClose={() => setMessage('')}>
                     <Alert onClose={() => setMessage('')} severity="success">
                         {message}
                     </Alert>
