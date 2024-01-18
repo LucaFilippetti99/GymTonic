@@ -5,7 +5,7 @@ import { styled } from '@mui/material/styles';
 import { green, red } from '@mui/material/colors';
 import API from '../API';
 import { useParams } from 'react-router-dom';
-import QuizChestBar from './QuizChestBar';
+import QuizPageBar from './QuizPageBar';
 
 const Item = styled('div')(({ theme }) => ({
     backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -30,9 +30,9 @@ function ConfirmationDialog({ open, handleClose, handleConfirm }) {
     );
 }
 
-function PassedOrNot({ correctCount }) {
+function PassedOrNot({ correctCount, questionsToPass }) {
 
-    if (correctCount >= 6) {
+    if (correctCount >= questionsToPass) {
         return (
             <Typography variant="h5" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
                 {`${correctCount} / 10`}
@@ -98,7 +98,7 @@ function NewLevelDialog({ open, handleClose, userLevel, increased, passed, submi
     }
 }
 
-export default function QuizChestPage({ questions, answers }) {
+export default function QuizPage({}) {
 
     const correctAnswers = {};
     const initialSelectedAnswers = {};
@@ -109,9 +109,29 @@ export default function QuizChestPage({ questions, answers }) {
     const { id } = useParams();
     const [passed, setPassed] = useState();
     const [increased, setIncreased] = useState();
-    const [questionsToPass, setQuestionsToPass] = useState(6);
+    const [questionsToPass, setQuestionsToPass] = useState(3);
     const [userLevel, setUserLevel] = useState();
     const [openNewLevelDialog, setOpenNewLevelDialog] = useState(false);
+    const [questions, setQuestions] = useState([]);
+    const [answers, setAnswers] = useState([]);
+
+    useEffect(() => {
+        const init = async () => {
+            try {
+                const quizToLoad = await API.getQuizInfo(id);
+                const questionsToLoad = await API.getQuestions(id);
+                const answersToLoad = await API.getAnswers(id);
+                setPassed(quizToLoad.passed);
+                setQuestions(questionsToLoad);
+                setAnswers(answersToLoad);
+                await API.setQuizNotNew(id);
+            }
+            catch (err) {
+                console.log(err);
+            }
+        };
+        init();
+    }, []);
 
     questions.forEach(question => {
         const correctAnswer = answers.find(answer => answer.idquestion === question.idquestion && answer.correct === 1);
@@ -123,19 +143,6 @@ export default function QuizChestPage({ questions, answers }) {
     questions.forEach(question => {
         initialSelectedAnswers[question.idquestion] = null;
     });
-
-    useEffect(() => {
-        const init = async () => {
-            try {
-                const quizToLoad = await API.getQuizInfo(id);
-                setPassed(quizToLoad.passed);
-            }
-            catch (err) {
-                console.log(err);
-            }
-        };
-        init();
-    }, []);
 
     const handleNewLevelOpen = () => {
         setOpenNewLevelDialog(true);
@@ -193,7 +200,7 @@ export default function QuizChestPage({ questions, answers }) {
         <Item sx={{ overflowY: "scroll", maxHeight: '96vh', width: '100%' }}>
             <Stack spacing={7}>
                 <Item sx={{ textAlign: 'center' }}>
-                    <QuizChestBar title="Chest" questionsToPass={questionsToPass} submitted={submitted} />
+                    <QuizPageBar quizId={id} questionsToPass={questionsToPass} submitted={submitted} />
                 </Item>
                 <Item sx={{ pointerEvents: submitted ? 'none' : 'auto' }}>
                     <form onSubmit={handleSubmit}>
@@ -224,7 +231,7 @@ export default function QuizChestPage({ questions, answers }) {
                         <Item sx={{ position: 'sticky', bottom: 0, width: '100%' }} >
                             <Grid container justifyContent="center">
                                 {submitted
-                                    ? <PassedOrNot correctCount={correctCount} />
+                                    ? <PassedOrNot correctCount={correctCount} questionsToPass={questionsToPass}/>
                                     : (<Button type="submit" variant="contained" style={{ zIndex: 2 }}>Submit</Button>)}
                             </Grid>
                         </Item>

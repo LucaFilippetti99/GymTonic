@@ -87,6 +87,14 @@ const increaseUserLevel = async () => {
     )
 }
 
+const setQuizNotNew = async (idquiz) => {
+    return getJson(
+        fetch(SERVER_URL + `quiz/new/${idquiz}`, {
+            method: 'PUT',
+        })
+    )
+}
+
 const setQuizPassed = async (idquiz) => {
     return getJson(
         fetch(SERVER_URL + `quiz/${idquiz}`, {
@@ -95,15 +103,15 @@ const setQuizPassed = async (idquiz) => {
     )
 }
 
-const getQuestions = async () => {
+const getQuestions = async (idquiz) => {
     return getJson(
-        fetch(SERVER_URL + 'questions')
+        fetch(SERVER_URL + `questions/${idquiz}`)
     )
 }
 
-const getAnswers = async () => {
+const getAnswers = async (idquiz) => {
     return getJson(
-        fetch(SERVER_URL + 'answers')
+        fetch(SERVER_URL + `answers/${idquiz}`)
     )
 }
 
@@ -162,7 +170,7 @@ const swapExerciseDailyTraining = async (idex, iddaily) => {
 
 
 const API = { getAllExercises, getMuscleGroups, getExercisesMuscleGroup,
-    getExerciseInfo, getAllQuizzes, getQuizInfo, getUserLevel, increaseUserLevel,
+    getExerciseInfo, getAllQuizzes, getQuizInfo, getUserLevel, increaseUserLevel, setQuizNotNew,
     setQuizPassed, getQuestions, getAnswers, removeAllExercisesDailyTraining,
     removeExerciseDailyTraining, addExerciseDailyTraining,
     tickExerciseDailyTraining, getDailyTraining, swapExerciseDailyTraining };

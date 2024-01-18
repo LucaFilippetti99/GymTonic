@@ -180,6 +180,20 @@ exports.increaseUserLevel = async () => {
   return {success: true};
 };
 
+exports.setQuizNotNew = async (idquiz) => {
+  
+    const sql1 = 'SELECT * FROM quiz WHERE idquiz=?';
+    const result = await dbGetAsync(db, sql1, [idquiz]);
+  
+    if(!result)
+      return {success: false};
+  
+    const sql2 = 'UPDATE quiz SET new = 0 WHERE idquiz=?';
+    await dbRunAsync(db, sql2, [idquiz]);
+  
+    return {success: true};
+  };
+
 exports.setQuizPassed = async (idquiz) => {
 
   const sql1 = 'SELECT * FROM quiz WHERE idquiz=?';
@@ -205,5 +219,26 @@ exports.getQuizInfo = async (idquiz) => {
     return quizInfo;
   };
 
+  exports.getQuestions = async (idquiz) => {
+    
+      const sql = 'SELECT * FROM questions WHERE idquiz=?';
+      const questions = await dbAllAsync(db, sql, [idquiz]);
+    
+      if (!questions)
+        return { error: "Questions not found" };
+    
+      return questions;
+    };
+
+    exports.getAnswers = async (idquiz) => {
+    
+      const sql = 'SELECT * FROM answers WHERE idquiz=?';
+      const answers = await dbAllAsync(db, sql, [idquiz]);
+    
+      if (!answers)
+        return { error: "Answers not found" };
+    
+      return answers;
+    };
 
 

@@ -15,35 +15,51 @@ const Item = styled('div')(({ theme }) => ({
   textAlign: 'center',
 }));
 
-function QuizStatus({ idQuiz, passed, numdone, unlockat }) {
+function QuizStatus({ idQuiz, passed, numdone, unlockat, newQuiz}) {
 
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   if (numdone >= unlockat) {
-    return (
-      <Stack>
-        {passed ? (
+    if (newQuiz) {
+      return (
+        <Stack>
           <Chip
-            label="Passed"
-            icon={<CheckCircleOutlineOutlined />}
-            variant="outlined"
-            color="success"
+            label="New"
+            color="primary"
           />
-        ) : (
-          <Chip
-            label="Not Passed"
-            icon={<HighlightOffOutlined />}
-            variant="outlined"
-            color="error"
-          />
-        )}
-        {idQuiz === 1 ? (
-          <Button onClick={() => navigate(`/quiz/${idQuiz}`)}>Try now</Button>
-        ) : (
-          <Button>Try now</Button>
-        )}
-      </Stack>
-    );
+          {idQuiz === 1 || idQuiz === 3 ? (
+            <Button onClick={() => navigate(`/quiz/${idQuiz}`)}>Try now</Button>
+          ) : (
+            <Button>Try now</Button>
+          )}
+        </Stack>
+      );
+    } else {
+      return (
+        <Stack>
+          {passed ? (
+            <Chip
+              label="Passed"
+              icon={<CheckCircleOutlineOutlined />}
+              variant="outlined"
+              color="success"
+            />
+          ) : (
+            <Chip
+              label="Not Passed"
+              icon={<HighlightOffOutlined />}
+              variant="outlined"
+              color="error"
+            />
+          )}
+          {idQuiz === 1 || idQuiz === 3 ? (
+            <Button onClick={() => navigate(`/quiz/${idQuiz}`)}>Try now</Button>
+          ) : (
+            <Button>Try now</Button>
+          )}
+        </Stack>
+      );
+    }
   } else {
     return <Typography align='center'>Unlock at {unlockat} ex.</Typography>;
   }
@@ -96,7 +112,7 @@ export default function Quiz() {
                           />
                         </Grid>
                         <Grid item xs={5}>
-                          <QuizStatus idQuiz={quiz.idquiz} passed={quiz.passed} numdone={muscleGroup.numdone} unlockat={quiz.unlockat} />
+                          <QuizStatus idQuiz={quiz.idquiz} passed={quiz.passed} numdone={muscleGroup.numdone} unlockat={quiz.unlockat} newQuiz={quiz.new} />
                         </Grid>
                       </Grid>
                     </ListItem>

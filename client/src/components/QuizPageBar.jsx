@@ -6,7 +6,7 @@ import { Button, Box, Typography, IconButton, Dialog, DialogContent, DialogConte
 import Grid from '@mui/material/Unstable_Grid2';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { useNavigate } from 'react-router-dom';
-
+import { useEffect } from 'react';
 
 const GridItem = ({ xs, children, ...props }) => (
     <Grid xs={xs} container alignItems="center" {...props}>
@@ -20,30 +20,40 @@ const HelpDialog = ({ open, handleClose, navigate, submitted }) => (
     <Dialog open={open} onClose={handleClose}>
         <DialogContent align='center'>
             {submitted ? (
-                <DialogContentText sx={{fontSize: 20}}>
+                <DialogContentText sx={{ fontSize: 20 }}>
                     {"Going back will result in the report being inaccesible."}
                     <br /><br />
                     {"Do you want to proceed?"}
                     <br /><br />
                 </DialogContentText>
             ) : (
-                <DialogContentText sx={{fontSize: 20}}>
+                <DialogContentText sx={{ fontSize: 20 }}>
                     {"If you go back all your changes will be lost."}
                     <br /><br />
                     {"Do you want to proceed?"}
                     <br /><br />
                 </DialogContentText>
             )}
-            <Button sx={{fontSize: 17}} onClick={() => navigate(`/quiz`)}>Yes</Button>
-            <Button sx={{fontSize: 17}} onClick={handleClose}>No</Button>
+            <Button sx={{ fontSize: 17 }} onClick={() => navigate(`/quiz`)}>Yes</Button>
+            <Button sx={{ fontSize: 17 }} onClick={handleClose}>No</Button>
         </DialogContent>
     </Dialog>
 );
 
 export default function QuizChestBar(props) {
 
-    const { title, questionsToPass, submitted } = props;
+    const { quizId, questionsToPass, submitted } = props;
+    const [title, setTitle] = useState();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        if (quizId == 1) {
+            setTitle("Chest");
+        } else if (quizId == 3) {
+            setTitle("Back");
+        }
+    }
+    );
 
     const [open, setOpen] = useState(false);
 

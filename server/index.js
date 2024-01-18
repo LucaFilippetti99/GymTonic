@@ -256,6 +256,30 @@ app.get('/api/dailytraining',
   }
 );
 
+/* get questions for a specific quiz */
+app.get('/api/questions/:idquiz',
+  async (req, res) => {
+    try {
+      const questions = await dao.getQuestions(req.params.idquiz);
+      res.json(questions);
+    } catch {
+      res.status(500).json({ errors: ["Database error"] });
+    }
+  }
+);
+
+/* get answers for a specific quiz */
+app.get('/api/answers/:idquiz',
+  async (req, res) => {
+    try {
+      const answers = await dao.getAnswers(req.params.idquiz);
+      res.json(answers);
+    } catch {
+      res.status(500).json({ errors: ["Database error"] });
+    }
+  }
+);
+
 // TO DO check non funziona
 /* add specific exercise to daily training */
 app.post('/api/dailytraining',
@@ -322,6 +346,21 @@ app.put('/api/quiz/:idquiz',
   async (req, res) => {
     try {
       const result = await dao.setQuizPassed(req.params.idquiz);
+      res.json(result);
+    } catch (err) {
+      res.status(503).json({ error: `Database error: ${err}` });
+    }
+  }
+);
+
+/* set quiz as not new */
+app.put('/api/quiz/new/:idquiz',
+  [
+    check('idquiz').isInt({ min: 1 })
+  ],
+  async (req, res) => {
+    try {
+      const result = await dao.setQuizNotNew(req.params.idquiz);
       res.json(result);
     } catch (err) {
       res.status(503).json({ error: `Database error: ${err}` });
