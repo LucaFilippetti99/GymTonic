@@ -296,7 +296,7 @@ export default function NestedList(props) {
             {message && (
               <Snackbar
                 open={openSnackBar}
-                autoHideDuration={4000}
+                autoHideDuration={1500}
                 onClose={handleCloseSnackBar}
                 anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
                 sx={{ zIndex: theme => theme.zIndex.snackbar + 1 }}
