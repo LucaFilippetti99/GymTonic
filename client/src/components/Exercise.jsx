@@ -155,14 +155,15 @@ export default function Exercise(props) {
                             <Grid item xs={2}>
                                 {(showAddIcon && !isInDailyTraining) ? (
                                     <IconButton onClick={handleClickAdd}>
-                                        <Add />
+                                        <Add style={{ color: '#1b998b' }}
+                                        />
                                     </IconButton>
                                 ) : null}
 
 
                                 {(showDeleteIcon || isInDailyTraining) ? (
                                     <IconButton onClick={handleClickDelete}>
-                                        <DeleteIcon />
+                                        <DeleteIcon style={{ color: '#a30000' }} />
                                     </IconButton>
                                 ) : null}
                             </Grid>

@@ -275,11 +275,12 @@ export default function NestedList(props) {
                                       <ListItemText primary={<Typography variant='body1' fontSize={17}>{ex.exname}</Typography>} sx={{ textAlign: 'left', pl: '30px' }} />
                                       {dailyTraining.map(training => training.idex).includes(ex.idex) ? (
                                         <IconButton onClick={(e) => handleDeleteIconClick(e, ex.idex)} size="small" sx={{ marginLeft: 'auto' }}>
-                                          <DeleteIcon />
+                                          <DeleteIcon style={{ color: '#a30000' }} />
                                         </IconButton>
                                       ) : (
                                         <IconButton onClick={(e) => handleAddIconClick(e, ex.idex)} size="small" sx={{ marginLeft: 'auto' }}>
-                                          <Add />
+                                          <Add style={{ color: '#1b998b' }}
+                                          />
                                         </IconButton>
                                       )}
                                     </ListItemButton>

@@ -42,7 +42,7 @@ export default function SwapExercise(props) {
                                     setMessage('Swapped successfully!');
                                 }
                               }>
-                                <ChangeCircleOutlinedIcon />
+                                <ChangeCircleOutlinedIcon style={{ color: '#1565c0' }} />
                               </IconButton>
                             </Grid>
                             </Grid>

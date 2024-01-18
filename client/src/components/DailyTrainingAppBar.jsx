@@ -19,97 +19,99 @@ const GridItem = ({ xs, children, ...props }) => (
 );
 
 const HelpDialog = ({ open, handleClose }) => (
-    <Dialog open={open} onClose={handleClose} >
-        <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold', marginTop: 2 }}>
-            Help
-        </Typography>
-        <DialogContent sx={{ textAlign: 'center' }}>
-            <List>
-                <ListItem>
-                    <ListItemIcon>
-                        <CheckBoxOutlineBlankIcon />
-                    </ListItemIcon>
+  <Dialog open={open} onClose={handleClose} >
+    <Typography variant="h4" component="div" sx={{ flexGrow: 1, textAlign: 'center', fontWeight: 'bold', marginTop: 2 }}>
+      Help
+    </Typography>
+    <DialogContent sx={{ textAlign: 'center' }}>
+      <List>
+        <ListItem>
+          <ListItemIcon>
+            <CheckBoxOutlineBlankIcon style={{ color: '#1b998b' }}
+            />
+          </ListItemIcon>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
-                        {":"}
-                    </DialogContentText>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
+            {":"}
+          </DialogContentText>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
-                        {"All the exercises that you add to your daily routine have a checkbox"}
-                    </DialogContentText>
-                </ListItem>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
+            {"All the exercises that you add to your daily routine have a checkbox"}
+          </DialogContentText>
+        </ListItem>
 
-                <ListItem>
-                    <ListItemIcon>
-                        <CheckBoxIcon />
-                    </ListItemIcon>
+        <ListItem>
+          <ListItemIcon>
+            <CheckBoxIcon style={{ color: '#1b998b' }}
+            />
+          </ListItemIcon>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
-                        {":"}
-                    </DialogContentText>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
+            {":"}
+          </DialogContentText>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
-                        {"If you have already executed an exercise, mark it as done!"}
-                    </DialogContentText>
-                </ListItem>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
+            {"If you have already executed an exercise, mark it as done!"}
+          </DialogContentText>
+        </ListItem>
 
-                <ListItem>
-                    <ListItemIcon>
-                        <ChangeCircleOutlinedIcon />
-                    </ListItemIcon>
+        <ListItem>
+          <ListItemIcon>
+            <ChangeCircleOutlinedIcon style={{ color: '#1565c0' }} />
+          </ListItemIcon>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
-                        {":"}
-                    </DialogContentText>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
+            {":"}
+          </DialogContentText>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
-                        {"If you need an alternative for one of your exercises, tap on this image!"}
-                    </DialogContentText>
-                </ListItem>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
+            {"If you need an alternative for one of your exercises, tap on this image!"}
+          </DialogContentText>
+        </ListItem>
 
-                <ListItem>
-                    <ListItemIcon>
-                        <DeleteIcon />
-                    </ListItemIcon>
+        <ListItem>
+          <ListItemIcon>
+            <DeleteIcon style={{ color: '#a30000' }} />
+          </ListItemIcon>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
-                        {":"}
-                    </DialogContentText>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
+            {":"}
+          </DialogContentText>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
-                        {"Here you can remove one exercise from your daily trainig list "}
-                    </DialogContentText>
-                </ListItem>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
+            {"Here you can remove one exercise from your daily trainig list "}
+          </DialogContentText>
+        </ListItem>
 
-                <ListItem>
-                <DialogContentText sx={{ typography: 'body2', textAlign: 'left'}}>
-                        {"REMOVE ALL"}
-                    </DialogContentText>
+        <ListItem>
+          <DialogContentText sx={{ typography: 'body2', textAlign: 'left' }}>
+            {"REMOVE ALL"}
+          </DialogContentText>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
-                        {":"}
-                    </DialogContentText>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
+            {":"}
+          </DialogContentText>
 
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
-                        {"Tap here to remove all your exercises from your daily training list "}
-                    </DialogContentText>
-                </ListItem>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left', marginLeft: '20px' }}>
+            {"Tap here to remove all your exercises from your daily training list "}
+          </DialogContentText>
+        </ListItem>
 
-                <ListItem>
-                    <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
-                        {"Click on the exercise name to view additional details and the execution video"}
-                    </DialogContentText>
-                </ListItem>
+        <ListItem>
+          <DialogContentText sx={{ typography: 'body1', textAlign: 'left' }}>
+            {"Click on the exercise name to view additional details and the execution video"}
+          </DialogContentText>
+        </ListItem>
 
-            </List>
+      </List>
 
-        </DialogContent>
-    </Dialog>
+    </DialogContent>
+  </Dialog>
 );
 
 export default function DailyTrainingAppBar(props) {
-  const { title} = props;
-  
+  const { title } = props;
+
 
   const [open, setOpen] = useState(false);
 
