@@ -112,7 +112,7 @@ export default function DailyTrainingList(props) {
                       setIdDaily(exercise.iddaily);
                     }
                   }>
-                    <ChangeCircleOutlinedIcon />
+                    <ChangeCircleOutlinedIcon style={{ color: '#1565c0' }}/>
                   </IconButton>
                   <IconButton edge="end" aria-label="delete" onClick={async () => {
                     setToRemove(exercise.idex);
@@ -125,7 +125,7 @@ export default function DailyTrainingList(props) {
                       }
                     }, 2000);
                   }}>
-                    <Delete />
+                    <Delete style={{ color: '#a30000' }}/>
                   </IconButton>
                 </>
               }
@@ -138,6 +138,7 @@ export default function DailyTrainingList(props) {
                   onChange={handleToggle(exercise.idex)}
                   disableRipple
                   inputProps={{ 'aria-labelledby': labelId }}
+                  style={{ color: '#1b998b' }}
                 />
               </ListItemIcon>
               <ListItemButton role={undefined} onClick={() => handleExerciseClick(exercise.idex)} dense>
