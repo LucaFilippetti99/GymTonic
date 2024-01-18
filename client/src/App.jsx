@@ -32,8 +32,6 @@ function App() {
   const [muscleGroups, setMuscleGroups] = useState([]);
   const [exercises, setExercises] = useState([]);
   const [message, setMessage] = useState('');
-  const [questions, setQuestions] = useState([]);
-  const [answers, setAnswers] = useState([]);
 
 
     // If an error occurs, the error message will be shown in a toast.
@@ -50,12 +48,8 @@ function App() {
         try {
             const muscleGroupsToLoad = await API.getMuscleGroups();
             const exercisesToLoad = await API.getAllExercises();
-            const questionsToLoad = await API.getQuestions();
-            const answersToLoad = await API.getAnswers();
             setMuscleGroups(muscleGroupsToLoad);
             setExercises(exercisesToLoad);
-            setQuestions(questionsToLoad);
-            setAnswers(answersToLoad);
           }
         catch (err) {
           handleErrors(err);

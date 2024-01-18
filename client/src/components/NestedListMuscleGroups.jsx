@@ -1,7 +1,6 @@
 import React from 'react';
 import { Fragment } from 'react';
-import { Container, Button } from 'react-bootstrap';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from "react";
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
@@ -21,8 +20,6 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import API from '../API';
 import { useTheme } from '@mui/system';
 
-
-
 const CustomList = styled(List)({
   width: '100%',
   backgroundColor: 'background.paper',
@@ -33,6 +30,7 @@ const CustomList = styled(List)({
     display: 'none',
   },
   paddingRight: '20px',
+  zIndex: 1,
 });
 
 const SearchField = styled(TextField)({
@@ -46,7 +44,7 @@ const SearchField = styled(TextField)({
 const SearchSection = styled('div')({
   width: '100%',
   maxWidth: 360,
-  zIndex: 1000,
+  zIndex: 2,
   display: 'flex',
   justifyContent: 'right',
   padding: '10px',
@@ -54,22 +52,21 @@ const SearchSection = styled('div')({
 
 const Wrapper = styled('div')({
   padding: '20px',
+  zIndex: 1,
 });
 
 export default function NestedList(props) {
-  const { isSearchOpen, setIsSearchOpen } = props;
+  const { isSearchOpen, setIsSearchOpen, message, setMessage } = props;
   const [openStates, setOpenStates] = useState({});
   const [openInternalStates, setOpenInternalStates] = useState({});
   const { muscleGroups, exercises } = props;
   const uniqueBodyParts = [...new Set(muscleGroups.map(muscleGroup => muscleGroup.bodypart))];
   const [isSearchIconVisible, setIsSearchIconVisible] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [message, setMessage] = useState('');
   const [dailyTraining, setDailyTraining] = useState([]);
   const navigate = useNavigate();
   const theme = useTheme();
   const [refresh, setRefresh] = useState(false);
-  const [openSnackBar, setOpenSnackBar] = useState(false);
 
 
   useEffect(() => {
@@ -100,21 +97,6 @@ export default function NestedList(props) {
 
 
   }, []);
-
-  useEffect(() => {
-    if (message) {
-      // Se message è impostato, mostra la Snackbar
-      setOpenSnackBar(true);
-    }
-  }, [message]); // Assicurati che useEffect venga attivato solo quando message cambia
-
-  const handleCloseSnackBar = () => {
-    // Chiudi la Snackbar quando l'utente fa clic sulla 'X'
-    setOpenSnackBar(false);
-    setMessage(''); // Pulisci il messaggio per garantire che non venga visualizzato nuovamente
-  };
-
-
 
   const handleClick = (menu) => {
     setOpenStates(prevStates => ({
@@ -158,35 +140,29 @@ export default function NestedList(props) {
   }
 
   const handleDeleteIconClick = async (event, id) => {
+    setMessage('Deleted from your Daily Training !');
     event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
     try {
       await API.removeExerciseDailyTraining(id);
-      setMessage("deleted!");
       setRefresh(r => !r);
       setDailyTraining(prevDailyTraining => prevDailyTraining.filter(training => training.idex !== id));
-
-
     } catch (err) {
       handleErrors(err);
     }
   }
 
   const handleAddIconClick = async (event, id) => {
+    setMessage("Added to your Daily Training !");
     event.stopPropagation(); // Impedisce la propagazione dell'evento di click al ListItemButton padre
     try {
       await API.addExerciseDailyTraining(id);
-      setMessage("added!");
       setRefresh(prev => {
         if (prev)
           return !prev;
         else
           return prev;
       });
-
       setDailyTraining(prevDailyTraining => [...prevDailyTraining, { idex: id }]);
-
-
-
     } catch (err) {
       handleErrors(err);
     }
@@ -294,27 +270,9 @@ export default function NestedList(props) {
                 </Fragment>
               );
             })}
-            {message && (
-              <Snackbar
-                open={openSnackBar}
-                autoHideDuration={1500}
-                onClose={handleCloseSnackBar}
-                anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-                sx={{ zIndex: theme => theme.zIndex.snackbar + 1 }}
-              >
-                <Alert onClose={handleCloseSnackBar} severity="success">
-                  {message}
-                </Alert>
-              </Snackbar>
-            )}
           </CustomList>
         )}
-
       </Wrapper>
-      <div>
-
-      </div>
     </>
-
   );
 }
