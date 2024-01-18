@@ -52,8 +52,6 @@ export default function DailyTrainingList(props) {
       const init = async () => {
         try {
           const dailyTrainingToLoad = await API.getDailyTraining();
-
-
           setDailyTraining(dailyTrainingToLoad);
         }
         catch (err) {
@@ -122,6 +120,7 @@ export default function DailyTrainingList(props) {
                       if (toRemoveRef.current) {
                         await API.removeExerciseDailyTraining(exercise.idex);
                         setDirty(true);
+                        setToRemove(0);
                         setMessage("Exercise deleted from your daily training");
                       }
                     }, 2000);

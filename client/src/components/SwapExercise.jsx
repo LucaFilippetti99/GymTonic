@@ -22,6 +22,7 @@ export default function SwapExercise(props) {
                 </Typography>
             </DialogTitle>
             <DialogContent>
+                { exavailable.length > 0 ? 
                 <List >
                     {exavailable.map((ex, index) => (
                         <ListItem key={index}>
@@ -47,7 +48,9 @@ export default function SwapExercise(props) {
                             </Grid>
                         </ListItem>
                     ))}
-                </List>
+                </List> : 
+                <Typography align='center'>All the {musclegroup} exercises are already in your daily training
+                </Typography>}
             </DialogContent>
         </Dialog>
     );
