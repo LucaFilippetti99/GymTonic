@@ -43,10 +43,9 @@ export default function Exercises(props) {
       {message && (
         <Snackbar
           open={Boolean(message)}
-          autoHideDuration={3000}
+          autoHideDuration={2500}
           onClose={() => setMessage('')}
           anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-          sx={{ zIndex: 100 }}
         >
           <Alert onClose={() => setMessage('')} severity="success">
             {message}
