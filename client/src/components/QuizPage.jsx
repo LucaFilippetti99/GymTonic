@@ -30,12 +30,12 @@ function ConfirmationDialog({ open, handleClose, handleConfirm }) {
     );
 }
 
-function PassedOrNot({ correctCount, questionsToPass }) {
+function PassedOrNot({ correctCount, questionsToPass, answers }) {
 
     if (correctCount >= questionsToPass) {
         return (
             <Typography variant="h5" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
-                {`${correctCount} / 10`}
+                {`${correctCount} / ${answers.length/4}`}
                 <br />
                 Passed
             </Typography>
@@ -43,7 +43,7 @@ function PassedOrNot({ correctCount, questionsToPass }) {
     } else {
         return (
             <Typography variant="h5" sx={{ textAlign: 'center', fontWeight: 'bold' }}>
-                {`${correctCount} / 10`}
+                {`${correctCount} / ${answers.length/4}`}
                 <br />
                 Not Passed
             </Typography>);
@@ -231,7 +231,7 @@ export default function QuizPage({}) {
                         <Item sx={{ position: 'sticky', bottom: 0, width: '100%' }} >
                             <Grid container justifyContent="center">
                                 {submitted
-                                    ? <PassedOrNot correctCount={correctCount} questionsToPass={questionsToPass}/>
+                                    ? <PassedOrNot correctCount={correctCount} questionsToPass={questionsToPass} answers={answers}/>
                                     : (<Button type="submit" variant="contained" style={{ zIndex: 2 }}>Submit</Button>)}
                             </Grid>
                         </Item>
