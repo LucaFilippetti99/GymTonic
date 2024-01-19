@@ -173,8 +173,8 @@ export default function NestedList(props) {
       <Wrapper>
         <SearchSection>
           {isSearchIconVisible && (
-            <IconButton onClick={toggleSearch} size="small" >
-              <SearchIcon />
+            <IconButton onClick={toggleSearch}>
+              <SearchIcon fontSize='medium' style={{ color: '#1565c0'}}/>
             </IconButton>
           )}
           {isSearchOpen && (
