@@ -44,13 +44,16 @@ export default function QuizChestBar(props) {
 
     const { quizId, questionsToPass, submitted } = props;
     const [title, setTitle] = useState();
+    const [questionNumber, setQuestionNumber] = useState(0);
     const navigate = useNavigate();
 
     useEffect(() => {
         if (quizId == 1) {
             setTitle("Chest");
+            setQuestionNumber(10);
         } else if (quizId == 3) {
             setTitle("Back");
+            setQuestionNumber(5);
         }
     }
     );
@@ -89,7 +92,7 @@ export default function QuizChestBar(props) {
                                     </Typography>
                                 ) : (
                                     <Typography component="span" variant="subtitle1" color="inherit" sx={{ textAlign: 'center', whiteSpace: 'normal', fontSize: 17 }}>
-                                        {`Answer ${questionsToPass}/10 questions correctly to pass`}
+                                        {`Answer ${questionsToPass}/${questionNumber} questions correctly to pass`}
                                     </Typography>
                                 )}
                             </GridItem>
