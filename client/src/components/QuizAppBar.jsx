@@ -108,12 +108,12 @@ export default function QuizAppBar(props) {
           <Box sx={{ flexGrow: 1 }}>
             <Grid container spacing={3}>
               <GridItem xs={2} />
-              <Grid xs={8} container alignItems="center" sx={{ marginTop: 2 }}>
-                <Typography component="h1" variant="h6" color="inherit" noWrap sx={{ flexGrow: 1, fontSize: 22 }}> {title} </Typography>
+              <Grid xs={8} container alignItems="center" sx={{ marginTop: 1 }}>
+                <Typography component="h1" variant="h6" color="inherit" noWrap sx={{ flexGrow: 1, fontSize: 25 }}> {title} </Typography>
               </Grid>
               <Grid xs={2} container alignItems="center" sx={{ marginTop: 0.5 }}>
                 <IconButton color="inherit" onClick={handleClickOpen}>
-                  <InfoOutlinedIcon />
+                  <InfoOutlinedIcon fontSize='large'/>
                 </IconButton>
 
                 <HelpDialog open={open} handleClose={handleClose} />

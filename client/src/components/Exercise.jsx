@@ -179,7 +179,7 @@ export default function Exercise(props) {
                     </Item>
                     <Item style={{ overflowY: 'auto', maxHeight: '60vh', marginBottom: '5px' }}>
                         <Paper elevation={3} style={{ padding: '20px', height: '100%' }}>
-                            <Typography variant="h6" gutterBottom align="center" fontWeight={'bold'}>
+                            <Typography variant="h6" gutterBottom align="center" fontWeight={'bold'} color={'#1b998b'}>
                                 TIPS
                             </Typography>
                             <List >
@@ -194,7 +194,7 @@ export default function Exercise(props) {
 
                     <Item style={{ overflowY: 'auto', maxHeight: '60vh', marginBottom: '50px' }}>
                         <Paper elevation={3} style={{ padding: '20px', height: '100%' }}>
-                            <Typography variant="h6" gutterBottom align="center" fontWeight={'bold'}>
+                            <Typography variant="h6" gutterBottom align="center" fontWeight={'bold'} color={'#A30000'}>
                                 TO AVOID
                             </Typography>
                             <List >

@@ -135,7 +135,7 @@ export default function DailyTrainingAppBar(props) {
               </Grid>
               <Grid xs={2} container alignItems="center">
                 <IconButton color="inherit" onClick={handleClickOpen}>
-                  <InfoOutlinedIcon />
+                  <InfoOutlinedIcon fontSize='large'/>
                 </IconButton>
 
                 <HelpDialog open={open} handleClose={handleClose} />
