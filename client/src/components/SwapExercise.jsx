@@ -17,7 +17,7 @@ export default function SwapExercise(props) {
     return (
         <Dialog open={swapOpen} onClose={() => setSwapOpen(false)}>
             <DialogTitle style={{ textAlign: 'center' }}>
-                <Typography fontWeight="bold">
+                <Typography fontWeight="bold" fontSize={25}>
                     {musclegroup}
                 </Typography>
             </DialogTitle>
@@ -42,7 +42,7 @@ export default function SwapExercise(props) {
                                     setMessage('Swapped successfully!');
                                 }
                               }>
-                                <ChangeCircleOutlinedIcon style={{ color: '#1565c0' }} />
+                                <ChangeCircleOutlinedIcon fontSize='large' style={{ color: '#1565c0', marginLeft: 10 }} />
                               </IconButton>
                             </Grid>
                             </Grid>

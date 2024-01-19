@@ -112,7 +112,7 @@ export default function DailyTrainingList(props) {
                       setIdDaily(exercise.iddaily);
                     }
                   }>
-                    <ChangeCircleOutlinedIcon style={{ color: '#1565c0' }}/>
+                    <ChangeCircleOutlinedIcon fontSize={'medium'} style={{ color: '#1565c0' }}/>
                   </IconButton>
                   <IconButton edge="end" aria-label="delete" onClick={async () => {
                     setToRemove(exercise.idex);
