@@ -279,7 +279,7 @@ export default function ThreeFiber(props) {
         <Environment preset="studio" />
       </Canvas>
       {message && (
-                <Snackbar TransitionComponent={Slide} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} open={Boolean(message)} autoHideDuration={2000} onClose={() => setMessage('')}>
+                <Snackbar TransitionComponent={Slide} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }} open={Boolean(message)} autoHideDuration={1500} onClose={() => setMessage('')}>
                     <Alert onClose={() => setMessage('')} severity="success">
                         {message}
                     </Alert>

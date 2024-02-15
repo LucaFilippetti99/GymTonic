@@ -62,9 +62,6 @@ function NewLevelDialog({ open, handleClose, userLevel, increased, passed, submi
                     <br /><br />
                     {"Determined Athlete"}
                 </DialogContent>
-                <DialogActions>
-                    <Button onClick={handleClose}>Close</Button>
-                </DialogActions>
             </Dialog>
         );
     } else if (userLevel === 10 && increased && passed && submitted) {

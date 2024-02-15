@@ -44,7 +44,7 @@ export default function Exercises(props) {
       {message && (
         <Snackbar
           open={Boolean(message)}
-          autoHideDuration={2000}
+          autoHideDuration={1500}
           onClose={() => setMessage('')}
           anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
           TransitionComponent={Slide}
