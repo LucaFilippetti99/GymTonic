@@ -1,71 +1,74 @@
 # GymTonic – Get toned up with fun
 
-Progetto del corso di **Human Computer Interaction** del Politecnico di Torino, a.a. 2023/24, realizzato dal team “Allegri Compagni”.  
-Obiettivo: supportare studenti e principianti della palestra nei primi mesi di allenamento, aiutandoli a imparare una tecnica corretta ed evitare infortuni tramite contenuti multimediali interattivi e quiz formativi.[file:1]
+**Course:** Human Computer Interactio.  
+**Institution:** Politecnico di Torino.  
+**Academic Year:** 2023/2024.
+
+Objective: To support students and gym beginners during their first months of training, helping them learn correct techniques and avoid injuries through interactive multimedia content and educational quizzes.
 
 ---
 
-## Descrizione del progetto
+## Project Description
 
-GymTonic è un’app mobile pensata per utenti con meno di 6 mesi di esperienza in palestra.[file:1]  
-L’app fornisce:
-- Modello 3D interattivo del corpo umano per esplorare i gruppi muscolari e gli esercizi associati.[file:1]
-- Scheda “Daily Training” per organizzare gli esercizi della singola sessione.[file:1]
-- Sezione “Quiz” per verificare e consolidare le conoscenze, con livelli sbloccabili.[file:1]
+GymTonic is a mobile application designed for users with less than 6 months of gym experience.
+The app provides:
+- Interactive 3D Model: A human body model to explore muscle groups and their associated exercises.
+- "Daily Training" Tab: A tool to organize exercises for individual sessions.
+- "Quiz" Section: A dedicated area to verify and consolidate knowledge with unlockable levels.
 
-Il focus è sul tema *education and learning*: rendere l’apprendimento della corretta esecuzione degli esercizi più immediato, sicuro e motivante.[file:1]
-
----
-
-## Funzionalità principali
-
-- Visualizzazione esercizi per muscolo  
-  - Selezione dei muscoli tramite modello 3D o liste testuali.  
-  - Accesso a schede esercizio con video dimostrativi, istruzioni e suggerimenti tecnici.[file:1]
-
-- Daily Training  
-  - Aggiunta/rimozione esercizi dal piano giornaliero.  
-  - Sostituzione rapida con alternative sullo stesso gruppo muscolare.  
-  - Spunta degli esercizi completati e reset dell’allenamento.[file:1]
-
-- Quiz e livelli  
-  - Quiz tematici (es. “chest”, “back”) sbloccati in base agli esercizi svolti.  
-  - Feedback dettagliato con domande corrette/errate e possibilità di ripetere il quiz.  
-  - Sistema di livelli per certificare il progresso dell’utente.[file:1]
+The focus is on *education and learning*: making the process of learning correct exercise execution more immediate, safe, and motivating.
 
 ---
 
-## Stack tecnologico
+## Key Features
+
+- Exercise Visualization by Muscle
+  - Muscle selection via a 3D model or text lists.
+  - Access to exercise cards featuring demonstration videos, instructions, and technical tips.
+
+-Daily Training 
+  - Add or remove exercises from the daily plan.
+  - Quick replacement with alternatives targeting the same muscle group.
+  - Check off completed exercises and reset the workout.
+  
+- Quizzes and Levels 
+  - Thematic quizzes (e.g., "chest," "back") unlocked based on exercises performed.
+  - Detailed feedback showing correct/incorrect answers with the option to retake.
+  - A leveling system to certify user progress.
+
+---
+
+## Tech Stack
 
 - **Client**
   - React
-  - React-three-fiber + three.js per il modello 3D
-  - Material UI per i componenti dell’interfaccia grafica[file:1]
+  - React-three-fiber + three.js for the 3D model
+  - Material UI for the graphical interface components
 
 - **Server**
-  - Node.js (API REST)
-  - SQLite3 come database leggero embedded[file:1]
+  - Node.js (REST API)
+  - SQLite3 as a lightweight embedded database
 
 ---
 
-## Architettura del repository
+## Repository Architecture
 
-- `client/` – Applicazione React (interfaccia, modello 3D, flussi Daily Training e Quiz).  
-- `server/` – API Node.js, accesso al database SQLite, gestione esercizi e quiz.  
-- `Final-Report-GymTonic.pdf` – Relazione completa di progetto, dal needfinding ai test di usabilità.[file:1]
+- `client/` – React application (interface, 3D model, Daily Training, and Quiz flows). 
+- `server/` – Node.js API, SQLite database access, exercise and quiz management.  
+- `Final-Report-GymTonic.pdf` – Comprehensive project report covering everything from needfinding to usability testing.
 
 ---
 
-## Processo di design
-Il progetto segue il classico workflow HCI:
+## Design Process
+The project follows the standard HCI (Human-Computer Interaction) workflow:
 
-- **Needfinding**: 4 utenti principianti, 1 lead user e 1 personal trainer intervistati (18–30 anni).
-- **Synthesis**: individuazione di tre bisogni profondi (tecnica corretta, pianificazione del piano, necessità di sentirsi premiati).
+- **Needfinding**: Interviews conducted with 4 beginners, 1 lead user, and 1 personal trainer (ages 18–30).
+- **Synthesis**: Identification of three core needs: correct technique, workout planning, and the need for rewards/motivation.
 - **Prototipazione**:
-  - Storyboard e due paper prototype (smartphone e smartwatch).
-  - Heuristic evaluation con Nielsen e selezione del prototipo smartphone.
-  - Medium-fidelity in Figma, quindi high-fidelity interattivo in React.
-- **Usability testing**: 4 partecipanti, 10 task, metriche su tempo, successo, errori e SUS (punteggi tutti ≥ 87.5).
+  - Storyboards and two paper prototypes (smartphone and smartwatch).
+  - Heuristic evaluation based on Nielsen’s principles, leading to the selection of the smartphone prototype.
+  - Medium-fidelity prototype in Figma, followed by a high-fidelity interactive version in React.
+- **Usability testing**: 4 participants, 10 tasks, metrics on time, success rate, errors, and SUS (all scores ≥ 87.5).
 
-Per i dettagli completi fare riferimento a Final-Report-GymTonic.pdf nella root del progetto.
+For full details, please refer to the Final-Report-GymTonic.pdf located in the project root.
 
